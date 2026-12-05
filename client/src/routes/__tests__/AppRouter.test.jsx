@@ -112,12 +112,12 @@ describe('Stage 3 Routing, Guards & OwnerLayout', () => {
     expect(screen.queryByRole('dialog', { name: /mobile navigation/i })).not.toBeInTheDocument();
   });
 
-  it('renders explicit Phase 2+ placeholder screen for future modules', () => {
+  it('renders explicit upcoming placeholder screen for unimplemented future modules', () => {
     renderWithRouter({
-      initialEntries: ['/app/pos'],
+      initialEntries: ['/app/suppliers'],
       initialAuth: sampleAuth,
     });
-    expect(screen.getByRole('heading', { name: 'POS Billing' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Suppliers' })).toBeInTheDocument();
     expect(screen.getByText(/not part of Phase 1/i)).toBeInTheDocument();
   });
 });

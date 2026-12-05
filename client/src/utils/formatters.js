@@ -15,6 +15,24 @@ export function formatDateTime(value) {
 }
 
 /**
+ * Format a Prisma Decimal string or number into Indian Rupee display (e.g. ₹160.00).
+ * @param {string | number | null | undefined} value
+ * @returns {string}
+ */
+export function formatCurrency(value) {
+  if (value === null || value === undefined || value === '') return '₹0.00';
+  const num = Number(value);
+  if (Number.isNaN(num)) return '₹0.00';
+
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(num);
+}
+
+/**
  * Convert empty or whitespace-only string inputs into undefined so optional
  * strict-schema fields are omitted instead of failing min-length/regex checks.
  * @param {string | null | undefined} value

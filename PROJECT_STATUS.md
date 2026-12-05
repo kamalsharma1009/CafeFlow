@@ -76,20 +76,21 @@
 
 ---
 
-# CafeFlow Frontend — Phase 1 Status
+# CafeFlow Frontend — Phase 1 to Phase 7 Status
 
-**Current Implementation Stage:** Phase 1 Stage 7 Complete (Foundation, Routing/Layout, Auth/Refresh, Onboarding, Cafe & Branch Management, Tests & Docs)
+**Current Implementation Stage:** Phases 1–7 Complete (All Stages in `docs/FRONTEND_TODO_PHASE_2_TO_7.md` Implemented & Verified)
 
 ## Completed Features (`client/`)
-- [x] **Foundation & Design System:** Vite + React (JavaScript ES Modules) + Tailwind CSS with `#243D32` / `#C58B55` / `#F7F5F0` / `#292D2A` tokens, Light/Dark theme switcher, Inter font, TanStack Query, and reusable accessible UI primitives (`Button`, `Input`, `Select`, `Card`, `Badge`, `Table`, `Dialog`, `Dropdown`, `Skeleton`, `EmptyState`, `ErrorState`, `ToastContainer`).
-- [x] **Routing & Responsive Owner Layout:** React Router v7 with `PublicLayout`, `OwnerLayout`, `Sidebar`, `MobileNavigation` drawer, `Header`, `BranchSwitcher`, `UserMenu`, `ProtectedRoute`, `PublicOnlyRoute`, `OwnerRoute`, Simple/Advanced mode toggle, and explicit Phase 2+ placeholder routes.
-- [x] **Authentication & Single-Flight Refresh:** In-memory `accessToken` store (`tokenManager.js`), centralized Axios client with `withCredentials: true`, single-flight `POST /auth/refresh` coalescing concurrent `401` retries, network-vs-401 error separation, startup refresh restoration, `LoginPage` (RHF + Zod), `ForgotPasswordPage` (explicit unavailable notice), `logout`, and `logoutAll`.
-- [x] **Cafe Registration & Onboarding:** 4-step wizard (`Business` → `Main Branch` → `Owner Account` → `Review & Submit`) calling `POST /auth/register-cafe` atomically with duplicate-submit prevention and server validation mapping.
-- [x] **Cafe Profile & Branch Management:** `GET/PATCH /cafes/current` (`CafeProfilePage`), `GET/POST/PATCH /branches` and `GET /branches/:branchId` (`BranchesPage`, `BranchDetailPage`, `CreateBranchModal`, `EditBranchModal`), owner-only edit controls, and `BranchContext` synchronization.
-- [x] **Frontend Documentation:** `docs/FRONTEND_ARCHITECTURE.md`, `docs/API_INTEGRATION.md`, `client/.env.example`, and updated `README.md`.
+- [x] **Phase 1 — Foundation, Auth, Onboarding, Cafe & Branches:** Design tokens, Light/Dark themes, Axios single-flight `401` refresh, in-memory `accessToken`, `LoginPage`, 4-step `RegisterCafePage`, `CafeProfilePage`, `BranchesPage`, `BranchDetailPage`, `BranchContext`, Simple/Advanced mode toggle.
+- [x] **Phase 2 — Menu & Catalog:** `CategoriesPage`, `ProductsPage`, inline & modal `VariantsManagerModal`, `AddonsTab` (cafe-wide & product-specific), `FoodTypeBadge`.
+- [x] **Phase 3 — POS Billing, Orders & Payments:** `PosTerminalPage` (`GET /menu` + `idempotencyKey` + `ItemOptionsModal`), `PaymentModal` (split & full payments across Cash/UPI/Card/Razorpay/Cashfree), `OrdersPage`, `OrderDetailModal` (status transitions, timeline, refunds).
+- [x] **Phase 4 — Dining Tables & QR Ordering:** `TablesAndQrPage`, `QrPreviewModal` (offline QR SVG/PNG generation), token rotation, public unauthenticated `GuestQrMenuPage` (`/m/:token`).
+- [x] **Phase 5 — Real-Time Socket.IO & KDS:** `SocketContext` (`auth.token` + `join:branch` / `join:kitchen` + `order:created` / `order:status_updated` cache invalidation), `KitchenDisplayPage` FIFO 4-column board.
+- [x] **Phase 6 — Recipes & Inventory:** `InventoryPage` (On-Hand, Reserved, Available, Low-Stock alerts, Adjustments, Wastage, Movements Ledger), `RecipesPage` (Product/Variant ingredient mapping).
+- [x] **Phase 7 — Customers CRM, GST Invoices, Dashboard & Reports:** `DashboardPage` (`/dashboard/summary` KPI cards), `CustomersPage` (CRM + 3×3 DPDP consent matrix), `ReportsPage` (Sales breakdown, Top Products, GST Invoice generation + PDF `blob` download, also triggered directly from `OrderDetailModal`).
 
 ## Pending Features
-- Phase 2+ operational UI modules (Dashboard Analytics, Menu, POS Billing, Orders, Tables & QR, KDS, Recipes, Inventory, Suppliers, Customers, Finance, Reports).
+- Planned placeholder routes (`Suppliers`, `Finance`) awaiting future backend modules.
 - Live end-to-end integration verification against the running Express server once Neon PostgreSQL `development` credentials are configured in `server/.env`.
 
 ## API Dependencies
@@ -103,7 +104,7 @@
 
 ## Test Status
 - `npm run lint` (ESLint): Passing (`0` errors, `0` warnings).
-- `npm test` (Vitest + React Testing Library): Passing (`8` test files, `35` tests).
+- `npm test` (Vitest + React Testing Library): Passing (`15` test files, `47` tests across Phases 1–7).
 - `npm run test:e2e` (Playwright): Passing (`4` E2E specs using mocked `/api/v1/**` routes).
 - `npm run build` (Vite): Production build succeeding.
 

@@ -70,6 +70,95 @@ export const TIMEZONE_OPTIONS = [
   { value: 'Asia/Kolkata', label: 'Asia/Kolkata (IST, UTC+05:30)' },
 ];
 
+/** @type {ReadonlyArray<{ value: 'VEG' | 'NON_VEG' | 'EGG' | 'VEGAN', label: string }>} */
+export const FOOD_TYPES = [
+  { value: 'VEG', label: 'Veg' },
+  { value: 'NON_VEG', label: 'Non-Veg' },
+  { value: 'EGG', label: 'Egg' },
+  { value: 'VEGAN', label: 'Vegan' },
+];
+
+export const ORDER_SOURCES = [
+  { value: 'POS', label: 'POS' },
+  { value: 'QR', label: 'QR Menu' },
+  { value: 'ONLINE', label: 'Online' },
+];
+
+export const ORDER_TYPES = [
+  { value: 'DINE_IN', label: 'Dine-In' },
+  { value: 'TAKEAWAY', label: 'Takeaway' },
+  { value: 'DELIVERY', label: 'Delivery' },
+];
+
+export const ORDER_STATUSES = [
+  { value: 'PENDING', label: 'Pending' },
+  { value: 'ACCEPTED', label: 'Accepted' },
+  { value: 'PREPARING', label: 'Preparing' },
+  { value: 'READY', label: 'Ready' },
+  { value: 'COMPLETED', label: 'Completed' },
+  { value: 'REJECTED', label: 'Rejected' },
+  { value: 'CANCELLED', label: 'Cancelled' },
+];
+
+export const PAYMENT_STATUSES = [
+  { value: 'PENDING', label: 'Pending' },
+  { value: 'PARTIALLY_PAID', label: 'Partially Paid' },
+  { value: 'PAID', label: 'Paid' },
+  { value: 'FAILED', label: 'Failed' },
+  { value: 'REFUNDED', label: 'Refunded' },
+  { value: 'PARTIALLY_REFUNDED', label: 'Partially Refunded' },
+];
+
+export const PAYMENT_METHODS = [
+  { value: 'CASH', label: 'Cash' },
+  { value: 'UPI', label: 'UPI' },
+  { value: 'CARD', label: 'Card' },
+  { value: 'ONLINE', label: 'Online Gateway' },
+];
+
+export const PAYMENT_PROVIDERS = [
+  { value: 'CASH', label: 'Cash Drawer' },
+  { value: 'UPI', label: 'UPI Direct' },
+  { value: 'CARD', label: 'Card Terminal' },
+  { value: 'RAZORPAY', label: 'Razorpay' },
+  { value: 'CASHFREE', label: 'Cashfree' },
+];
+
+export const ALLOWED_ORDER_TRANSITIONS = {
+  PENDING: ['ACCEPTED', 'REJECTED', 'CANCELLED'],
+  ACCEPTED: ['PREPARING', 'CANCELLED'],
+  PREPARING: ['READY', 'CANCELLED'],
+  READY: ['COMPLETED', 'CANCELLED'],
+  COMPLETED: [],
+  REJECTED: [],
+  CANCELLED: [],
+};
+
+export const TABLE_STATUSES = [
+  { value: 'AVAILABLE', label: 'Available' },
+  { value: 'OCCUPIED', label: 'Occupied' },
+  { value: 'RESERVED', label: 'Reserved' },
+  { value: 'MAINTENANCE', label: 'Maintenance' },
+];
+
+export const QR_TYPES = [
+  { value: 'TABLE', label: 'Table QR (Dine-In)' },
+  { value: 'GENERAL', label: 'General Counter QR' },
+];
+
+export const INGREDIENT_UNITS = [
+  { value: 'GRAM', label: 'Grams (g)' },
+  { value: 'KG', label: 'Kilograms (kg)' },
+  { value: 'ML', label: 'Milliliters (ml)' },
+  { value: 'LITER', label: 'Liters (L)' },
+  { value: 'PIECE', label: 'Pieces (pcs)' },
+];
+
+export const STOCK_ADJUSTMENT_TYPES = [
+  { value: 'INCREASE', label: 'Increase Stock (+)' },
+  { value: 'DECREASE', label: 'Decrease Stock (-)' },
+];
+
 /**
  * Helper to look up a human-readable label for a backend enum value.
  * @param {ReadonlyArray<{ value: string, label: string }>} options

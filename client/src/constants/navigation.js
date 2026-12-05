@@ -2,8 +2,10 @@ import {
   BarChart3,
   BookOpen,
   Building2,
+  ChefHat,
   ClipboardList,
   CreditCard,
+  FolderTree,
   LayoutDashboard,
   Package,
   Settings,
@@ -15,7 +17,7 @@ import {
 } from 'lucide-react';
 
 /**
- * Phase 1 active workspace navigation items.
+ * Active workspace navigation items (Phases 1–3).
  */
 export const PHASE1_NAV_ITEMS = [
   {
@@ -24,6 +26,60 @@ export const PHASE1_NAV_ITEMS = [
     to: '/app',
     icon: LayoutDashboard,
     end: true,
+  },
+  {
+    key: 'dashboard',
+    label: 'Dashboard',
+    to: '/app/dashboard',
+    icon: BarChart3,
+  },
+  {
+    key: 'pos',
+    label: 'POS Billing',
+    to: '/app/pos',
+    icon: ShoppingBag,
+  },
+  {
+    key: 'orders',
+    label: 'Orders',
+    to: '/app/orders',
+    icon: ClipboardList,
+  },
+  {
+    key: 'kitchen',
+    label: 'Kitchen (KDS)',
+    to: '/app/kitchen',
+    icon: ChefHat,
+  },
+  {
+    key: 'categories',
+    label: 'Categories',
+    to: '/app/categories',
+    icon: FolderTree,
+  },
+  {
+    key: 'menu',
+    label: 'Menu & Products',
+    to: '/app/menu',
+    icon: UtensilsCrossed,
+  },
+  {
+    key: 'tables',
+    label: 'Tables & QR',
+    to: '/app/tables',
+    icon: Store,
+  },
+  {
+    key: 'customers',
+    label: 'Customers',
+    to: '/app/customers',
+    icon: Users,
+  },
+  {
+    key: 'reports',
+    label: 'Reports & Invoices',
+    to: '/app/reports',
+    icon: BarChart3,
   },
   {
     key: 'cafe',
@@ -46,57 +102,25 @@ export const PHASE1_NAV_ITEMS = [
 ];
 
 /**
- * Future modules visible in both Simple and Advanced modes (marked unavailable in Phase 1).
+ * Future modules visible in both Simple and Advanced modes (marked unavailable until implemented).
  */
-export const UPCOMING_STANDARD_ITEMS = [
+export const UPCOMING_STANDARD_ITEMS = [];
+
+/**
+ * Active modules shown when Advanced Mode is enabled.
+ */
+export const ACTIVE_ADVANCED_ITEMS = [
   {
-    key: 'dashboard',
-    label: 'Dashboard Analytics',
-    to: '/app/dashboard',
-    icon: BarChart3,
-    phaseLabel: 'Phase 2',
+    key: 'inventory',
+    label: 'Inventory',
+    to: '/app/inventory',
+    icon: Package,
   },
   {
-    key: 'pos',
-    label: 'POS Billing',
-    to: '/app/pos',
-    icon: ShoppingBag,
-    phaseLabel: 'Phase 3',
-  },
-  {
-    key: 'orders',
-    label: 'Orders',
-    to: '/app/orders',
-    icon: ClipboardList,
-    phaseLabel: 'Phase 3',
-  },
-  {
-    key: 'menu',
-    label: 'Menu',
-    to: '/app/menu',
-    icon: UtensilsCrossed,
-    phaseLabel: 'Phase 2',
-  },
-  {
-    key: 'tables',
-    label: 'Tables & QR',
-    to: '/app/tables',
-    icon: Store,
-    phaseLabel: 'Phase 4',
-  },
-  {
-    key: 'customers',
-    label: 'Customers',
-    to: '/app/customers',
-    icon: Users,
-    phaseLabel: 'Planned',
-  },
-  {
-    key: 'reports',
-    label: 'Reports',
-    to: '/app/reports',
-    icon: BarChart3,
-    phaseLabel: 'Planned',
+    key: 'recipes',
+    label: 'Recipes',
+    to: '/app/recipes',
+    icon: BookOpen,
   },
 ];
 
@@ -104,20 +128,6 @@ export const UPCOMING_STANDARD_ITEMS = [
  * Future modules shown when Advanced Mode is enabled.
  */
 export const UPCOMING_ADVANCED_ITEMS = [
-  {
-    key: 'inventory',
-    label: 'Inventory',
-    to: '/app/inventory',
-    icon: Package,
-    phaseLabel: 'Phase 6',
-  },
-  {
-    key: 'recipes',
-    label: 'Recipes',
-    to: '/app/recipes',
-    icon: BookOpen,
-    phaseLabel: 'Phase 6',
-  },
   {
     key: 'suppliers',
     label: 'Suppliers',

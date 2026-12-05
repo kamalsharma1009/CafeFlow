@@ -9,6 +9,11 @@ export function Dialog({ open, onClose, title, description, children, className 
   const titleId = useId();
   const descriptionId = useId();
   const panelRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -18,7 +23,7 @@ export function Dialog({ open, onClose, title, description, children, className 
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
-        onClose?.();
+        onCloseRef.current?.();
       }
     };
 
@@ -32,7 +37,7 @@ export function Dialog({ open, onClose, title, description, children, className 
         previouslyFocused.focus();
       }
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 

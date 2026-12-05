@@ -3,6 +3,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { ToastContainer } from './components/ui/index.js';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { BranchProvider } from './context/BranchContext.jsx';
+import { SocketProvider } from './context/SocketContext.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
 import { UiModeProvider } from './context/UiModeContext.jsx';
@@ -26,10 +27,12 @@ export function App() {
           <AuthProvider>
             <UiModeProvider>
               <BranchProvider>
-                <BrowserRouter>
-                  <AppRouter />
-                </BrowserRouter>
-                <ToastContainer />
+                <SocketProvider>
+                  <BrowserRouter>
+                    <AppRouter />
+                  </BrowserRouter>
+                  <ToastContainer />
+                </SocketProvider>
               </BranchProvider>
             </UiModeProvider>
           </AuthProvider>
