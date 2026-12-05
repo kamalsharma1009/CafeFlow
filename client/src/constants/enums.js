@@ -1,0 +1,83 @@
+/**
+ * Backend-confirmed enum definitions for CafeFlow Phase 1.
+ * Values mirror server/prisma/schema.prisma and server validation schemas.
+ */
+
+/** @type {ReadonlyArray<{ value: 'CAFE' | 'RESTAURANT' | 'CLOUD_KITCHEN' | 'BAKERY', label: string, description: string }>} */
+export const BUSINESS_CATEGORIES = [
+  {
+    value: 'CAFE',
+    label: 'Cafe & Coffee Shop',
+    description: 'Specialty coffee bars, tea houses, and quick-service cafes.',
+  },
+  {
+    value: 'RESTAURANT',
+    label: 'Restaurant',
+    description: 'Full-service dining, casual dining, or QSR outlets.',
+  },
+  {
+    value: 'CLOUD_KITCHEN',
+    label: 'Cloud Kitchen',
+    description: 'Delivery-first kitchen brands and virtual storefronts.',
+  },
+  {
+    value: 'BAKERY',
+    label: 'Bakery & Patisserie',
+    description: 'Artisanal bakeries, dessert counters, and cake studios.',
+  },
+];
+
+/** @type {ReadonlyArray<{ value: 'SINGLE_LOCATION' | 'MULTI_BRANCH' | 'CHAIN', label: string, description: string }>} */
+export const OPERATING_STRUCTURES = [
+  {
+    value: 'SINGLE_LOCATION',
+    label: 'Single Location',
+    description: 'One flagship cafe or restaurant managed from a unified workspace.',
+  },
+  {
+    value: 'MULTI_BRANCH',
+    label: 'Multi-Branch',
+    description: '2 to 10 outlets sharing menus, staff, and centralized oversight.',
+  },
+  {
+    value: 'CHAIN',
+    label: 'Restaurant Chain',
+    description: 'Large multi-city or franchise brand requiring advanced controls.',
+  },
+];
+
+/** @type {ReadonlyArray<{ value: 'NO_GST' | 'GST_REGULAR' | 'GST_COMPOSITION', label: string, description: string }>} */
+export const TAX_MODES = [
+  {
+    value: 'NO_GST',
+    label: 'No GST',
+    description: 'Business is not GST-registered.',
+  },
+  {
+    value: 'GST_REGULAR',
+    label: 'GST Regular',
+    description: 'Standard GST invoicing with item-level tax slabs.',
+  },
+  {
+    value: 'GST_COMPOSITION',
+    label: 'GST Composition',
+    description: 'Composition scheme dealer (cannot charge GST separately on bills).',
+  },
+];
+
+/** @type {ReadonlyArray<{ value: string, label: string }>} */
+export const TIMEZONE_OPTIONS = [
+  { value: 'Asia/Kolkata', label: 'Asia/Kolkata (IST, UTC+05:30)' },
+];
+
+/**
+ * Helper to look up a human-readable label for a backend enum value.
+ * @param {ReadonlyArray<{ value: string, label: string }>} options
+ * @param {string | null | undefined} value
+ * @returns {string}
+ */
+export function getEnumLabel(options, value) {
+  if (!value) return '—';
+  const match = options.find((item) => item.value === value);
+  return match ? match.label : value;
+}
