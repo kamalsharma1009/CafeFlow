@@ -93,6 +93,18 @@ enum RefundStatus {
   FAILED
 }
 
+enum TableStatus {
+  AVAILABLE
+  OCCUPIED
+  RESERVED
+  MAINTENANCE
+}
+
+enum QrCodeType {
+  TABLE
+  GENERAL
+}
+
 model Cafe {
   id                 String             @id @default(uuid()) @db.Uuid
   name               String             @db.VarChar(150)
@@ -117,6 +129,8 @@ model Cafe {
   orders          Order[]
   payments        Payment[]
   refunds         Refund[]
+  diningTables    DiningTable[]
+  qrCodes         QrCode[]
 
   @@map("cafes")
 }
@@ -136,10 +150,12 @@ model Branch {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  cafe     Cafe      @relation(fields: [cafeId], references: [id], onDelete: Cascade)
-  users    User[]
-  orders   Order[]
-  payments Payment[]
+  cafe         Cafe          @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  users        User[]
+  orders       Order[]
+  payments     Payment[]
+  diningTables DiningTable[]
+  qrCodes      QrCode[]
 
   @@unique([id, cafeId])
   @@unique([cafeId, code])
@@ -300,6 +316,8 @@ model Order {
   paidAmount     Decimal       @default(0) @map("paid_amount") @db.Decimal(10, 2)
   customerName   String?       @map("customer_name") @db.VarChar(120)
   customerPhone  String?       @map("customer_phone") @db.VarChar(20)
+  tableId        String?       @map("table_id") @db.Uuid
+  qrCodeId       String?       @map("qr_code_id") @db.Uuid
   notes          String?       @db.Text
   createdById    String?       @map("created_by_id") @db.Uuid
   createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
@@ -307,6 +325,8 @@ model Order {
 
   cafe          Cafe                 @relation(fields: [cafeId], references: [id], onDelete: Cascade)
   branch        Branch               @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  table         DiningTable?         @relation(fields: [tableId, branchId, cafeId], references: [id, branchId, cafeId], onDelete: Restrict)
+  qrCode        QrCode?              @relation(fields: [qrCodeId, cafeId], references: [id, cafeId], onDelete: Restrict)
   createdBy     User?                @relation("OrderCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   items         OrderItem[]
   statusHistory OrderStatusHistory[]
@@ -420,4 +440,51 @@ model Refund {
   @@index([paymentId])
   @@index([cafeId])
   @@map("refunds")
+}
+
+model DiningTable {
+  id          String      @id @default(uuid()) @db.Uuid
+  cafeId      String      @map("cafe_id") @db.Uuid
+  branchId    String      @map("branch_id") @db.Uuid
+  tableNumber String      @map("table_number") @db.VarChar(40)
+  capacity    Int         @default(4)
+  status      TableStatus @default(AVAILABLE)
+  isActive    Boolean     @default(true) @map("is_active")
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe    Cafe     @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch  Branch   @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  qrCodes QrCode[]
+  orders  Order[]
+
+  @@unique([id, cafeId])
+  @@unique([id, branchId, cafeId])
+  @@unique([branchId, tableNumber])
+  @@index([cafeId, branchId])
+  @@map("dining_tables")
+}
+
+model QrCode {
+  id            String     @id @default(uuid()) @db.Uuid
+  cafeId        String     @map("cafe_id") @db.Uuid
+  branchId      String     @map("branch_id") @db.Uuid
+  tableId       String?    @map("table_id") @db.Uuid
+  token         String     @unique @db.VarChar(128)
+  type          QrCodeType @default(TABLE)
+  label         String?    @db.VarChar(100)
+  isActive      Boolean    @default(true) @map("is_active")
+  lastScannedAt DateTime?  @map("last_scanned_at") @db.Timestamptz(3)
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe   Cafe         @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch Branch       @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  table  DiningTable? @relation(fields: [tableId, branchId, cafeId], references: [id, branchId, cafeId], onDelete: Cascade)
+  orders Order[]
+
+  @@unique([id, cafeId])
+  @@index([cafeId, branchId])
+  @@index([tableId])
+  @@map("qr_codes")
 }

@@ -1,6 +1,6 @@
 # CafeFlow — Project Status
 
-**Current Phase:** Phase 3 (POS, Central Order Engine & Payment Services) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
+**Current Phase:** Phase 4 (Tables, QR Tokens & Customer Ordering) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
 
 ## Completed in Phase 1
 - [x] JavaScript ES Modules (`"type": "module"`) backend initialized in `server/`
@@ -26,7 +26,14 @@
 - [x] Razorpay & Cashfree provider adapters (`src/providers/payments/`) with raw-body HMAC-SHA256 webhook verification (`POST /api/v1/payments/webhooks/:provider`)
 - [x] 34 automated Vitest + Supertest tests passing (mocked Prisma)
 
-## Pending Before Phase 4
+## Completed in Phase 4
+- [x] Normalized Prisma models for `dining_tables` and `qr_codes`, plus `tableId` / `qrCodeId` on `orders` with composite foreign keys
+- [x] Dining Tables CRUD & status management (`/api/v1/tables`)
+- [x] Secure 256-bit unguessable QR tokens supporting `TABLE` and `GENERAL` QR codes, activation/deactivation, and token rotation (`/api/v1/qr`)
+- [x] Public guest menu, guest checkout (via Central Order Engine), and guest order status (`/api/v1/public/qr/:token/*`)
+- [x] 40 automated Vitest + Supertest tests passing (mocked Prisma)
+
+## Pending Before Phase 5
 - [ ] Configure `server/.env` with Neon `development` branch `DATABASE_URL` and `DIRECT_URL`
 - [ ] Run Prisma migrations on Neon `development`
 - [ ] Verify `GET /api/v1/health` against live Neon PostgreSQL

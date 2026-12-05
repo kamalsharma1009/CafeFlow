@@ -103,3 +103,21 @@
 - `POST /api/v1/payments` (Bearer) — `{ orderId, method: 'CASH' | 'UPI' | 'CARD' | 'ONLINE', provider?, amount, idempotencyKey?, providerPaymentId? }` (supports split payments; rejects overpayment)
 - `POST /api/v1/payments/refunds` (Bearer) — `{ paymentId, amount, reason }`
 - `POST /api/v1/payments/webhooks/:provider` (Public — `provider`: `razorpay` | `cashfree`; verified via HMAC-SHA256 signature on raw request body)
+
+---
+
+### 10. Dining Tables (Phase 4)
+- `GET /api/v1/tables?branchId=&includeInactive=false` (Bearer)
+- `POST /api/v1/tables` (Bearer) — `{ branchId?, tableNumber, capacity?, status? }`
+- `GET /api/v1/tables/:tableId` (Bearer)
+- `PATCH /api/v1/tables/:tableId` (Bearer) — `{ tableNumber?, capacity?, status?, isActive? }`
+- `DELETE /api/v1/tables/:tableId` (Bearer — soft-deactivates)
+
+### 11. QR Management & Public Guest Ordering (Phase 4)
+- `GET /api/v1/qr?branchId=&type=` (Bearer)
+- `POST /api/v1/qr` (Owner) — `{ branchId?, type: 'TABLE' | 'GENERAL', tableId?, label? }`
+- `PATCH /api/v1/qr/:qrId` (Owner) — `{ label?, isActive? }`
+- `POST /api/v1/qr/:qrId/rotate` (Owner) — generates a fresh unguessable token
+- `GET /api/v1/public/qr/:token/menu` (Public) — resolves cafe/branch/table from token, updates `lastScannedAt`, returns active menu
+- `POST /api/v1/public/qr/:token/orders` (Public) — guest checkout via Central Order Engine (`source: 'QR'`)
+- `GET /api/v1/public/qr/:token/orders/:orderId` (Public) — guest order status tracking

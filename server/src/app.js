@@ -13,6 +13,8 @@ import categoriesRoutes from './modules/categories/categories.routes.js';
 import ordersRoutes from './modules/orders/orders.routes.js';
 import paymentsRoutes from './modules/payments/payments.routes.js';
 import { addonsRouter, menuRouter, productsRouter } from './modules/products/products.routes.js';
+import { publicQrRouter, qrRouter } from './modules/qr/qr.routes.js';
+import tablesRoutes from './modules/tables/tables.routes.js';
 import { sendError, sendSuccess } from './utils/apiResponse.js';
 
 export function createApp() {
@@ -73,6 +75,9 @@ export function createApp() {
   app.use('/api/v1/menu', menuRouter);
   app.use('/api/v1/orders', ordersRoutes);
   app.use('/api/v1/payments', paymentsRoutes);
+  app.use('/api/v1/tables', tablesRoutes);
+  app.use('/api/v1/qr', qrRouter);
+  app.use('/api/v1/public/qr', publicQrRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

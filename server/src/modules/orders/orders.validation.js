@@ -36,6 +36,7 @@ export const createOrderSchema = {
   body: z
     .object({
       branchId: z.string().uuid().optional(),
+      tableId: z.string().uuid().optional().nullable(),
       source: z.enum(['POS', 'QR', 'ONLINE']).default('POS'),
       type: z.enum(['DINE_IN', 'TAKEAWAY', 'DELIVERY']).default('DINE_IN'),
       idempotencyKey: z.string().trim().min(8).max(120).optional(),

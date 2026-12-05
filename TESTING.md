@@ -45,3 +45,7 @@ npm test
    - Overpayment rejection (`409`)
    - Partial refund updating order to `PARTIALLY_REFUNDED`
    - Razorpay webhook HMAC-SHA256 verification (rejects invalid `401`, settles valid `200`)
+8. `src/modules/tables/tables.test.js`
+   - Dining table creation in verified branch and cross-tenant 404 isolation
+9. `src/modules/qr/qr.test.js`
+   - Unguessable `TABLE` QR creation, inactive QR rejection (`404`), public menu retrieval, and guest checkout (`source: 'QR'`, `type: 'DINE_IN'`)

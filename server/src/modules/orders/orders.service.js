@@ -68,6 +68,16 @@ export async function createOrder({ cafeId, userId = null, userBranchId = null, 
     throw new AppError('Branch not found or inactive for this cafe.', 404);
   }
 
+  if (input.tableId) {
+    const table = await prisma.diningTable.findFirst({
+      where: { id: input.tableId, branchId: branch.id, cafeId, isActive: true },
+      select: { id: true },
+    });
+    if (!table) {
+      throw new AppError('Dining table not found or inactive for this branch.', 404);
+    }
+  }
+
   const productIds = [...new Set(input.items.map((item) => item.productId))];
   const allAddonIds = [...new Set(input.items.flatMap((item) => item.addonIds || []))];
 
@@ -178,6 +188,8 @@ export async function createOrder({ cafeId, userId = null, userBranchId = null, 
         paidAmount: '0.00',
         customerName: input.customerName ?? null,
         customerPhone: input.customerPhone ?? null,
+        tableId: input.tableId ?? null,
+        qrCodeId: input.qrCodeId ?? null,
         notes: input.notes ?? null,
         createdById: userId,
         items: {

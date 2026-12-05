@@ -107,3 +107,16 @@ Stateful session store for rotating refresh tokens.
 ### `payments` & `refunds`
 - `payments`: `provider` (`CASH | UPI | CARD | RAZORPAY | CASHFREE`), `method` (`CASH | UPI | CARD | ONLINE`), `status` (`PENDING | SUCCEEDED | FAILED | REFUNDED`), `amount` (`DECIMAL(10, 2)`), `provider_order_id`, `provider_payment_id`, `idempotency_key`
 - `refunds`: `payment_id`, `order_id`, `amount` (`DECIMAL(10, 2)`), `reason`, `status` (`PENDING | SUCCEEDED | FAILED`), `provider_refund_id`
+
+---
+
+## Phase 4 Tables (Tables & QR Codes)
+
+### `dining_tables`
+- `id` (`UUID`, PK), `cafe_id` (`UUID`), `branch_id` (`UUID`, composite FK `(branch_id, cafe_id)` -> `branches.(id, cafe_id)`)
+- `table_number` (`VARCHAR(40)`, unique per `branch_id`), `capacity` (`INT`), `status` (`AVAILABLE | OCCUPIED | RESERVED | MAINTENANCE`), `is_active` (`BOOLEAN`)
+- Composite unique key: `@@unique([id, branchId, cafeId])`
+
+### `qr_codes`
+- `id` (`UUID`, PK), `cafe_id` (`UUID`), `branch_id` (`UUID`), `table_id` (`UUID`, nullable, composite FK `(table_id, branch_id, cafe_id)` -> `dining_tables.(id, branch_id, cafe_id)`)
+- `token` (`VARCHAR(128)`, UNIQUE — 256-bit `base64url` random token), `type` (`TABLE | GENERAL`), `label` (`VARCHAR(100)`), `is_active`, `last_scanned_at`
