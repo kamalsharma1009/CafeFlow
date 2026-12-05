@@ -90,3 +90,16 @@
 - `PATCH /api/v1/addons/:addonId` (Owner)
 - `DELETE /api/v1/addons/:addonId` (Owner — soft-deactivates)
 - `GET /api/v1/menu` (Bearer) — returns `{ categories, globalAddons }` with active/available items for POS & menu rendering.
+
+---
+
+### 8. Central Orders (Phase 3)
+- `GET /api/v1/orders?branchId=&status=&paymentStatus=&source=&type=&page=1&limit=20` (Bearer)
+- `POST /api/v1/orders` (Bearer) — `{ branchId?, source?, type?, idempotencyKey?, customerName?, customerPhone?, notes?, items: [{ productId, variantId?, quantity, addonIds?, notes? }] }` (all prices & taxes calculated strictly on the backend)
+- `GET /api/v1/orders/:orderId` (Bearer)
+- `PATCH /api/v1/orders/:orderId/status` (Bearer) — `{ status: 'ACCEPTED' | 'PREPARING' | 'READY' | 'COMPLETED' | 'REJECTED' | 'CANCELLED', reason? }`
+
+### 9. Payments, Refunds & Webhooks (Phase 3)
+- `POST /api/v1/payments` (Bearer) — `{ orderId, method: 'CASH' | 'UPI' | 'CARD' | 'ONLINE', provider?, amount, idempotencyKey?, providerPaymentId? }` (supports split payments; rejects overpayment)
+- `POST /api/v1/payments/refunds` (Bearer) — `{ paymentId, amount, reason }`
+- `POST /api/v1/payments/webhooks/:provider` (Public — `provider`: `razorpay` | `cashfree`; verified via HMAC-SHA256 signature on raw request body)

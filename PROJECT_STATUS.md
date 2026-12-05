@@ -1,6 +1,6 @@
 # CafeFlow — Project Status
 
-**Current Phase:** Phase 2 (Categories, Products, Variants, Add-ons & Menu APIs) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
+**Current Phase:** Phase 3 (POS, Central Order Engine & Payment Services) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
 
 ## Completed in Phase 1
 - [x] JavaScript ES Modules (`"type": "module"`) backend initialized in `server/`
@@ -19,7 +19,14 @@
 - [x] Unified POS/Menu endpoint (`GET /api/v1/menu`)
 - [x] 25 automated Vitest + Supertest tests passing (mocked Prisma)
 
-## Pending Before Phase 3
+## Completed in Phase 3
+- [x] Normalized Prisma models for `orders`, `order_items`, `order_status_history`, `payments`, and `refunds` with `Decimal(10, 2)` financials and composite `(id, cafeId)` foreign keys
+- [x] Central Order Engine (`POST /api/v1/orders`, `GET /api/v1/orders`, `GET /api/v1/orders/:orderId`, `PATCH /api/v1/orders/:orderId/status`) with server-side DB pricing, historical item snapshots, idempotency, and state-machine transition validation
+- [x] Payments & Refunds (`POST /api/v1/payments`, `POST /api/v1/payments/refunds`) supporting split payments, overpayment protection, and partial/full refunds
+- [x] Razorpay & Cashfree provider adapters (`src/providers/payments/`) with raw-body HMAC-SHA256 webhook verification (`POST /api/v1/payments/webhooks/:provider`)
+- [x] 34 automated Vitest + Supertest tests passing (mocked Prisma)
+
+## Pending Before Phase 4
 - [ ] Configure `server/.env` with Neon `development` branch `DATABASE_URL` and `DIRECT_URL`
 - [ ] Run Prisma migrations on Neon `development`
 - [ ] Verify `GET /api/v1/health` against live Neon PostgreSQL

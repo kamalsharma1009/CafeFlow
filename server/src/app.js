@@ -10,6 +10,8 @@ import authRoutes from './modules/auth/auth.routes.js';
 import branchesRoutes from './modules/branches/branches.routes.js';
 import cafesRoutes from './modules/cafes/cafes.routes.js';
 import categoriesRoutes from './modules/categories/categories.routes.js';
+import ordersRoutes from './modules/orders/orders.routes.js';
+import paymentsRoutes from './modules/payments/payments.routes.js';
 import { addonsRouter, menuRouter, productsRouter } from './modules/products/products.routes.js';
 import { sendError, sendSuccess } from './utils/apiResponse.js';
 
@@ -33,7 +35,14 @@ export function createApp() {
     })
   );
 
-  app.use(express.json({ limit: '1mb' }));
+  app.use(
+    express.json({
+      limit: '1mb',
+      verify: (req, _res, buf) => {
+        req.rawBody = buf;
+      },
+    })
+  );
   app.use(cookieParser());
   app.use('/api/v1', apiRateLimiter);
 
@@ -62,6 +71,8 @@ export function createApp() {
   app.use('/api/v1/products', productsRouter);
   app.use('/api/v1/addons', addonsRouter);
   app.use('/api/v1/menu', menuRouter);
+  app.use('/api/v1/orders', ordersRoutes);
+  app.use('/api/v1/payments', paymentsRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

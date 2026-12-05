@@ -35,3 +35,13 @@ npm test
    - Category creation, duplicate name rejection (`409`), cross-tenant isolation (`404`), and delete guard when products exist (`409`)
 5. `src/modules/products/products.test.js`
    - Atomic product + variants creation, cross-tenant `categoryId` rejection (`404`), multiple default variant rejection (`400`), negative price validation (`400`), cafe-wide add-on creation, and unified `/api/v1/menu` response
+6. `src/modules/orders/orders.test.js`
+   - Rejects client-supplied pricing fields (`400`)
+   - Server-side DB pricing with variant + add-on + GST tax calculation
+   - Idempotent order replay (`200`)
+   - State-machine transition guard (`COMPLETED -> CANCELLED` rejected with `409`)
+7. `src/modules/payments/payments.test.js`
+   - Split/partial payment updating order to `PARTIALLY_PAID`
+   - Overpayment rejection (`409`)
+   - Partial refund updating order to `PARTIALLY_REFUNDED`
+   - Razorpay webhook HMAC-SHA256 verification (rejects invalid `401`, settles valid `200`)

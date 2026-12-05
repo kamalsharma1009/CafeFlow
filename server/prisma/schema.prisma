@@ -34,6 +34,65 @@ enum FoodType {
   VEGAN
 }
 
+enum OrderSource {
+  POS
+  QR
+  ONLINE
+}
+
+enum OrderType {
+  DINE_IN
+  TAKEAWAY
+  DELIVERY
+}
+
+enum OrderStatus {
+  PENDING
+  ACCEPTED
+  PREPARING
+  READY
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PARTIALLY_PAID
+  PAID
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentMethod {
+  CASH
+  UPI
+  CARD
+  ONLINE
+}
+
+enum PaymentProvider {
+  CASH
+  UPI
+  CARD
+  RAZORPAY
+  CASHFREE
+}
+
+enum PaymentRecordStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum RefundStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
 model Cafe {
   id                 String             @id @default(uuid()) @db.Uuid
   name               String             @db.VarChar(150)
@@ -55,6 +114,9 @@ model Cafe {
   products        Product[]
   productVariants ProductVariant[]
   addons          Addon[]
+  orders          Order[]
+  payments        Payment[]
+  refunds         Refund[]
 
   @@map("cafes")
 }
@@ -74,8 +136,10 @@ model Branch {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  cafe  Cafe   @relation(fields: [cafeId], references: [id], onDelete: Cascade)
-  users User[]
+  cafe     Cafe      @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  users    User[]
+  orders   Order[]
+  payments Payment[]
 
   @@unique([id, cafeId])
   @@unique([cafeId, code])
@@ -102,6 +166,10 @@ model User {
   cafe          Cafe           @relation(fields: [cafeId], references: [id], onDelete: Cascade)
   branch        Branch?        @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
   refreshTokens RefreshToken[]
+  createdOrders Order[]        @relation("OrderCreatedBy")
+  statusChanges OrderStatusHistory[]
+  payments      Payment[]
+  refunds       Refund[]
 
   @@index([cafeId])
   @@index([branchId])
@@ -213,4 +281,143 @@ model Addon {
   @@index([cafeId])
   @@index([cafeId, productId])
   @@map("addons")
+}
+
+model Order {
+  id             String        @id @default(uuid()) @db.Uuid
+  cafeId         String        @map("cafe_id") @db.Uuid
+  branchId       String        @map("branch_id") @db.Uuid
+  orderNumber    String        @map("order_number") @db.VarChar(40)
+  source         OrderSource   @default(POS)
+  type           OrderType     @default(DINE_IN)
+  status         OrderStatus   @default(PENDING)
+  paymentStatus  PaymentStatus @default(PENDING) @map("payment_status")
+  idempotencyKey String?       @map("idempotency_key") @db.VarChar(120)
+  subtotalAmount Decimal       @map("subtotal_amount") @db.Decimal(10, 2)
+  discountAmount Decimal       @default(0) @map("discount_amount") @db.Decimal(10, 2)
+  taxAmount      Decimal       @default(0) @map("tax_amount") @db.Decimal(10, 2)
+  totalAmount    Decimal       @map("total_amount") @db.Decimal(10, 2)
+  paidAmount     Decimal       @default(0) @map("paid_amount") @db.Decimal(10, 2)
+  customerName   String?       @map("customer_name") @db.VarChar(120)
+  customerPhone  String?       @map("customer_phone") @db.VarChar(20)
+  notes          String?       @db.Text
+  createdById    String?       @map("created_by_id") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe          Cafe                 @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch        Branch               @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  createdBy     User?                @relation("OrderCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  items         OrderItem[]
+  statusHistory OrderStatusHistory[]
+  payments      Payment[]
+  refunds       Refund[]
+
+  @@unique([id, cafeId])
+  @@unique([cafeId, orderNumber])
+  @@unique([cafeId, idempotencyKey])
+  @@index([cafeId, branchId, createdAt])
+  @@index([cafeId, status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id             String   @id @default(uuid()) @db.Uuid
+  cafeId         String   @map("cafe_id") @db.Uuid
+  orderId        String   @map("order_id") @db.Uuid
+  productId      String   @map("product_id") @db.Uuid
+  variantId      String?  @map("variant_id") @db.Uuid
+  productName    String   @map("product_name") @db.VarChar(150)
+  variantName    String?  @map("variant_name") @db.VarChar(80)
+  unitPrice      Decimal  @map("unit_price") @db.Decimal(10, 2)
+  taxRate        Decimal  @default(0) @map("tax_rate") @db.Decimal(5, 2)
+  quantity       Int
+  addonsSnapshot Json     @default("[]") @map("addons_snapshot")
+  addonsTotal    Decimal  @default(0) @map("addons_total") @db.Decimal(10, 2)
+  lineSubtotal   Decimal  @map("line_subtotal") @db.Decimal(10, 2)
+  lineTax        Decimal  @default(0) @map("line_tax") @db.Decimal(10, 2)
+  lineTotal      Decimal  @map("line_total") @db.Decimal(10, 2)
+  notes          String?  @db.VarChar(300)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  order Order @relation(fields: [orderId, cafeId], references: [id, cafeId], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([cafeId, productId])
+  @@map("order_items")
+}
+
+model OrderStatusHistory {
+  id          String       @id @default(uuid()) @db.Uuid
+  cafeId      String       @map("cafe_id") @db.Uuid
+  orderId     String       @map("order_id") @db.Uuid
+  fromStatus  OrderStatus? @map("from_status")
+  toStatus    OrderStatus  @map("to_status")
+  changedById String?      @map("changed_by_id") @db.Uuid
+  reason      String?      @db.VarChar(300)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  order     Order @relation(fields: [orderId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  changedBy User? @relation(fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+  @@index([cafeId])
+  @@map("order_status_history")
+}
+
+model Payment {
+  id                String              @id @default(uuid()) @db.Uuid
+  cafeId            String              @map("cafe_id") @db.Uuid
+  branchId          String              @map("branch_id") @db.Uuid
+  orderId           String              @map("order_id") @db.Uuid
+  provider          PaymentProvider
+  method            PaymentMethod
+  status            PaymentRecordStatus @default(PENDING)
+  amount            Decimal             @db.Decimal(10, 2)
+  currency          String              @default("INR") @db.VarChar(3)
+  providerOrderId   String?             @map("provider_order_id") @db.VarChar(120)
+  providerPaymentId String?             @map("provider_payment_id") @db.VarChar(120)
+  idempotencyKey    String?             @map("idempotency_key") @db.VarChar(120)
+  metadata          Json                @default("{}")
+  paidAt            DateTime?           @map("paid_at") @db.Timestamptz(3)
+  createdById       String?             @map("created_by_id") @db.Uuid
+  createdAt         DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe      Cafe     @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch    Branch   @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  order     Order    @relation(fields: [orderId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  createdBy User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  refunds   Refund[]
+
+  @@unique([id, cafeId])
+  @@unique([cafeId, idempotencyKey])
+  @@index([orderId])
+  @@index([providerOrderId])
+  @@index([cafeId, branchId, createdAt])
+  @@map("payments")
+}
+
+model Refund {
+  id               String       @id @default(uuid()) @db.Uuid
+  cafeId           String       @map("cafe_id") @db.Uuid
+  orderId          String       @map("order_id") @db.Uuid
+  paymentId        String       @map("payment_id") @db.Uuid
+  amount           Decimal      @db.Decimal(10, 2)
+  reason           String?      @db.VarChar(300)
+  status           RefundStatus @default(PENDING)
+  providerRefundId String?      @map("provider_refund_id") @db.VarChar(120)
+  createdById      String?      @map("created_by_id") @db.Uuid
+  createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe      Cafe    @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  order     Order   @relation(fields: [orderId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  payment   Payment @relation(fields: [paymentId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  createdBy User?   @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([paymentId])
+  @@index([cafeId])
+  @@map("refunds")
 }

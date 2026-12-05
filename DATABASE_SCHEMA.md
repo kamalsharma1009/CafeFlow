@@ -85,3 +85,25 @@ Stateful session store for rotating refresh tokens.
 ### `addons`
 - `id` (`UUID`, PK), `cafe_id` (`UUID`), `product_id` (`UUID`, nullable, composite FK `(product_id, cafe_id)` -> `products.(id, cafe_id)`, `ON DELETE CASCADE`)
 - `name` (`VARCHAR(100)`), `price` (`DECIMAL(10, 2)`), `food_type`, `is_available`, `is_active`
+
+---
+
+## Phase 3 Tables (Orders & Payments)
+
+### `orders`
+- `id` (`UUID`, PK), `cafe_id` (`UUID`), `branch_id` (`UUID`, composite FK `(branch_id, cafe_id)` -> `branches.(id, cafe_id)`)
+- `order_number` (`VARCHAR(40)`, unique per `cafe_id`), `idempotency_key` (`VARCHAR(120)`, unique per `cafe_id`)
+- `source` (`POS | QR | ONLINE`), `type` (`DINE_IN | TAKEAWAY | DELIVERY`)
+- `status` (`PENDING | ACCEPTED | PREPARING | READY | COMPLETED | REJECTED | CANCELLED`)
+- `payment_status` (`PENDING | PARTIALLY_PAID | PAID | FAILED | REFUNDED | PARTIALLY_REFUNDED`)
+- `subtotal_amount`, `discount_amount`, `tax_amount`, `total_amount`, `paid_amount` (`DECIMAL(10, 2)`)
+
+### `order_items`
+- Historical item snapshots: `product_id`, `variant_id`, `product_name`, `variant_name`, `unit_price`, `tax_rate`, `quantity`, `addons_snapshot` (`JSONB`), `addons_total`, `line_subtotal`, `line_tax`, `line_total`
+
+### `order_status_history`
+- Audit trail of order state transitions: `order_id`, `from_status`, `to_status`, `changed_by_id`, `reason`, `created_at`
+
+### `payments` & `refunds`
+- `payments`: `provider` (`CASH | UPI | CARD | RAZORPAY | CASHFREE`), `method` (`CASH | UPI | CARD | ONLINE`), `status` (`PENDING | SUCCEEDED | FAILED | REFUNDED`), `amount` (`DECIMAL(10, 2)`), `provider_order_id`, `provider_payment_id`, `idempotency_key`
+- `refunds`: `payment_id`, `order_id`, `amount` (`DECIMAL(10, 2)`), `reason`, `status` (`PENDING | SUCCEEDED | FAILED`), `provider_refund_id`
