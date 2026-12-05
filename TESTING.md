@@ -1,0 +1,37 @@
+# CafeFlow — Testing Guide
+
+## Test Stack
+- **Vitest** (`vitest run`)
+- **Supertest** (HTTP endpoint assertions)
+
+## Running Tests
+```bash
+cd server
+npm test
+```
+
+## Phase 1 Test Coverage
+1. `src/modules/auth/auth.test.js`
+   - Health check endpoint
+   - Atomic cafe registration (`$transaction`, primary owner creation, `HttpOnly` refresh cookie)
+   - Rejection of client-supplied `cafeId`
+   - Login flow & cookie issuance
+   - Concurrency-safe refresh rotation (rejecting concurrent consumption)
+   - Refresh token reuse detection (revoking all sessions + incrementing `tokenVersion`)
+   - Deterministic logout via Bearer `sid` when cookie is absent
+   - Immediate access-token rejection when `tokenVersion` is incremented
+2. `src/modules/cafes/cafes.test.js`
+   - Authenticated cafe profile retrieval
+   - GSTIN format validation
+   - Owner-only update enforcement
+3. `src/modules/branches/branches.test.js`
+   - Unauthenticated rejection (`401`)
+   - Cross-tenant branch access rejection (`404`)
+   - Non-owner branch creation rejection (`403`)
+   - Main branch deactivation guard (`400`)
+
+> **Note:** Phase 1 tests currently mock `prisma` so they run without live Neon credentials. Once `server/.env` is configured with your Neon `development` branch URLs, we will also run live database migration and integration verification.
+4. `src/modules/categories/categories.test.js`
+   - Category creation, duplicate name rejection (`409`), cross-tenant isolation (`404`), and delete guard when products exist (`409`)
+5. `src/modules/products/products.test.js`
+   - Atomic product + variants creation, cross-tenant `categoryId` rejection (`404`), multiple default variant rejection (`400`), negative price validation (`400`), cafe-wide add-on creation, and unified `/api/v1/menu` response

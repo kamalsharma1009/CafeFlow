@@ -1,0 +1,92 @@
+# CafeFlow — API Documentation (Phase 1)
+
+**Base URL:** `/api/v1`
+
+## Standard Response Format
+
+### Success
+```json
+{
+  "success": true,
+  "data": {},
+  "message": "Success"
+}
+```
+
+### Error
+```json
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": [
+    { "field": "body.email", "message": "Valid email is required" }
+  ]
+}
+```
+
+## Frontend Integration Notes (for Yash)
+- Include `credentials: 'include'` (in `fetch`) or `withCredentials: true` (in `axios`) so the `HttpOnly` refresh cookie (`cafeflow_refresh_token`) is sent to `/api/v1/auth/refresh` and `/api/v1/auth/logout`.
+- Store `accessToken` in memory (not `localStorage` if avoidable) and send it as `Authorization: Bearer <accessToken>` on protected routes.
+- When a protected call returns `401`, call `POST /api/v1/auth/refresh` once; if refresh fails with `401`, redirect to login.
+
+---
+
+## Endpoints
+
+### 1. Health Check
+- `GET /api/v1/health` (Public)
+
+### 2. Auth
+- `POST /api/v1/auth/register-cafe` (Public)
+  - Body: `{ cafeName, businessCategory, operatingStructure, gstin?, taxMode?, mainBranchName?, branchPhone?, address?, city?, state?, pincode?, ownerName, email, phone?, password }`
+  - Returns `201`: `{ accessToken, user, cafe, branch }` + sets `HttpOnly` refresh cookie.
+- `POST /api/v1/auth/login` (Public)
+  - Body: `{ email, password }`
+  - Returns `200`: `{ accessToken, user, cafe, branch }` + sets `HttpOnly` refresh cookie.
+- `POST /api/v1/auth/refresh` (Refresh Cookie)
+  - Rotates refresh token and returns `200`: `{ accessToken, user, cafe, branch }`.
+- `POST /api/v1/auth/logout` (Refresh Cookie or Bearer `sid`)
+  - Revokes current session and clears refresh cookie.
+- `POST /api/v1/auth/logout-all` (Bearer)
+  - Revokes all sessions and increments `tokenVersion` for immediate access-token invalidation.
+- `GET /api/v1/auth/me` (Bearer)
+  - Returns `{ user, cafe, branch }`.
+
+### 3. Cafes
+- `GET /api/v1/cafes/current` (Bearer)
+- `PATCH /api/v1/cafes/current` (Owner)
+  - Body: `{ name?, businessCategory?, operatingStructure?, gstin?, taxMode?, timezone? }`
+
+### 4. Branches
+- `GET /api/v1/branches` (Bearer)
+- `POST /api/v1/branches` (Owner)
+  - Body: `{ name, code, phone?, address?, city?, state?, pincode? }`
+- `GET /api/v1/branches/:branchId` (Bearer)
+- `PATCH /api/v1/branches/:branchId` (Owner)
+  - Body: `{ name?, phone?, address?, city?, state?, pincode?, isActive? }`
+
+---
+
+### 5. Categories (Phase 2)
+- `GET /api/v1/categories?includeInactive=false` (Bearer)
+- `POST /api/v1/categories` (Owner) — `{ name, description?, sortOrder?, isActive? }`
+- `GET /api/v1/categories/:categoryId` (Bearer)
+- `PATCH /api/v1/categories/:categoryId` (Owner)
+- `DELETE /api/v1/categories/:categoryId` (Owner — fails with `409` if products exist)
+
+### 6. Products & Variants (Phase 2)
+- `GET /api/v1/products?categoryId=&foodType=&search=&isAvailable=&includeInactive=&page=1&limit=20` (Bearer)
+- `POST /api/v1/products` (Owner) — `{ categoryId, name, description?, sku?, foodType?, basePrice, taxRate?, hsnSacCode?, isAvailable?, isActive?, sortOrder?, variants?: [{ name, price, isDefault?, isAvailable?, sortOrder? }] }`
+- `GET /api/v1/products/:productId` (Bearer)
+- `PATCH /api/v1/products/:productId` (Owner)
+- `DELETE /api/v1/products/:productId` (Owner — soft-deactivates `isActive: false, isAvailable: false`)
+- `POST /api/v1/products/:productId/variants` (Owner)
+- `PATCH /api/v1/products/:productId/variants/:variantId` (Owner)
+- `DELETE /api/v1/products/:productId/variants/:variantId` (Owner)
+
+### 7. Add-ons & Unified Menu (Phase 2)
+- `GET /api/v1/addons?productId=&includeInactive=false` (Bearer)
+- `POST /api/v1/addons` (Owner) — `{ productId?, name, price, foodType?, isAvailable?, isActive? }` (`productId: null` creates a cafe-wide add-on)
+- `PATCH /api/v1/addons/:addonId` (Owner)
+- `DELETE /api/v1/addons/:addonId` (Owner — soft-deactivates)
+- `GET /api/v1/menu` (Bearer) — returns `{ categories, globalAddons }` with active/available items for POS & menu rendering.

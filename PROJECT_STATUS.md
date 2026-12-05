@@ -1,0 +1,32 @@
+# CafeFlow — Project Status
+
+**Current Phase:** Phase 2 (Categories, Products, Variants, Add-ons & Menu APIs) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
+
+## Completed in Phase 1
+- [x] JavaScript ES Modules (`"type": "module"`) backend initialized in `server/`
+- [x] Express.js app with `helmet`, `cors` (credentials + explicit `ALLOWED_ORIGINS`), `cookie-parser`, rate limiting, and global error handling
+- [x] Zod environment & request validation (`src/config/env.js`, `src/middleware/validate.js`)
+- [x] Neon-ready Prisma v6 schema (`cafes`, `branches`, `users`, `refresh_tokens`)
+- [x] Atomic cafe registration, login, concurrency-safe refresh-token rotation + reuse detection, deterministic logout, `logout-all`, and `/auth/me`
+- [x] Cafe profile APIs & Branch management APIs
+
+## Completed in Phase 2
+- [x] Normalized Prisma models for `categories`, `products`, `product_variants`, and `addons` with `Decimal(10, 2)` pricing, `FoodType` enum (`VEG | NON_VEG | EGG | VEGAN`), and composite `(id, cafeId)` foreign keys
+- [x] Categories CRUD (`GET/POST/PATCH/DELETE /api/v1/categories`) with duplicate-name and non-empty-category delete guards
+- [x] Products CRUD (`GET/POST/PATCH/DELETE /api/v1/products`) with atomic inline variant creation, pagination/search/filters, and soft-deactivation
+- [x] Variants sub-routes (`POST/PATCH/DELETE /api/v1/products/:productId/variants`) with single-default enforcement
+- [x] Add-ons CRUD (`GET/POST/PATCH/DELETE /api/v1/addons`) supporting both cafe-wide and product-specific add-ons
+- [x] Unified POS/Menu endpoint (`GET /api/v1/menu`)
+- [x] 25 automated Vitest + Supertest tests passing (mocked Prisma)
+
+## Pending Before Phase 3
+- [ ] Configure `server/.env` with Neon `development` branch `DATABASE_URL` and `DIRECT_URL`
+- [ ] Run Prisma migrations on Neon `development`
+- [ ] Verify `GET /api/v1/health` against live Neon PostgreSQL
+
+## Upcoming Phases
+- **Phase 2:** Categories, products, variants, and add-ons
+- **Phase 3:** POS, central order engine, and payments (Razorpay/Cashfree)
+- **Phase 4:** Dining tables, QR tokens, and customer ordering
+- **Phase 5:** Socket.IO and Kitchen Display System (KDS)
+- **Phase 6:** Recipes and concurrency-safe inventory engine
