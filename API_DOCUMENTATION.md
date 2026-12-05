@@ -173,3 +173,19 @@
 - `GET /api/v1/dashboard/summary?branchId=&date=YYYY-MM-DD` (Bearer)
 - `GET /api/v1/reports/sales?branchId=&from=YYYY-MM-DD&to=YYYY-MM-DD` (Bearer)
 - `GET /api/v1/reports/top-products?branchId=&from=YYYY-MM-DD&to=YYYY-MM-DD&limit=10` (Bearer)
+
+---
+
+### 17. Suppliers, Purchases & Finance (Phase 8)
+- `GET /api/v1/suppliers` / `POST /api/v1/suppliers` / `PATCH /api/v1/suppliers/:supplierId` (`inventory` permission)
+- `GET /api/v1/purchases` / `POST /api/v1/purchases` (`inventory` permission)
+- `POST /api/v1/purchases/:poId/receive` (`inventory:APPROVE` — receives goods and atomically increases ingredient `onHandQty` + `PURCHASE` movement)
+- `GET /api/v1/finance/expenses?branchId=&category=&from=&to=` / `POST /api/v1/finance/expenses` (`finance` permission)
+
+### 18. Permissions, Employees, Attendance & Subscriptions (Phase 9 & 10)
+- `GET /api/v1/permissions/roles` / `POST /api/v1/permissions/roles` *(Owner)*
+- `PUT /api/v1/permissions/users/:userId/roles` *(Owner)*
+- `GET /api/v1/users/employees` / `POST /api/v1/users/employees` (`employees` permission; `createLogin` optional)
+- `PATCH /api/v1/users/:userId/status` (`employees:EDIT` — blocks demoting/deactivating primary owner)
+- `POST /api/v1/users/attendance` (`employees:EDIT`)
+- `GET /api/v1/subscriptions/current` / `PATCH /api/v1/subscriptions/current` *(Owner)*

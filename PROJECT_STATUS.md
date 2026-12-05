@@ -1,6 +1,6 @@
 # CafeFlow — Project Status
 
-**Current Phase:** Phase 7 (Billing, PDF Invoices, Customers CRM & Analytics) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
+**Current Phase:** Phases 1–10 Backend Complete — **Code Complete, Awaiting Neon Dev Credentials for Live Migration**
 
 ## Completed in Phase 1
 - [x] JavaScript ES Modules (`"type": "module"`) backend initialized in `server/`
@@ -53,7 +53,16 @@
 - [x] Dashboard Summary (`GET /api/v1/dashboard/summary`) and Sales/Top-Products Reports (`/api/v1/reports/sales`, `/api/v1/reports/top-products`)
 - [x] 60 automated Vitest + Supertest tests passing (mocked Prisma)
 
-## Pending Before Phase 8
+## Completed in Phases 8, 9 & 10
+- [x] Normalized Prisma models for `suppliers`, `purchase_orders`, `purchase_items`, `goods_receipts`, `expenses`, `roles`, `permissions`, `role_permissions`, `user_roles`, `employees`, `attendance`, `subscriptions`, and `audit_logs` (all 38 normalized tables complete)
+- [x] Suppliers, Purchase Orders & Goods Receipts (`/api/v1/suppliers`, `/api/v1/purchases`) with atomic inward stock updates (`PURCHASE` movements)
+- [x] Finance & Expenses APIs (`/api/v1/finance/expenses`)
+- [x] Configurable RBAC (`requirePermission(resource, action)` with owner auto-bypass), Roles & Permissions APIs (`/api/v1/permissions`)
+- [x] Employees (optional login account), Attendance & Primary Owner Protection (`/api/v1/users`)
+- [x] SaaS Subscriptions & Entitlements (`/api/v1/subscriptions/current`) and immutable `audit_logs` (`src/utils/audit.js`)
+- [x] 64 automated Vitest + Supertest tests passing across 18 test files (mocked Prisma)
+
+## Pending Live Environment Setup
 - [ ] Configure `server/.env` with Neon `development` branch `DATABASE_URL` and `DIRECT_URL`
 - [ ] Run Prisma migrations on Neon `development`
 - [ ] Verify `GET /api/v1/health` against live Neon PostgreSQL

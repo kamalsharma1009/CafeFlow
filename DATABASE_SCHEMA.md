@@ -151,3 +151,20 @@ Stateful session store for rotating refresh tokens.
 ### `invoices` & `invoice_items`
 - `invoices`: `order_id` (unique), `invoice_number` (unique per cafe), `tax_mode` snapshot, `seller_gstin`, `buyer_gstin`, `subtotal_amount`, `cgst_amount`, `sgst_amount`, `igst_amount`, `total_tax_amount`, `total_amount`
 - `invoice_items`: `description`, `hsn_sac_code`, `quantity`, `unit_price`, `tax_rate`, `cgst_amount`, `sgst_amount`, `line_total`
+
+---
+
+## Phases 8 & 9 Tables (Procurement, Finance, RBAC, Employees, Subscriptions & Audit)
+
+### Procurement & Finance
+- `suppliers`: `cafe_id`, `name`, `contact_name`, `phone`, `email`, `gstin`, `address`
+- `purchase_orders`: `po_number`, `status` (`DRAFT | ORDERED | PARTIALLY_RECEIVED | RECEIVED | CANCELLED`), `total_amount`
+- `purchase_items`: `ordered_qty`, `received_qty`, `unit_cost`, `line_total`
+- `goods_receipts`: `receipt_number`, `purchase_order_id`, `received_by_id`
+- `expenses`: `category` (`RENT | UTILITIES | SALARY | INGREDIENTS | MAINTENANCE | MARKETING | OTHER`), `amount`, `expense_date`, `payment_method`
+
+### RBAC, Employees, Subscriptions & Audit
+- `roles`, `permissions` (`VIEW | CREATE | EDIT | DELETE | APPROVE`), `role_permissions`, `user_roles`
+- `employees` (optional `user_id`), `attendance` (`PRESENT | ABSENT | HALF_DAY | LEAVE`)
+- `subscriptions`: `plan` (`FREE_TRIAL | STARTER | GROWTH | ENTERPRISE`), `status`, `max_branches`, `max_users`, `features` (`JSONB`)
+- `audit_logs`: immutable security & mutation audit trail

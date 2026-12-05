@@ -63,3 +63,7 @@ npm test
     - `GST_REGULAR` CGST/SGST split and `PDFKit` PDF stream verification (`%PDF-`)
 16. `src/modules/reports/reports.test.js`
     - Dashboard daily summary aggregation and top-products ranking
+17. `src/modules/purchases/purchases.test.js`
+    - Goods receipt inward stock increment and PO status transition to `RECEIVED`
+18. `src/modules/users/users.test.js`
+    - RBAC permission enforcement (`403`), primary-owner demotion/deactivation protection (`403`), and employee creation without login account

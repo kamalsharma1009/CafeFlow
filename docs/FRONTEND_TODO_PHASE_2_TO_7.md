@@ -164,3 +164,4 @@ npm install socket.io-client
 1. **Dashboard Home:** KPI cards from `/dashboard/summary` (Total Orders, Gross Revenue, Collected Payments, Low-Stock Alert count, Active Tables).
 2. **Customers Page:** Searchable CRM table + detail drawer with consent toggles (`SMS` / `WHATSAPP` / `EMAIL`).
 3. **Invoices & Reports Pages:** Invoice history with "Download PDF" button, date-range sales breakdown, and top-selling products table.
+

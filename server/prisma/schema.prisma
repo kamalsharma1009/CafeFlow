@@ -147,6 +147,60 @@ enum ConsentPurpose {
   LOYALTY
 }
 
+enum PurchaseOrderStatus {
+  DRAFT
+  ORDERED
+  PARTIALLY_RECEIVED
+  RECEIVED
+  CANCELLED
+}
+
+enum ExpenseCategory {
+  RENT
+  UTILITIES
+  SALARY
+  INGREDIENTS
+  MAINTENANCE
+  MARKETING
+  OTHER
+}
+
+enum ExpensePaymentMethod {
+  CASH
+  UPI
+  CARD
+  BANK_TRANSFER
+}
+
+enum PermissionAction {
+  VIEW
+  CREATE
+  EDIT
+  DELETE
+  APPROVE
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  HALF_DAY
+  LEAVE
+}
+
+enum SubscriptionPlan {
+  FREE_TRIAL
+  STARTER
+  GROWTH
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+}
+
 model Cafe {
   id                 String             @id @default(uuid()) @db.Uuid
   name               String             @db.VarChar(150)
@@ -182,6 +236,16 @@ model Cafe {
   customers       Customer[]
   customerConsents CustomerConsent[]
   invoices        Invoice[]
+  suppliers       Supplier[]
+  purchaseOrders  PurchaseOrder[]
+  goodsReceipts   GoodsReceipt[]
+  expenses        Expense[]
+  roles           Role[]
+  userRoles       UserRole[]
+  employees       Employee[]
+  attendanceRecords Attendance[]
+  subscription    Subscription?
+  auditLogs       AuditLog[]
 
   @@map("cafes")
 }
@@ -213,6 +277,11 @@ model Branch {
   stockAdjustments StockAdjustment[]
   wastageRecords WastageRecord[]
   invoices     Invoice[]
+  purchaseOrders PurchaseOrder[]
+  goodsReceipts GoodsReceipt[]
+  expenses     Expense[]
+  employees    Employee[]
+  attendanceRecords Attendance[]
 
   @@unique([id, cafeId])
   @@unique([cafeId, code])
@@ -246,6 +315,12 @@ model User {
   stockMovements StockMovement[]
   stockAdjustments StockAdjustment[]
   wastageRecords WastageRecord[]
+  userRoles      UserRole[]
+  employee       Employee?
+  purchaseOrders PurchaseOrder[]
+  goodsReceipts  GoodsReceipt[]
+  expenses       Expense[]
+  auditLogs      AuditLog[]
 
   @@index([cafeId])
   @@index([branchId])
@@ -579,6 +654,7 @@ model Ingredient {
   reservations StockReservation[]
   adjustments  StockAdjustment[]
   wastages     WastageRecord[]
+  purchaseItems PurchaseItem[]
 
   @@unique([id, cafeId])
   @@unique([id, branchId, cafeId])
@@ -816,4 +892,269 @@ model InvoiceItem {
 
   @@index([invoiceId])
   @@map("invoice_items")
+}
+
+// ==========================================
+// Phase 8: Suppliers, Purchases & Finance
+// ==========================================
+
+model Supplier {
+  id          String   @id @default(uuid()) @db.Uuid
+  cafeId      String   @map("cafe_id") @db.Uuid
+  name        String   @db.VarChar(150)
+  contactName String?  @map("contact_name") @db.VarChar(120)
+  phone       String?  @db.VarChar(20)
+  email       String?  @db.VarChar(255)
+  gstin       String?  @db.VarChar(15)
+  address     String?  @db.Text
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe           Cafe            @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  purchaseOrders PurchaseOrder[]
+
+  @@unique([id, cafeId])
+  @@index([cafeId])
+  @@map("suppliers")
+}
+
+model PurchaseOrder {
+  id          String              @id @default(uuid()) @db.Uuid
+  cafeId      String              @map("cafe_id") @db.Uuid
+  branchId    String              @map("branch_id") @db.Uuid
+  supplierId  String              @map("supplier_id") @db.Uuid
+  poNumber    String              @map("po_number") @db.VarChar(40)
+  status      PurchaseOrderStatus @default(DRAFT)
+  totalAmount Decimal             @default(0) @map("total_amount") @db.Decimal(12, 2)
+  notes       String?             @db.Text
+  orderedAt   DateTime?           @map("ordered_at") @db.Timestamptz(3)
+  receivedAt  DateTime?           @map("received_at") @db.Timestamptz(3)
+  createdById String?             @map("created_by_id") @db.Uuid
+  createdAt   DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe          Cafe           @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch        Branch         @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  supplier      Supplier       @relation(fields: [supplierId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  createdBy     User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  items         PurchaseItem[]
+  goodsReceipts GoodsReceipt[]
+
+  @@unique([id, cafeId])
+  @@unique([cafeId, poNumber])
+  @@index([cafeId, branchId])
+  @@map("purchase_orders")
+}
+
+model PurchaseItem {
+  id              String   @id @default(uuid()) @db.Uuid
+  cafeId          String   @map("cafe_id") @db.Uuid
+  purchaseOrderId String   @map("purchase_order_id") @db.Uuid
+  ingredientId    String   @map("ingredient_id") @db.Uuid
+  orderedQty      Decimal  @map("ordered_qty") @db.Decimal(12, 3)
+  receivedQty     Decimal  @default(0) @map("received_qty") @db.Decimal(12, 3)
+  unitCost        Decimal  @map("unit_cost") @db.Decimal(10, 2)
+  lineTotal       Decimal  @map("line_total") @db.Decimal(12, 2)
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  ingredient    Ingredient    @relation(fields: [ingredientId, cafeId], references: [id, cafeId], onDelete: Restrict)
+
+  @@unique([purchaseOrderId, ingredientId])
+  @@index([cafeId, purchaseOrderId])
+  @@map("purchase_items")
+}
+
+model GoodsReceipt {
+  id              String   @id @default(uuid()) @db.Uuid
+  cafeId          String   @map("cafe_id") @db.Uuid
+  branchId        String   @map("branch_id") @db.Uuid
+  purchaseOrderId String   @map("purchase_order_id") @db.Uuid
+  receiptNumber   String   @map("receipt_number") @db.VarChar(40)
+  notes           String?  @db.Text
+  receivedById    String?  @map("received_by_id") @db.Uuid
+  receivedAt      DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  cafe          Cafe          @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch        Branch        @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  receivedBy    User?         @relation(fields: [receivedById], references: [id], onDelete: SetNull)
+
+  @@unique([cafeId, receiptNumber])
+  @@index([cafeId, branchId])
+  @@map("goods_receipts")
+}
+
+model Expense {
+  id            String               @id @default(uuid()) @db.Uuid
+  cafeId        String               @map("cafe_id") @db.Uuid
+  branchId      String               @map("branch_id") @db.Uuid
+  category      ExpenseCategory
+  title         String               @db.VarChar(150)
+  amount        Decimal              @db.Decimal(12, 2)
+  expenseDate   DateTime             @map("expense_date") @db.Date
+  paymentMethod ExpensePaymentMethod @default(CASH) @map("payment_method")
+  notes         String?              @db.Text
+  createdById   String?              @map("created_by_id") @db.Uuid
+  createdAt     DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime             @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe      Cafe   @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch    Branch @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  createdBy User?  @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([cafeId, branchId, expenseDate])
+  @@map("expenses")
+}
+
+// ==========================================
+// Phase 9: RBAC, Employees, Attendance, Subscriptions & Audit
+// ==========================================
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  cafeId      String   @map("cafe_id") @db.Uuid
+  name        String   @db.VarChar(80)
+  description String?  @db.VarChar(255)
+  isSystem    Boolean  @default(false) @map("is_system")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe            Cafe             @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  rolePermissions RolePermission[]
+  userRoles       UserRole[]
+
+  @@unique([id, cafeId])
+  @@unique([cafeId, name])
+  @@index([cafeId])
+  @@map("roles")
+}
+
+model Permission {
+  id          String           @id @default(uuid()) @db.Uuid
+  resource    String           @db.VarChar(60)
+  action      PermissionAction
+  description String?          @db.VarChar(200)
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  rolePermissions RolePermission[]
+
+  @@unique([resource, action])
+  @@map("permissions")
+}
+
+model RolePermission {
+  id           String   @id @default(uuid()) @db.Uuid
+  roleId       String   @map("role_id") @db.Uuid
+  permissionId String   @map("permission_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserRole {
+  id        String   @id @default(uuid()) @db.Uuid
+  cafeId    String   @map("cafe_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  roleId    String   @map("role_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  cafe Cafe @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId, cafeId], references: [id, cafeId], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+  @@index([cafeId, userId])
+  @@map("user_roles")
+}
+
+model Employee {
+  id          String    @id @default(uuid()) @db.Uuid
+  cafeId      String    @map("cafe_id") @db.Uuid
+  branchId    String?   @map("branch_id") @db.Uuid
+  userId      String?   @unique @map("user_id") @db.Uuid
+  fullName    String    @map("full_name") @db.VarChar(120)
+  phone       String?   @db.VarChar(20)
+  email       String?   @db.VarChar(255)
+  designation String    @db.VarChar(80)
+  salary      Decimal?  @db.Decimal(10, 2)
+  joinedAt    DateTime? @map("joined_at") @db.Date
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe       Cafe         @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch     Branch?      @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  user       User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  attendance Attendance[]
+
+  @@unique([id, cafeId])
+  @@index([cafeId, branchId])
+  @@map("employees")
+}
+
+model Attendance {
+  id         String           @id @default(uuid()) @db.Uuid
+  cafeId     String           @map("cafe_id") @db.Uuid
+  branchId   String           @map("branch_id") @db.Uuid
+  employeeId String           @map("employee_id") @db.Uuid
+  date       DateTime         @db.Date
+  status     AttendanceStatus @default(PRESENT)
+  checkInAt  DateTime?        @map("check_in_at") @db.Timestamptz(3)
+  checkOutAt DateTime?        @map("check_out_at") @db.Timestamptz(3)
+  notes      String?          @db.VarChar(300)
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe     Cafe     @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch   Branch   @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  employee Employee @relation(fields: [employeeId, cafeId], references: [id, cafeId], onDelete: Cascade)
+
+  @@unique([employeeId, date])
+  @@index([cafeId, branchId, date])
+  @@map("attendance")
+}
+
+model Subscription {
+  id                 String             @id @default(uuid()) @db.Uuid
+  cafeId             String             @unique @map("cafe_id") @db.Uuid
+  plan               SubscriptionPlan   @default(FREE_TRIAL)
+  status             SubscriptionStatus @default(TRIALING)
+  maxBranches        Int                @default(1) @map("max_branches")
+  maxUsers           Int                @default(5) @map("max_users")
+  features           Json               @default("{}")
+  currentPeriodStart DateTime           @default(now()) @map("current_period_start") @db.Timestamptz(3)
+  currentPeriodEnd   DateTime?          @map("current_period_end") @db.Timestamptz(3)
+  createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe Cafe @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  cafeId     String   @map("cafe_id") @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  action     String   @db.VarChar(80)
+  resource   String   @db.VarChar(80)
+  resourceId String?  @map("resource_id") @db.Uuid
+  details    Json     @default("{}")
+  ipAddress  String?  @map("ip_address") @db.VarChar(64)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  cafe Cafe  @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([cafeId, createdAt])
+  @@index([cafeId, resource, resourceId])
+  @@map("audit_logs")
 }

@@ -12,16 +12,22 @@ import cafesRoutes from './modules/cafes/cafes.routes.js';
 import categoriesRoutes from './modules/categories/categories.routes.js';
 import customersRoutes from './modules/customers/customers.routes.js';
 import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
+import financeRoutes from './modules/finance/finance.routes.js';
 import inventoryRoutes from './modules/inventory/inventory.routes.js';
 import invoicesRoutes from './modules/invoices/invoices.routes.js';
 import kitchenRoutes from './modules/kitchen/kitchen.routes.js';
 import ordersRoutes from './modules/orders/orders.routes.js';
 import paymentsRoutes from './modules/payments/payments.routes.js';
+import permissionsRoutes from './modules/permissions/permissions.routes.js';
 import { addonsRouter, menuRouter, productsRouter } from './modules/products/products.routes.js';
+import purchasesRoutes from './modules/purchases/purchases.routes.js';
 import { publicQrRouter, qrRouter } from './modules/qr/qr.routes.js';
 import recipesRoutes from './modules/recipes/recipes.routes.js';
 import reportsRoutes from './modules/reports/reports.routes.js';
+import subscriptionsRoutes from './modules/subscriptions/subscriptions.routes.js';
+import suppliersRoutes from './modules/suppliers/suppliers.routes.js';
 import tablesRoutes from './modules/tables/tables.routes.js';
+import usersRoutes from './modules/users/users.routes.js';
 import { sendError, sendSuccess } from './utils/apiResponse.js';
 
 export function createApp() {
@@ -92,6 +98,12 @@ export function createApp() {
   app.use('/api/v1/invoices', invoicesRoutes);
   app.use('/api/v1/dashboard', dashboardRoutes);
   app.use('/api/v1/reports', reportsRoutes);
+  app.use('/api/v1/suppliers', suppliersRoutes);
+  app.use('/api/v1/purchases', purchasesRoutes);
+  app.use('/api/v1/finance', financeRoutes);
+  app.use('/api/v1/permissions', permissionsRoutes);
+  app.use('/api/v1/users', usersRoutes);
+  app.use('/api/v1/subscriptions', subscriptionsRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
