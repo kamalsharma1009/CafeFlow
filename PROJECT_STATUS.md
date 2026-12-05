@@ -64,3 +64,39 @@
 - **Phase 4:** Dining tables, QR tokens, and customer ordering
 - **Phase 5:** Socket.IO and Kitchen Display System (KDS)
 - **Phase 6:** Recipes and concurrency-safe inventory engine
+
+---
+
+# CafeFlow Frontend — Phase 1 Status
+
+**Current Implementation Stage:** Phase 1 Stage 7 Complete (Foundation, Routing/Layout, Auth/Refresh, Onboarding, Cafe & Branch Management, Tests & Docs)
+
+## Completed Features (`client/`)
+- [x] **Foundation & Design System:** Vite + React (JavaScript ES Modules) + Tailwind CSS with `#243D32` / `#C58B55` / `#F7F5F0` / `#292D2A` tokens, Light/Dark theme switcher, Inter font, TanStack Query, and reusable accessible UI primitives (`Button`, `Input`, `Select`, `Card`, `Badge`, `Table`, `Dialog`, `Dropdown`, `Skeleton`, `EmptyState`, `ErrorState`, `ToastContainer`).
+- [x] **Routing & Responsive Owner Layout:** React Router v7 with `PublicLayout`, `OwnerLayout`, `Sidebar`, `MobileNavigation` drawer, `Header`, `BranchSwitcher`, `UserMenu`, `ProtectedRoute`, `PublicOnlyRoute`, `OwnerRoute`, Simple/Advanced mode toggle, and explicit Phase 2+ placeholder routes.
+- [x] **Authentication & Single-Flight Refresh:** In-memory `accessToken` store (`tokenManager.js`), centralized Axios client with `withCredentials: true`, single-flight `POST /auth/refresh` coalescing concurrent `401` retries, network-vs-401 error separation, startup refresh restoration, `LoginPage` (RHF + Zod), `ForgotPasswordPage` (explicit unavailable notice), `logout`, and `logoutAll`.
+- [x] **Cafe Registration & Onboarding:** 4-step wizard (`Business` → `Main Branch` → `Owner Account` → `Review & Submit`) calling `POST /auth/register-cafe` atomically with duplicate-submit prevention and server validation mapping.
+- [x] **Cafe Profile & Branch Management:** `GET/PATCH /cafes/current` (`CafeProfilePage`), `GET/POST/PATCH /branches` and `GET /branches/:branchId` (`BranchesPage`, `BranchDetailPage`, `CreateBranchModal`, `EditBranchModal`), owner-only edit controls, and `BranchContext` synchronization.
+- [x] **Frontend Documentation:** `docs/FRONTEND_ARCHITECTURE.md`, `docs/API_INTEGRATION.md`, `client/.env.example`, and updated `README.md`.
+
+## Pending Features
+- Phase 2+ operational UI modules (Dashboard Analytics, Menu, POS Billing, Orders, Tables & QR, KDS, Recipes, Inventory, Suppliers, Customers, Finance, Reports).
+- Live end-to-end integration verification against the running Express server once Neon PostgreSQL `development` credentials are configured in `server/.env`.
+
+## API Dependencies
+- Requires `VITE_API_BASE_URL` (default `http://localhost:5000/api/v1`) and backend `ALLOWED_ORIGINS` including `http://localhost:5173`.
+- Password reset (`POST /auth/forgot-password`) is not exposed by the backend; `/forgot-password` shows an unavailable notice.
+- Session branch switching is not yet exposed by the backend; `BranchSwitcher` acts as a Phase 1 UI viewing context backed by `GET /branches`.
+
+## Known Issues
+- Live backend integration against `server/` has not been executed because `server/.env` (Neon `DATABASE_URL` / `DIRECT_URL`) and `server/node_modules` are not yet initialized.
+- Automated Vitest and Playwright suites use mocked API handlers/routes and therefore verify frontend logic and contract handling rather than live database persistence.
+
+## Test Status
+- `npm run lint` (ESLint): Passing (`0` errors, `0` warnings).
+- `npm test` (Vitest + React Testing Library): Passing (`8` test files, `35` tests).
+- `npm run test:e2e` (Playwright): Passing (`4` E2E specs using mocked `/api/v1/**` routes).
+- `npm run build` (Vite): Production build succeeding.
+
+## Next Development Task
+- Configure `server/.env` with Neon `development` credentials, run Prisma migrations, start both `server/` and `client/`, and smoke-test live registration, login, `HttpOnly` cookie refresh across reload, cafe updates, and branch creation before starting Phase 2 (Menu & Categories).

@@ -51,9 +51,42 @@ Health check: `GET http://localhost:5000/api/v1/health`
 
 ## Running Tests
 
+### Backend
 ```bash
 cd server
 npm test
 ```
 
-See [TESTING.md](TESTING.md) for details.
+See [TESTING.md](TESTING.md) for backend test details.
+
+---
+
+## Frontend Setup (`client/`)
+
+The Phase 1 React + Vite frontend lives in `client/` and connects to the backend at `http://localhost:5000/api/v1`.
+
+### Setup & Local Development
+
+```bash
+cd client
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Frontend runs at `http://localhost:5173` (configured to match backend `ALLOWED_ORIGINS` for credentialed `HttpOnly` cookie refresh).
+
+### Frontend Scripts
+
+```bash
+cd client
+npm run lint      # ESLint check
+npm test          # Vitest + React Testing Library unit/integration tests
+npm run test:e2e  # Playwright end-to-end tests (mocked API routes)
+npm run build     # Production Vite bundle
+```
+
+Additional documentation:
+- [docs/FRONTEND_ARCHITECTURE.md](docs/FRONTEND_ARCHITECTURE.md)
+- [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md)
+- [PROJECT_STATUS.md](PROJECT_STATUS.md)

@@ -1,6 +1,11 @@
 # Dependencies
 node_modules/
 
+# Build outputs
+dist/
+build/
+.vite/
+
 # Environment variables
 .env
 .env.local
@@ -10,8 +15,11 @@ node_modules/
 logs/
 *.log
 
-# Test coverage
+# Test coverage & reports
 coverage/
+playwright-report/
+test-results/
+.eslintcache
 
 # OS / Editor
 .DS_Store

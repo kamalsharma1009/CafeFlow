@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * CafeFlow Hospitality Design System Tokens
+ * Light theme uses Cream (#F7F5F0), White (#FFFFFF), Charcoal (#292D2A),
+ * Border (#E8E5DE), Forest Green (#243D32), and Caramel (#C58B55).
+ * Dark theme mirrors warm charcoal/espresso surfaces with accessible contrast.
+ */
+:root {
+  color-scheme: light;
+  --bg-canvas: #F7F5F0;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFECE5;
+
+  --text-primary: #292D2A;
+  --text-secondary: #5B605C;
+  --text-muted: #7B807C;
+
+  --border-default: #E8E5DE;
+  --border-strong: #D4CFC5;
+
+  --brand-primary: #243D32;
+  --brand-primary-hover: #1B2F26;
+  --brand-primary-foreground: #FFFFFF;
+  --brand-primary-soft: #E9EFEA;
+
+  --brand-accent: #C58B55;
+  --brand-accent-hover: #B27A46;
+  --brand-accent-foreground: #FFFFFF;
+  --brand-accent-soft: #F7EDE2;
+
+  --status-success: #226B46;
+  --status-success-soft: #E7F4EC;
+  --status-success-foreground: #195134;
+
+  --status-warning: #A3681E;
+  --status-warning-soft: #FBF1E1;
+  --status-warning-foreground: #7D4E13;
+
+  --status-danger: #B43832;
+  --status-danger-soft: #FCECEB;
+  --status-danger-foreground: #8C2722;
+
+  --status-info: #285C7A;
+  --status-info-soft: #EAF2F7;
+  --status-info-foreground: #1D455C;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #141715;
+  --bg-surface: #1C201D;
+  --bg-subtle: #252B27;
+
+  --text-primary: #F4F2ED;
+  --text-secondary: #B9B6AE;
+  --text-muted: #8E8B84;
+
+  --border-default: #2E3530;
+  --border-strong: #3E4741;
+
+  --brand-primary: #39614F;
+  --brand-primary-hover: #45745F;
+  --brand-primary-foreground: #FFFFFF;
+  --brand-primary-soft: #21342B;
+
+  --brand-accent: #D69B66;
+  --brand-accent-hover: #E0AB7A;
+  --brand-accent-foreground: #181A18;
+  --brand-accent-soft: #35281C;
+
+  --status-success: #4AA372;
+  --status-success-soft: #1B3225;
+  --status-success-foreground: #96D9B2;
+
+  --status-warning: #E0A44B;
+  --status-warning-soft: #332717;
+  --status-warning-foreground: #F4CC8E;
+
+  --status-danger: #E06C65;
+  --status-danger-soft: #371F1E;
+  --status-danger-foreground: #F5ABA7;
+
+  --status-info: #62A3C9;
+  --status-info-soft: #1B2D38;
+  --status-info-foreground: #A6D2EB;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-canvas text-text-primary font-sans antialiased;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+  }
+}
