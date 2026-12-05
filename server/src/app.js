@@ -10,6 +10,7 @@ import authRoutes from './modules/auth/auth.routes.js';
 import branchesRoutes from './modules/branches/branches.routes.js';
 import cafesRoutes from './modules/cafes/cafes.routes.js';
 import categoriesRoutes from './modules/categories/categories.routes.js';
+import kitchenRoutes from './modules/kitchen/kitchen.routes.js';
 import ordersRoutes from './modules/orders/orders.routes.js';
 import paymentsRoutes from './modules/payments/payments.routes.js';
 import { addonsRouter, menuRouter, productsRouter } from './modules/products/products.routes.js';
@@ -78,6 +79,7 @@ export function createApp() {
   app.use('/api/v1/tables', tablesRoutes);
   app.use('/api/v1/qr', qrRouter);
   app.use('/api/v1/public/qr', publicQrRouter);
+  app.use('/api/v1/kitchen', kitchenRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

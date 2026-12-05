@@ -1,6 +1,6 @@
 # CafeFlow — Project Status
 
-**Current Phase:** Phase 4 (Tables, QR Tokens & Customer Ordering) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
+**Current Phase:** Phase 5 (Socket.IO & Kitchen Display Services) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
 
 ## Completed in Phase 1
 - [x] JavaScript ES Modules (`"type": "module"`) backend initialized in `server/`
@@ -33,7 +33,13 @@
 - [x] Public guest menu, guest checkout (via Central Order Engine), and guest order status (`/api/v1/public/qr/:token/*`)
 - [x] 40 automated Vitest + Supertest tests passing (mocked Prisma)
 
-## Pending Before Phase 5
+## Completed in Phase 5
+- [x] `socket.io` server attached to HTTP server (`src/sockets/index.js`) with JWT + `tokenVersion` handshake auth and tenant/branch room authorization
+- [x] Kitchen Display System (KDS) APIs (`/api/v1/kitchen/orders` FIFO queue + `accept`, `start`, `ready`, `complete`, `reject` actions)
+- [x] Real-time `order:created` and `order:status_updated` broadcasts from Central Order Engine after PostgreSQL commit
+- [x] 45 automated Vitest + Supertest tests passing (mocked Prisma)
+
+## Pending Before Phase 6
 - [ ] Configure `server/.env` with Neon `development` branch `DATABASE_URL` and `DIRECT_URL`
 - [ ] Run Prisma migrations on Neon `development`
 - [ ] Verify `GET /api/v1/health` against live Neon PostgreSQL

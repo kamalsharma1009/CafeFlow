@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { prisma } from '../../config/prisma.js';
+import { emitOrderCreated, emitOrderStatusUpdated } from '../../sockets/index.js';
 import { AppError } from '../../utils/appError.js';
 
 const ALLOWED_TRANSITIONS = {
@@ -215,6 +216,8 @@ export async function createOrder({ cafeId, userId = null, userBranchId = null, 
     return created;
   });
 
+  emitOrderCreated(order);
+
   return { order, isIdempotentReplay: false };
 }
 
@@ -276,7 +279,7 @@ export async function getOrderById(cafeId, orderId) {
 }
 
 export async function transitionOrderStatus({ cafeId, orderId, userId, toStatus, reason = null }) {
-  return prisma.$transaction(async (tx) => {
+  const { updatedOrder, fromStatus } = await prisma.$transaction(async (tx) => {
     const order = await tx.order.findFirst({
       where: { id: orderId, cafeId },
       select: { id: true, status: true },
@@ -314,13 +317,19 @@ export async function transitionOrderStatus({ cafeId, orderId, userId, toStatus,
       },
     });
 
-    return tx.order.findFirst({
+    const refreshed = await tx.order.findFirst({
       where: { id: order.id, cafeId },
       include: {
         items: true,
         statusHistory: { orderBy: { createdAt: 'asc' } },
       },
     });
+
+    return { updatedOrder: refreshed, fromStatus: order.status };
   });
+
+  emitOrderStatusUpdated(updatedOrder, fromStatus);
+
+  return updatedOrder;
 }
 

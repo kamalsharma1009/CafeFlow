@@ -121,3 +121,22 @@
 - `GET /api/v1/public/qr/:token/menu` (Public) — resolves cafe/branch/table from token, updates `lastScannedAt`, returns active menu
 - `POST /api/v1/public/qr/:token/orders` (Public) — guest checkout via Central Order Engine (`source: 'QR'`)
 - `GET /api/v1/public/qr/:token/orders/:orderId` (Public) — guest order status tracking
+
+---
+
+### 12. Kitchen Display System (KDS) & Socket.IO (Phase 5)
+- `GET /api/v1/kitchen/orders?branchId=&status=` (Bearer) — FIFO queue (`PENDING`, `ACCEPTED`, `PREPARING`, `READY`)
+- `PATCH /api/v1/kitchen/orders/:orderId/accept` (Bearer) — `PENDING -> ACCEPTED`
+- `PATCH /api/v1/kitchen/orders/:orderId/start` (Bearer) — `ACCEPTED -> PREPARING`
+- `PATCH /api/v1/kitchen/orders/:orderId/ready` (Bearer) — `PREPARING -> READY`
+- `PATCH /api/v1/kitchen/orders/:orderId/complete` (Bearer) — `READY -> COMPLETED`
+- `PATCH /api/v1/kitchen/orders/:orderId/reject` (Bearer) — `PENDING -> REJECTED` (`{ reason? }`)
+
+#### Socket.IO Events (for Yash)
+- **Connect:** `io(API_URL, { auth: { token: accessToken }, withCredentials: true })`
+- **Join Rooms (for owners/multi-branch staff):**
+  - `socket.emit('join:branch', branchId, ack)`
+  - `socket.emit('join:kitchen', branchId, ack)`
+- **Server Broadcasts:**
+  - `order:created` → `{ orderId, orderNumber, branchId, tableId, source, type, status, paymentStatus, totalAmount, items, createdAt }`
+  - `order:status_updated` → `{ orderId, orderNumber, branchId, tableId, fromStatus, status, updatedAt }`

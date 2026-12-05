@@ -49,3 +49,7 @@ npm test
    - Dining table creation in verified branch and cross-tenant 404 isolation
 9. `src/modules/qr/qr.test.js`
    - Unguessable `TABLE` QR creation, inactive QR rejection (`404`), public menu retrieval, and guest checkout (`source: 'QR'`, `type: 'DINE_IN'`)
+10. `src/sockets/sockets.test.js`
+    - Rejects unauthenticated sockets, rejects revoked `tokenVersion`, and verifies tenant auth context & room names
+11. `src/modules/kitchen/kitchen.test.js`
+    - FIFO kitchen queue ordering (`createdAt: 'asc'`) and KDS `accept` transition emitting `order:status_updated`
