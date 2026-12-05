@@ -153,3 +153,23 @@
 - `POST /api/v1/inventory/adjustments` (Bearer) — `{ branchId?, ingredientId, adjustmentType: 'INCREASE' | 'DECREASE', quantity, reason }`
 - `POST /api/v1/inventory/wastage` (Bearer) — `{ branchId?, ingredientId, quantity, reason }`
 - `GET /api/v1/inventory/movements?branchId=&ingredientId=&page=1&limit=30` (Bearer)
+
+---
+
+### 14. Customers CRM & Consents (Phase 7)
+- `GET /api/v1/customers?search=&page=1&limit=20` (Bearer)
+- `POST /api/v1/customers` (Bearer) — `{ fullName, phone?, email?, gstin?, notes?, consents? }`
+- `GET /api/v1/customers/:customerId` (Bearer)
+- `PATCH /api/v1/customers/:customerId` (Bearer)
+- `PUT /api/v1/customers/:customerId/consents` (Bearer) — `{ consents: [{ channel, purpose, granted, source? }] }`
+
+### 15. Invoices & PDF Receipts (Phase 7)
+- `GET /api/v1/invoices?branchId=&page=1&limit=20` (Bearer)
+- `POST /api/v1/invoices` (Bearer) — `{ orderId, buyerGstin? }` (idempotent per order; applies `NO_GST`, `GST_REGULAR`, or `GST_COMPOSITION` from cafe config)
+- `GET /api/v1/invoices/:invoiceId` (Bearer)
+- `GET /api/v1/invoices/:invoiceId/pdf` (Bearer) — returns `application/pdf`
+
+### 16. Dashboard & Reports (Phase 7)
+- `GET /api/v1/dashboard/summary?branchId=&date=YYYY-MM-DD` (Bearer)
+- `GET /api/v1/reports/sales?branchId=&from=YYYY-MM-DD&to=YYYY-MM-DD` (Bearer)
+- `GET /api/v1/reports/top-products?branchId=&from=YYYY-MM-DD&to=YYYY-MM-DD&limit=10` (Bearer)

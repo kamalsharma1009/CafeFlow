@@ -10,13 +10,17 @@ import authRoutes from './modules/auth/auth.routes.js';
 import branchesRoutes from './modules/branches/branches.routes.js';
 import cafesRoutes from './modules/cafes/cafes.routes.js';
 import categoriesRoutes from './modules/categories/categories.routes.js';
+import customersRoutes from './modules/customers/customers.routes.js';
+import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
 import inventoryRoutes from './modules/inventory/inventory.routes.js';
+import invoicesRoutes from './modules/invoices/invoices.routes.js';
 import kitchenRoutes from './modules/kitchen/kitchen.routes.js';
 import ordersRoutes from './modules/orders/orders.routes.js';
 import paymentsRoutes from './modules/payments/payments.routes.js';
 import { addonsRouter, menuRouter, productsRouter } from './modules/products/products.routes.js';
 import { publicQrRouter, qrRouter } from './modules/qr/qr.routes.js';
 import recipesRoutes from './modules/recipes/recipes.routes.js';
+import reportsRoutes from './modules/reports/reports.routes.js';
 import tablesRoutes from './modules/tables/tables.routes.js';
 import { sendError, sendSuccess } from './utils/apiResponse.js';
 
@@ -84,6 +88,10 @@ export function createApp() {
   app.use('/api/v1/kitchen', kitchenRoutes);
   app.use('/api/v1/recipes', recipesRoutes);
   app.use('/api/v1/inventory', inventoryRoutes);
+  app.use('/api/v1/customers', customersRoutes);
+  app.use('/api/v1/invoices', invoicesRoutes);
+  app.use('/api/v1/dashboard', dashboardRoutes);
+  app.use('/api/v1/reports', reportsRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

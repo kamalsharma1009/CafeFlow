@@ -139,3 +139,15 @@ Stateful session store for rotating refresh tokens.
 - `stock_movements`: immutable audit ledger (`OPENING | PURCHASE | RESERVATION | RELEASE | CONSUMPTION | ADJUSTMENT_IN | ADJUSTMENT_OUT | WASTAGE`)
 - `stock_adjustments`: manual `INCREASE | DECREASE` with mandatory `reason`
 - `wastage_records`: manual or post-prep order cancellation wastage
+
+---
+
+## Phase 7 Tables (Customers, Consents & Invoices)
+
+### `customers` & `customer_consents`
+- `customers`: `cafe_id`, `full_name`, `phone` (unique per cafe), `email` (unique per cafe), `gstin`, `total_orders`, `total_spent`
+- `customer_consents`: `customer_id`, `channel` (`SMS | WHATSAPP | EMAIL`), `purpose` (`MARKETING | RECEIPTS | LOYALTY`), `granted`, `granted_at`, `revoked_at`
+
+### `invoices` & `invoice_items`
+- `invoices`: `order_id` (unique), `invoice_number` (unique per cafe), `tax_mode` snapshot, `seller_gstin`, `buyer_gstin`, `subtotal_amount`, `cgst_amount`, `sgst_amount`, `igst_amount`, `total_tax_amount`, `total_amount`
+- `invoice_items`: `description`, `hsn_sac_code`, `quantity`, `unit_price`, `tax_rate`, `cgst_amount`, `sgst_amount`, `line_total`

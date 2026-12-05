@@ -1,6 +1,6 @@
 # CafeFlow — Project Status
 
-**Current Phase:** Phase 6 (Recipes & Concurrency-Safe Inventory Engine) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
+**Current Phase:** Phase 7 (Billing, PDF Invoices, Customers CRM & Analytics) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
 
 ## Completed in Phase 1
 - [x] JavaScript ES Modules (`"type": "module"`) backend initialized in `server/`
@@ -46,7 +46,14 @@
 - [x] Order lifecycle inventory hooks inside `$transaction` with Compare-And-Swap (CAS) concurrency protection: reserve on `ACCEPTED`, consume on `READY`, release on pre-prep `CANCELLED`, and record wastage on post-prep `CANCELLED`
 - [x] 54 automated Vitest + Supertest tests passing (mocked Prisma)
 
-## Pending Before Phase 7
+## Completed in Phase 7
+- [x] Normalized Prisma models for `customers`, `customer_consents`, `invoices`, and `invoice_items`, plus `customerId` on `orders`
+- [x] Customers CRM & Consent APIs (`/api/v1/customers` + `PUT /api/v1/customers/:customerId/consents`)
+- [x] Invoices & Indian GST Billing (`/api/v1/invoices`, `GET /api/v1/invoices/:invoiceId/pdf`) with `pdfkit` PDF generation supporting `NO_GST`, `GST_REGULAR` (CGST+SGST split), and `GST_COMPOSITION`
+- [x] Dashboard Summary (`GET /api/v1/dashboard/summary`) and Sales/Top-Products Reports (`/api/v1/reports/sales`, `/api/v1/reports/top-products`)
+- [x] 60 automated Vitest + Supertest tests passing (mocked Prisma)
+
+## Pending Before Phase 8
 - [ ] Configure `server/.env` with Neon `development` branch `DATABASE_URL` and `DIRECT_URL`
 - [ ] Run Prisma migrations on Neon `development`
 - [ ] Verify `GET /api/v1/health` against live Neon PostgreSQL

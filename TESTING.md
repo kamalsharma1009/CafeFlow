@@ -57,3 +57,9 @@ npm test
     - Recipe creation and duplicate ingredient rejection (`400`)
 13. `src/modules/inventory/inventory.test.js`
     - `availableQty` & low-stock calculation, `DECREASE` adjustment guard (`409`), stock reservation + CAS conflict (`409`), consumption on `READY`, release on pre-prep cancellation, and post-prep cancellation wastage
+14. `src/modules/customers/customers.test.js`
+    - Customer creation with consents and consent preference updates
+15. `src/modules/invoices/invoices.test.js`
+    - `GST_REGULAR` CGST/SGST split and `PDFKit` PDF stream verification (`%PDF-`)
+16. `src/modules/reports/reports.test.js`
+    - Dashboard daily summary aggregation and top-products ranking

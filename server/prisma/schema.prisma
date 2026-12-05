@@ -135,6 +135,18 @@ enum StockAdjustmentType {
   DECREASE
 }
 
+enum ConsentChannel {
+  SMS
+  WHATSAPP
+  EMAIL
+}
+
+enum ConsentPurpose {
+  MARKETING
+  RECEIPTS
+  LOYALTY
+}
+
 model Cafe {
   id                 String             @id @default(uuid()) @db.Uuid
   name               String             @db.VarChar(150)
@@ -167,6 +179,9 @@ model Cafe {
   stockReservations StockReservation[]
   stockAdjustments StockAdjustment[]
   wastageRecords  WastageRecord[]
+  customers       Customer[]
+  customerConsents CustomerConsent[]
+  invoices        Invoice[]
 
   @@map("cafes")
 }
@@ -197,6 +212,7 @@ model Branch {
   stockReservations StockReservation[]
   stockAdjustments StockAdjustment[]
   wastageRecords WastageRecord[]
+  invoices     Invoice[]
 
   @@unique([id, cafeId])
   @@unique([cafeId, code])
@@ -363,6 +379,7 @@ model Order {
   paidAmount     Decimal       @default(0) @map("paid_amount") @db.Decimal(10, 2)
   customerName   String?       @map("customer_name") @db.VarChar(120)
   customerPhone  String?       @map("customer_phone") @db.VarChar(20)
+  customerId     String?       @map("customer_id") @db.Uuid
   tableId        String?       @map("table_id") @db.Uuid
   qrCodeId       String?       @map("qr_code_id") @db.Uuid
   notes          String?       @db.Text
@@ -374,6 +391,7 @@ model Order {
   branch        Branch               @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
   table         DiningTable?         @relation(fields: [tableId, branchId, cafeId], references: [id, branchId, cafeId], onDelete: Restrict)
   qrCode        QrCode?              @relation(fields: [qrCodeId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  customer      Customer?            @relation(fields: [customerId, cafeId], references: [id, cafeId], onDelete: Restrict)
   createdBy     User?                @relation("OrderCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   items         OrderItem[]
   statusHistory OrderStatusHistory[]
@@ -381,6 +399,7 @@ model Order {
   refunds       Refund[]
   stockReservations StockReservation[]
   wastageRecords WastageRecord[]
+  invoice       Invoice?
 
   @@unique([id, cafeId])
   @@unique([cafeId, orderNumber])
@@ -691,4 +710,110 @@ model WastageRecord {
 
   @@index([cafeId, branchId, createdAt])
   @@map("wastage_records")
+}
+
+model Customer {
+  id          String    @id @default(uuid()) @db.Uuid
+  cafeId      String    @map("cafe_id") @db.Uuid
+  fullName    String    @map("full_name") @db.VarChar(120)
+  phone       String?   @db.VarChar(20)
+  email       String?   @db.VarChar(255)
+  gstin       String?   @db.VarChar(15)
+  notes       String?   @db.Text
+  totalOrders Int       @default(0) @map("total_orders")
+  totalSpent  Decimal   @default(0) @map("total_spent") @db.Decimal(12, 2)
+  lastOrderAt DateTime? @map("last_order_at") @db.Timestamptz(3)
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe     Cafe              @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  consents CustomerConsent[]
+  orders   Order[]
+  invoices Invoice[]
+
+  @@unique([id, cafeId])
+  @@unique([cafeId, phone])
+  @@unique([cafeId, email])
+  @@index([cafeId])
+  @@map("customers")
+}
+
+model CustomerConsent {
+  id         String         @id @default(uuid()) @db.Uuid
+  cafeId     String         @map("cafe_id") @db.Uuid
+  customerId String         @map("customer_id") @db.Uuid
+  channel    ConsentChannel
+  purpose    ConsentPurpose
+  granted    Boolean        @default(false)
+  grantedAt  DateTime?      @map("granted_at") @db.Timestamptz(3)
+  revokedAt  DateTime?      @map("revoked_at") @db.Timestamptz(3)
+  source     String?        @db.VarChar(60)
+  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe     Cafe     @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  customer Customer @relation(fields: [customerId, cafeId], references: [id, cafeId], onDelete: Cascade)
+
+  @@unique([customerId, channel, purpose])
+  @@index([cafeId, customerId])
+  @@map("customer_consents")
+}
+
+model Invoice {
+  id             String   @id @default(uuid()) @db.Uuid
+  cafeId         String   @map("cafe_id") @db.Uuid
+  branchId       String   @map("branch_id") @db.Uuid
+  orderId        String   @unique @map("order_id") @db.Uuid
+  customerId     String?  @map("customer_id") @db.Uuid
+  invoiceNumber  String   @map("invoice_number") @db.VarChar(40)
+  taxMode        TaxMode  @map("tax_mode")
+  sellerName     String   @map("seller_name") @db.VarChar(150)
+  sellerGstin    String?  @map("seller_gstin") @db.VarChar(15)
+  sellerAddress  String?  @map("seller_address") @db.Text
+  buyerName      String?  @map("buyer_name") @db.VarChar(120)
+  buyerPhone     String?  @map("buyer_phone") @db.VarChar(20)
+  buyerGstin     String?  @map("buyer_gstin") @db.VarChar(15)
+  subtotalAmount Decimal  @map("subtotal_amount") @db.Decimal(10, 2)
+  discountAmount Decimal  @default(0) @map("discount_amount") @db.Decimal(10, 2)
+  cgstAmount     Decimal  @default(0) @map("cgst_amount") @db.Decimal(10, 2)
+  sgstAmount     Decimal  @default(0) @map("sgst_amount") @db.Decimal(10, 2)
+  igstAmount     Decimal  @default(0) @map("igst_amount") @db.Decimal(10, 2)
+  totalTaxAmount Decimal  @default(0) @map("total_tax_amount") @db.Decimal(10, 2)
+  totalAmount    Decimal  @map("total_amount") @db.Decimal(10, 2)
+  issuedAt       DateTime @default(now()) @map("issued_at") @db.Timestamptz(3)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  cafe     Cafe          @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch   Branch        @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  order    Order         @relation(fields: [orderId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  customer Customer?     @relation(fields: [customerId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  items    InvoiceItem[]
+
+  @@unique([id, cafeId])
+  @@unique([orderId, cafeId])
+  @@unique([cafeId, invoiceNumber])
+  @@index([cafeId, branchId, issuedAt])
+  @@map("invoices")
+}
+
+model InvoiceItem {
+  id          String   @id @default(uuid()) @db.Uuid
+  cafeId      String   @map("cafe_id") @db.Uuid
+  invoiceId   String   @map("invoice_id") @db.Uuid
+  description String   @db.VarChar(200)
+  hsnSacCode  String?  @map("hsn_sac_code") @db.VarChar(20)
+  quantity    Int
+  unitPrice   Decimal  @map("unit_price") @db.Decimal(10, 2)
+  taxRate     Decimal  @default(0) @map("tax_rate") @db.Decimal(5, 2)
+  cgstAmount  Decimal  @default(0) @map("cgst_amount") @db.Decimal(10, 2)
+  sgstAmount  Decimal  @default(0) @map("sgst_amount") @db.Decimal(10, 2)
+  taxAmount   Decimal  @default(0) @map("tax_amount") @db.Decimal(10, 2)
+  lineTotal   Decimal  @map("line_total") @db.Decimal(10, 2)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  invoice Invoice @relation(fields: [invoiceId, cafeId], references: [id, cafeId], onDelete: Cascade)
+
+  @@index([invoiceId])
+  @@map("invoice_items")
 }
