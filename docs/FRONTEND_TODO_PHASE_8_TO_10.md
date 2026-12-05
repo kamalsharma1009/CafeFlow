@@ -53,3 +53,4 @@ This guide continues from [FRONTEND_TODO_PHASE_2_TO_7.md](FRONTEND_TODO_PHASE_2_
 1. **Employees & Attendance Page:** Staff table, Add Employee modal (with optional "Create Login Account" toggle + role multi-select), primary-owner badge (locked from deactivation), and daily attendance marker.
 2. **Roles & Permissions Page:** Create/view custom roles with a `resource × [VIEW, CREATE, EDIT, DELETE, APPROVE]` permission matrix.
 3. **Billing / Subscription Settings Tab:** Display current SaaS plan, branch/user limits, and feature entitlements.
+
