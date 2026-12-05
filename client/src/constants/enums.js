@@ -159,6 +159,48 @@ export const STOCK_ADJUSTMENT_TYPES = [
   { value: 'DECREASE', label: 'Decrease Stock (-)' },
 ];
 
+export const EXPENSE_CATEGORIES = [
+  { value: 'RENT', label: 'Rent' },
+  { value: 'UTILITIES', label: 'Utilities' },
+  { value: 'SALARY', label: 'Salary & Payroll' },
+  { value: 'INGREDIENTS', label: 'Ingredients & Supplies' },
+  { value: 'MAINTENANCE', label: 'Maintenance & Repairs' },
+  { value: 'MARKETING', label: 'Marketing' },
+  { value: 'OTHER', label: 'Other' },
+];
+
+export const EXPENSE_PAYMENT_METHODS = [
+  { value: 'CASH', label: 'Cash' },
+  { value: 'UPI', label: 'UPI' },
+  { value: 'CARD', label: 'Card' },
+  { value: 'BANK_TRANSFER', label: 'Bank Transfer' },
+];
+
+export const PERMISSION_ACTIONS = ['VIEW', 'CREATE', 'EDIT', 'DELETE', 'APPROVE'];
+
+export const PERMISSION_RESOURCES = [
+  'orders',
+  'menu',
+  'inventory',
+  'finance',
+  'employees',
+  'reports',
+];
+
+export const ATTENDANCE_STATUSES = [
+  { value: 'PRESENT', label: 'Present' },
+  { value: 'ABSENT', label: 'Absent' },
+  { value: 'HALF_DAY', label: 'Half Day' },
+  { value: 'LEAVE', label: 'Leave' },
+];
+
+export const SUBSCRIPTION_PLANS = [
+  { value: 'FREE_TRIAL', label: 'Free Trial' },
+  { value: 'STARTER', label: 'Starter' },
+  { value: 'GROWTH', label: 'Growth' },
+  { value: 'ENTERPRISE', label: 'Enterprise' },
+];
+
 /**
  * Helper to look up a human-readable label for a backend enum value.
  * @param {ReadonlyArray<{ value: string, label: string }>} options

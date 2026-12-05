@@ -1,4 +1,4 @@
-# CafeFlow — Frontend Architecture (Phase 1)
+# CafeFlow — Frontend Architecture (Phases 1–10)
 
 ## 1. Overview
 The CafeFlow frontend is a JavaScript (ES Modules) **React + Vite** single-page application located in `client/`, designed for Indian cafes, restaurants, cloud kitchens, and multi-branch chains.
@@ -26,9 +26,19 @@ client/
 │   ├── modules/
 │   │   ├── auth/                # LoginPage, ForgotPasswordPage, authSchemas, authService
 │   │   ├── onboarding/          # 4-step RegisterCafePage, StepIndicator, onboardingSchemas, onboardingService
-│   │   ├── settings/            # CafeProfilePage, SettingsPage, cafeSchemas, cafeService
-│   │   └── branches/            # BranchesPage, BranchDetailPage, Create/Edit modals, branchSchemas, branchService
-│   ├── pages/                   # AppHomePage, PlaceholderModulePage (Phase 2+), NotFoundPage
+│   │   ├── settings/            # CafeProfilePage, SettingsPage, SubscriptionSection, cafeSchemas, cafeService, subscriptionService
+│   │   ├── branches/            # BranchesPage, BranchDetailPage, Create/Edit modals, branchSchemas, branchService
+│   │   ├── menu/                # CategoriesPage, ProductsPage, VariantsManagerModal, AddonsTab, FoodTypeBadge
+│   │   ├── orders/              # PosTerminalPage, OrdersPage, OrderDetailModal, PaymentModal, ItemOptionsModal
+│   │   ├── tables/              # TablesAndQrPage, QrPreviewModal, GuestQrMenuPage (/m/:token)
+│   │   ├── kitchen/             # KitchenDisplayPage (Socket.IO real-time FIFO KDS board)
+│   │   ├── inventory/           # InventoryPage, RecipesPage
+│   │   ├── customers/           # CustomersPage (CRM + consent matrix)
+│   │   ├── reports/             # DashboardPage, ReportsPage (Sales, Top Products, GST Invoices & PDF)
+│   │   ├── suppliers/           # SuppliersAndPurchasesPage, SupplierFormModal, PurchaseOrderModal, ReceiveGoodsModal
+│   │   ├── finance/             # FinancePage, ExpenseFormModal
+│   │   └── users/               # EmployeesPage, RolesPage, EmployeeFormModal, AttendanceModal, AssignRolesModal
+│   ├── pages/                   # AppHomePage, NotFoundPage
 │   ├── routes/                  # AppRouter.jsx
 │   ├── services/api/            # axiosClient.js, errorHandler.js
 │   ├── styles/                  # index.css (CSS variables & Tailwind layers)
@@ -54,13 +64,12 @@ client/
 
 ---
 
-## 4. Routing & Phase 1 Scope Enforcement
+## 4. Routing & Scope
 
-- **Public Routes (`PublicOnlyRoute`):** `/login`, `/register`, `/forgot-password` (explicitly marks password reset unavailable until backend support exists). Authenticated users are redirected to `/app` or their preserved destination.
-- **Protected Routes (`ProtectedRoute`):** `/app`, `/app/cafe`, `/app/branches`, `/app/branches/:branchId`, `/app/settings`.
+- **Public Routes (`PublicOnlyRoute` & Public QR):** `/login`, `/register`, `/forgot-password` (explicitly marks password reset unavailable until backend support exists), and unauthenticated guest QR ordering `/m/:token`. Authenticated users on auth routes are redirected to `/app` or their preserved destination.
+- **Protected Routes (`ProtectedRoute`):** `/app` (`AppHomePage`), `/app/dashboard`, `/app/pos`, `/app/orders`, `/app/kds`, `/app/tables`, `/app/menu`, `/app/inventory`, `/app/recipes`, `/app/customers`, `/app/reports`, `/app/suppliers`, `/app/finance`, `/app/employees`, `/app/roles`, `/app/cafe`, `/app/branches`, `/app/branches/:branchId`, `/app/settings`.
   - Blocks rendering while `isInitializing` is true.
   - Distinguishes temporary startup network errors (`ErrorState` with Retry) from `401` unauthenticated redirects.
-- **Future Modules (`PlaceholderModulePage`):** `/app/dashboard`, `/app/menu`, `/app/pos`, `/app/orders`, `/app/tables`, `/app/customers`, `/app/reports`, `/app/inventory`, `/app/recipes`, `/app/suppliers`, `/app/finance` are clearly labeled with phase badges in the sidebar and render an explicit "not part of Phase 1" notice rather than fake data.
 
 ---
 

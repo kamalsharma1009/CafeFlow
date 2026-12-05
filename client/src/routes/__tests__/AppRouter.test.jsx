@@ -19,6 +19,20 @@ vi.mock('../../modules/branches/services/branchService.js', async (importOrigina
   };
 });
 
+vi.mock('../../modules/settings/services/subscriptionService.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    getCurrentSubscriptionRequest: vi.fn().mockResolvedValue({
+      plan: 'FREE_TRIAL',
+      status: 'TRIALING',
+      maxBranches: 1,
+      maxUsers: 5,
+      features: { pos: true },
+    }),
+  };
+});
+
 function renderWithRouter({ initialEntries = ['/app'], initialAuth = null } = {}) {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -112,12 +126,11 @@ describe('Stage 3 Routing, Guards & OwnerLayout', () => {
     expect(screen.queryByRole('dialog', { name: /mobile navigation/i })).not.toBeInTheDocument();
   });
 
-  it('renders explicit upcoming placeholder screen for unimplemented future modules', () => {
+  it('renders 404 NotFoundPage for unmatched routes', () => {
     renderWithRouter({
-      initialEntries: ['/app/suppliers'],
+      initialEntries: ['/unknown-route'],
       initialAuth: sampleAuth,
     });
-    expect(screen.getByRole('heading', { name: 'Suppliers' })).toBeInTheDocument();
-    expect(screen.getByText(/not part of Phase 1/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Page Not Found' })).toBeInTheDocument();
   });
 });

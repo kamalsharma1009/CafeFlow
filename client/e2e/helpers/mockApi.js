@@ -179,6 +179,30 @@ export async function setupMockCafeFlowApi(page, initialState = {}) {
       });
     }
 
+    if (path === '/suppliers' && method === 'GET') {
+      return json(200, {
+        success: true,
+        data: { suppliers: [] },
+        message: 'Suppliers retrieved.',
+      });
+    }
+
+    if (path === '/purchases' && method === 'GET') {
+      return json(200, {
+        success: true,
+        data: { purchaseOrders: [] },
+        message: 'Purchase orders retrieved.',
+      });
+    }
+
+    if (path === '/inventory/ingredients' && method === 'GET') {
+      return json(200, {
+        success: true,
+        data: { ingredients: [] },
+        message: 'Ingredients retrieved.',
+      });
+    }
+
     if (path === '/branches' && method === 'POST') {
       const body = request.postDataJSON();
       const newBranch = {

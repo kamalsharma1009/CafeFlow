@@ -12,6 +12,7 @@ import {
 } from '../../../components/ui/index.js';
 import { useAuth } from '../../../hooks/useAuth.js';
 import { useUiMode } from '../../../hooks/useUiMode.js';
+import { SubscriptionSection } from '../components/SubscriptionSection.jsx';
 
 /**
  * Workspace settings page for UI mode (Simple / Advanced), theme, and session controls.
@@ -70,6 +71,8 @@ export function SettingsPage() {
           </Button>
         </CardContent>
       </Card>
+
+      <SubscriptionSection />
 
       <Card>
         <CardHeader>

@@ -76,9 +76,9 @@
 
 ---
 
-# CafeFlow Frontend — Phase 1 to Phase 7 Status
+# CafeFlow Frontend — Phase 1 to Phase 10 Status
 
-**Current Implementation Stage:** Phases 1–7 Complete (All Stages in `docs/FRONTEND_TODO_PHASE_2_TO_7.md` Implemented & Verified)
+**Current Implementation Stage:** Phases 1–10 Complete (All Stages in `docs/FRONTEND_TODO_PHASE_2_TO_7.md` & `docs/FRONTEND_TODO_PHASE_8_TO_10.md` Implemented & Verified)
 
 ## Completed Features (`client/`)
 - [x] **Phase 1 — Foundation, Auth, Onboarding, Cafe & Branches:** Design tokens, Light/Dark themes, Axios single-flight `401` refresh, in-memory `accessToken`, `LoginPage`, 4-step `RegisterCafePage`, `CafeProfilePage`, `BranchesPage`, `BranchDetailPage`, `BranchContext`, Simple/Advanced mode toggle.
@@ -88,9 +88,10 @@
 - [x] **Phase 5 — Real-Time Socket.IO & KDS:** `SocketContext` (`auth.token` + `join:branch` / `join:kitchen` + `order:created` / `order:status_updated` cache invalidation), `KitchenDisplayPage` FIFO 4-column board.
 - [x] **Phase 6 — Recipes & Inventory:** `InventoryPage` (On-Hand, Reserved, Available, Low-Stock alerts, Adjustments, Wastage, Movements Ledger), `RecipesPage` (Product/Variant ingredient mapping).
 - [x] **Phase 7 — Customers CRM, GST Invoices, Dashboard & Reports:** `DashboardPage` (`/dashboard/summary` KPI cards), `CustomersPage` (CRM + 3×3 DPDP consent matrix), `ReportsPage` (Sales breakdown, Top Products, GST Invoice generation + PDF `blob` download, also triggered directly from `OrderDetailModal`).
+- [x] **Phase 8 — Suppliers, Purchases (GRN) & Finance:** `SuppliersAndPurchasesPage` (`/app/suppliers`: supplier directory, purchase orders, Goods Receipt inwarding via `ReceiveGoodsModal` into inventory), `FinancePage` (`/app/finance`: expense ledger with category/date/branch filters, total KPI, and expense creation).
+- [x] **Phases 9 & 10 — Employees, Attendance, RBAC Roles & Billing:** `EmployeesPage` (`/app/employees`: staff records, optional login accounts, primary owner protection, status toggling, role assignment, daily attendance logging), `RolesPage` (`/app/roles`: custom role creation with resource × action permission matrix), and `SubscriptionSection` inside `SettingsPage` (`/app/settings`: plan overview and entitlements update).
 
 ## Pending Features
-- Planned placeholder routes (`Suppliers`, `Finance`) awaiting future backend modules.
 - Live end-to-end integration verification against the running Express server once Neon PostgreSQL `development` credentials are configured in `server/.env`.
 
 ## API Dependencies
@@ -104,9 +105,9 @@
 
 ## Test Status
 - `npm run lint` (ESLint): Passing (`0` errors, `0` warnings).
-- `npm test` (Vitest + React Testing Library): Passing (`15` test files, `47` tests across Phases 1–7).
+- `npm test` (Vitest + React Testing Library): Passing (`17` test files, `52` tests across Phases 1–10).
 - `npm run test:e2e` (Playwright): Passing (`4` E2E specs using mocked `/api/v1/**` routes).
 - `npm run build` (Vite): Production build succeeding.
 
 ## Next Development Task
-- Configure `server/.env` with Neon `development` credentials, run Prisma migrations, start both `server/` and `client/`, and smoke-test live registration, login, `HttpOnly` cookie refresh across reload, cafe updates, and branch creation before starting Phase 2 (Menu & Categories).
+- Configure `server/.env` with Neon `development` credentials, run Prisma migrations, start both `server/` and `client/`, and smoke-test live registration, login, `HttpOnly` cookie refresh across reload, and module CRUD flows against the live PostgreSQL backend.

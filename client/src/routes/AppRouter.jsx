@@ -8,6 +8,7 @@ import { LoginPage } from '../modules/auth/pages/LoginPage.jsx';
 import { BranchDetailPage } from '../modules/branches/pages/BranchDetailPage.jsx';
 import { BranchesPage } from '../modules/branches/pages/BranchesPage.jsx';
 import { CustomersPage } from '../modules/customers/pages/CustomersPage.jsx';
+import { FinancePage } from '../modules/finance/pages/FinancePage.jsx';
 import { InventoryPage } from '../modules/inventory/pages/InventoryPage.jsx';
 import { KitchenDisplayPage } from '../modules/kitchen/pages/KitchenDisplayPage.jsx';
 import { CategoriesPage } from '../modules/menu/pages/CategoriesPage.jsx';
@@ -18,13 +19,15 @@ import { RegisterCafePage } from '../modules/onboarding/pages/RegisterCafePage.j
 import { RecipesPage } from '../modules/recipes/pages/RecipesPage.jsx';
 import { DashboardPage } from '../modules/reports/pages/DashboardPage.jsx';
 import { ReportsPage } from '../modules/reports/pages/ReportsPage.jsx';
+import { SuppliersAndPurchasesPage } from '../modules/suppliers/pages/SuppliersAndPurchasesPage.jsx';
 import { GuestQrMenuPage } from '../modules/tables/pages/GuestQrMenuPage.jsx';
 import { TablesAndQrPage } from '../modules/tables/pages/TablesAndQrPage.jsx';
 import { CafeProfilePage } from '../modules/settings/pages/CafeProfilePage.jsx';
 import { SettingsPage } from '../modules/settings/pages/SettingsPage.jsx';
+import { EmployeesPage } from '../modules/users/pages/EmployeesPage.jsx';
+import { RolesPage } from '../modules/users/pages/RolesPage.jsx';
 import { AppHomePage } from '../pages/AppHomePage.jsx';
 import { NotFoundPage } from '../pages/NotFoundPage.jsx';
-import { PlaceholderModulePage } from '../pages/PlaceholderModulePage.jsx';
 
 /**
  * Central application router defining public, protected, and placeholder routes.
@@ -62,17 +65,11 @@ export function AppRouter() {
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="customers" element={<CustomersPage />} />
           <Route path="reports" element={<ReportsPage />} />
+          <Route path="suppliers" element={<SuppliersAndPurchasesPage />} />
+          <Route path="finance" element={<FinancePage />} />
+          <Route path="employees" element={<EmployeesPage />} />
+          <Route path="roles" element={<RolesPage />} />
           <Route path="settings" element={<SettingsPage />} />
-
-          {/* Planned future modules */}
-          <Route
-            path="suppliers"
-            element={<PlaceholderModulePage title="Suppliers" phaseLabel="Planned" />}
-          />
-          <Route
-            path="finance"
-            element={<PlaceholderModulePage title="Finance & Accounting" phaseLabel="Planned" />}
-          />
         </Route>
       </Route>
 

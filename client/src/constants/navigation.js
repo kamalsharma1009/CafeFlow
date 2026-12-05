@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Package,
   Settings,
+  Shield,
   ShoppingBag,
   Store,
   Truck,
@@ -76,6 +77,18 @@ export const PHASE1_NAV_ITEMS = [
     icon: Users,
   },
   {
+    key: 'employees',
+    label: 'Employees',
+    to: '/app/employees',
+    icon: Users,
+  },
+  {
+    key: 'roles',
+    label: 'Roles & Permissions',
+    to: '/app/roles',
+    icon: Shield,
+  },
+  {
     key: 'reports',
     label: 'Reports & Invoices',
     to: '/app/reports',
@@ -122,24 +135,21 @@ export const ACTIVE_ADVANCED_ITEMS = [
     to: '/app/recipes',
     icon: BookOpen,
   },
+  {
+    key: 'suppliers',
+    label: 'Suppliers & POs',
+    to: '/app/suppliers',
+    icon: Truck,
+  },
+  {
+    key: 'finance',
+    label: 'Finance & Expenses',
+    to: '/app/finance',
+    icon: CreditCard,
+  },
 ];
 
 /**
  * Future modules shown when Advanced Mode is enabled.
  */
-export const UPCOMING_ADVANCED_ITEMS = [
-  {
-    key: 'suppliers',
-    label: 'Suppliers',
-    to: '/app/suppliers',
-    icon: Truck,
-    phaseLabel: 'Planned',
-  },
-  {
-    key: 'finance',
-    label: 'Finance',
-    to: '/app/finance',
-    icon: CreditCard,
-    phaseLabel: 'Planned',
-  },
-];
+export const UPCOMING_ADVANCED_ITEMS = [];

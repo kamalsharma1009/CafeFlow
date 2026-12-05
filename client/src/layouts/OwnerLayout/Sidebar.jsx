@@ -116,36 +116,40 @@ export function SidebarNav({ onNavigate }) {
             })}
           </ul>
 
-          <NavSectionLabel>Advanced Mode (Upcoming)</NavSectionLabel>
-          <ul className="space-y-1">
-            {UPCOMING_ADVANCED_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.key}>
-                  <NavLink
-                    to={item.to}
-                    onClick={onNavigate}
-                    className={({ isActive }) =>
-                      cn(
-                        'flex items-center justify-between gap-2 rounded-md px-3 py-2 text-sm transition-colors',
-                        isActive
-                          ? 'bg-subtle text-text-primary font-medium'
-                          : 'text-text-muted hover:bg-subtle/70 hover:text-text-secondary'
-                      )
-                    }
-                  >
-                    <span className="flex items-center gap-3 min-w-0">
-                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span className="truncate">{item.label}</span>
-                    </span>
-                    <Badge variant="accent" className="px-1.5 py-0 text-[10px]">
-                      {item.phaseLabel}
-                    </Badge>
-                  </NavLink>
-                </li>
-              );
-            })}
-          </ul>
+          {UPCOMING_ADVANCED_ITEMS.length > 0 && (
+            <>
+              <NavSectionLabel>Advanced Mode (Upcoming)</NavSectionLabel>
+              <ul className="space-y-1">
+                {UPCOMING_ADVANCED_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={item.key}>
+                      <NavLink
+                        to={item.to}
+                        onClick={onNavigate}
+                        className={({ isActive }) =>
+                          cn(
+                            'flex items-center justify-between gap-2 rounded-md px-3 py-2 text-sm transition-colors',
+                            isActive
+                              ? 'bg-subtle text-text-primary font-medium'
+                              : 'text-text-muted hover:bg-subtle/70 hover:text-text-secondary'
+                          )
+                        }
+                      >
+                        <span className="flex items-center gap-3 min-w-0">
+                          <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        <Badge variant="accent" className="px-1.5 py-0 text-[10px]">
+                          {item.phaseLabel}
+                        </Badge>
+                      </NavLink>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
         </>
       )}
     </nav>

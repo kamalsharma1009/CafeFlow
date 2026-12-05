@@ -8,10 +8,9 @@ test.describe('Owner Layout Responsiveness, Cafe Profile & Branch Management', (
     await page.goto('/app');
     await expect(page.getByText(/Welcome, Aarav Sharma/i)).toBeVisible();
 
-    // Verify planned module displays explicit placeholder screen in Advanced Mode
-    await page.getByRole('link', { name: /Suppliers/i }).click();
-    await expect(page.getByRole('heading', { name: 'Suppliers' })).toBeVisible();
-    await expect(page.getByText(/not part of Phase 1/i)).toBeVisible();
+    // Verify Advanced Mode navigation reaches Suppliers & Purchases
+    await page.getByRole('link', { name: /Suppliers & POs/i }).click();
+    await expect(page.getByRole('heading', { name: /Suppliers & Purchases/i })).toBeVisible();
 
     // Cafe Profile update
     await page.getByRole('link', { name: 'Cafe Profile', exact: true }).click();
