@@ -105,7 +105,7 @@ describe('Kitchen Display System (KDS) Module', () => {
         order: {
           findFirst: vi
             .fn()
-            .mockResolvedValueOnce({ id: ORDER_ID, status: 'PENDING' })
+            .mockResolvedValueOnce({ id: ORDER_ID, branchId: BRANCH_ID, status: 'PENDING', items: [] })
             .mockResolvedValueOnce(updatedOrder),
           updateMany: vi.fn().mockResolvedValueOnce({ count: 1 }),
         },

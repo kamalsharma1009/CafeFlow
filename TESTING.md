@@ -53,3 +53,7 @@ npm test
     - Rejects unauthenticated sockets, rejects revoked `tokenVersion`, and verifies tenant auth context & room names
 11. `src/modules/kitchen/kitchen.test.js`
     - FIFO kitchen queue ordering (`createdAt: 'asc'`) and KDS `accept` transition emitting `order:status_updated`
+12. `src/modules/recipes/recipes.test.js`
+    - Recipe creation and duplicate ingredient rejection (`400`)
+13. `src/modules/inventory/inventory.test.js`
+    - `availableQty` & low-stock calculation, `DECREASE` adjustment guard (`409`), stock reservation + CAS conflict (`409`), consumption on `READY`, release on pre-prep cancellation, and post-prep cancellation wastage

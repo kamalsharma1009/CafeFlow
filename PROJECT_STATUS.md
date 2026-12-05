@@ -1,6 +1,6 @@
 # CafeFlow — Project Status
 
-**Current Phase:** Phase 5 (Socket.IO & Kitchen Display Services) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
+**Current Phase:** Phase 6 (Recipes & Concurrency-Safe Inventory Engine) — **Code Complete, Awaiting Neon Dev Credentials for Migrations**
 
 ## Completed in Phase 1
 - [x] JavaScript ES Modules (`"type": "module"`) backend initialized in `server/`
@@ -39,7 +39,14 @@
 - [x] Real-time `order:created` and `order:status_updated` broadcasts from Central Order Engine after PostgreSQL commit
 - [x] 45 automated Vitest + Supertest tests passing (mocked Prisma)
 
-## Pending Before Phase 6
+## Completed in Phase 6
+- [x] Normalized Prisma models for `ingredients`, `recipes`, `recipe_items`, `stock_movements`, `stock_reservations`, `stock_adjustments`, and `wastage_records` (`Decimal(12, 3)` quantities)
+- [x] Recipes CRUD (`/api/v1/recipes`) supporting product-level and variant-specific recipes
+- [x] Inventory APIs (`/api/v1/inventory/ingredients`, `/adjustments`, `/wastage`, `/movements`) with computed `availableQty = onHandQty - reservedQty` and low-stock flags
+- [x] Order lifecycle inventory hooks inside `$transaction` with Compare-And-Swap (CAS) concurrency protection: reserve on `ACCEPTED`, consume on `READY`, release on pre-prep `CANCELLED`, and record wastage on post-prep `CANCELLED`
+- [x] 54 automated Vitest + Supertest tests passing (mocked Prisma)
+
+## Pending Before Phase 7
 - [ ] Configure `server/.env` with Neon `development` branch `DATABASE_URL` and `DIRECT_URL`
 - [ ] Run Prisma migrations on Neon `development`
 - [ ] Verify `GET /api/v1/health` against live Neon PostgreSQL

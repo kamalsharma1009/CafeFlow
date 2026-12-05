@@ -120,3 +120,22 @@ Stateful session store for rotating refresh tokens.
 ### `qr_codes`
 - `id` (`UUID`, PK), `cafe_id` (`UUID`), `branch_id` (`UUID`), `table_id` (`UUID`, nullable, composite FK `(table_id, branch_id, cafe_id)` -> `dining_tables.(id, branch_id, cafe_id)`)
 - `token` (`VARCHAR(128)`, UNIQUE — 256-bit `base64url` random token), `type` (`TABLE | GENERAL`), `label` (`VARCHAR(100)`), `is_active`, `last_scanned_at`
+
+---
+
+## Phase 6 Tables (Recipes & Inventory)
+
+### `ingredients`
+- Branch-scoped inventory item (`cafe_id`, `branch_id`, `name`, `unit`: `GRAM | KG | ML | LITER | PIECE`)
+- `on_hand_qty`, `reserved_qty`, `reorder_level` (`DECIMAL(12, 3)`), `cost_per_unit` (`DECIMAL(10, 2)`)
+- Computed `available = on_hand_qty - reserved_qty`
+
+### `recipes` & `recipe_items`
+- `recipes`: links `product_id` (and optional `variant_id`) to ingredient quantities
+- `recipe_items`: `recipe_id`, `ingredient_id`, `quantity` (`DECIMAL(12, 3)`)
+
+### `stock_reservations`, `stock_movements`, `stock_adjustments`, `wastage_records`
+- `stock_reservations`: unique `(order_id, ingredient_id)` with status `RESERVED | CONSUMED | RELEASED`
+- `stock_movements`: immutable audit ledger (`OPENING | PURCHASE | RESERVATION | RELEASE | CONSUMPTION | ADJUSTMENT_IN | ADJUSTMENT_OUT | WASTAGE`)
+- `stock_adjustments`: manual `INCREASE | DECREASE` with mandatory `reason`
+- `wastage_records`: manual or post-prep order cancellation wastage

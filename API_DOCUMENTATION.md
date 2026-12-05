@@ -140,3 +140,16 @@
 - **Server Broadcasts:**
   - `order:created` → `{ orderId, orderNumber, branchId, tableId, source, type, status, paymentStatus, totalAmount, items, createdAt }`
   - `order:status_updated` → `{ orderId, orderNumber, branchId, tableId, fromStatus, status, updatedAt }`
+
+---
+
+### 13. Recipes & Inventory Engine (Phase 6)
+- `GET /api/v1/recipes?productId=&includeInactive=false` (Bearer)
+- `POST /api/v1/recipes` (Owner) — `{ productId, variantId?, notes?, isActive?, items: [{ ingredientId, quantity }] }`
+- `GET /api/v1/recipes/:recipeId` (Bearer)
+- `PATCH /api/v1/recipes/:recipeId` (Owner)
+- `GET /api/v1/inventory/ingredients?branchId=&lowStockOnly=false&includeInactive=false` (Bearer)
+- `POST /api/v1/inventory/ingredients` (Bearer) — `{ branchId?, name, sku?, unit, openingStock?, reorderLevel?, costPerUnit? }`
+- `POST /api/v1/inventory/adjustments` (Bearer) — `{ branchId?, ingredientId, adjustmentType: 'INCREASE' | 'DECREASE', quantity, reason }`
+- `POST /api/v1/inventory/wastage` (Bearer) — `{ branchId?, ingredientId, quantity, reason }`
+- `GET /api/v1/inventory/movements?branchId=&ingredientId=&page=1&limit=30` (Bearer)

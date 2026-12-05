@@ -10,11 +10,13 @@ import authRoutes from './modules/auth/auth.routes.js';
 import branchesRoutes from './modules/branches/branches.routes.js';
 import cafesRoutes from './modules/cafes/cafes.routes.js';
 import categoriesRoutes from './modules/categories/categories.routes.js';
+import inventoryRoutes from './modules/inventory/inventory.routes.js';
 import kitchenRoutes from './modules/kitchen/kitchen.routes.js';
 import ordersRoutes from './modules/orders/orders.routes.js';
 import paymentsRoutes from './modules/payments/payments.routes.js';
 import { addonsRouter, menuRouter, productsRouter } from './modules/products/products.routes.js';
 import { publicQrRouter, qrRouter } from './modules/qr/qr.routes.js';
+import recipesRoutes from './modules/recipes/recipes.routes.js';
 import tablesRoutes from './modules/tables/tables.routes.js';
 import { sendError, sendSuccess } from './utils/apiResponse.js';
 
@@ -80,6 +82,8 @@ export function createApp() {
   app.use('/api/v1/qr', qrRouter);
   app.use('/api/v1/public/qr', publicQrRouter);
   app.use('/api/v1/kitchen', kitchenRoutes);
+  app.use('/api/v1/recipes', recipesRoutes);
+  app.use('/api/v1/inventory', inventoryRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

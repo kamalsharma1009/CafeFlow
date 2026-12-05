@@ -105,6 +105,36 @@ enum QrCodeType {
   GENERAL
 }
 
+enum IngredientUnit {
+  GRAM
+  KG
+  ML
+  LITER
+  PIECE
+}
+
+enum StockMovementType {
+  OPENING
+  PURCHASE
+  RESERVATION
+  RELEASE
+  CONSUMPTION
+  ADJUSTMENT_IN
+  ADJUSTMENT_OUT
+  WASTAGE
+}
+
+enum StockReservationStatus {
+  RESERVED
+  CONSUMED
+  RELEASED
+}
+
+enum StockAdjustmentType {
+  INCREASE
+  DECREASE
+}
+
 model Cafe {
   id                 String             @id @default(uuid()) @db.Uuid
   name               String             @db.VarChar(150)
@@ -131,6 +161,12 @@ model Cafe {
   refunds         Refund[]
   diningTables    DiningTable[]
   qrCodes         QrCode[]
+  ingredients     Ingredient[]
+  recipes         Recipe[]
+  stockMovements  StockMovement[]
+  stockReservations StockReservation[]
+  stockAdjustments StockAdjustment[]
+  wastageRecords  WastageRecord[]
 
   @@map("cafes")
 }
@@ -156,6 +192,11 @@ model Branch {
   payments     Payment[]
   diningTables DiningTable[]
   qrCodes      QrCode[]
+  ingredients  Ingredient[]
+  stockMovements StockMovement[]
+  stockReservations StockReservation[]
+  stockAdjustments StockAdjustment[]
+  wastageRecords WastageRecord[]
 
   @@unique([id, cafeId])
   @@unique([cafeId, code])
@@ -186,6 +227,9 @@ model User {
   statusChanges OrderStatusHistory[]
   payments      Payment[]
   refunds       Refund[]
+  stockMovements StockMovement[]
+  stockAdjustments StockAdjustment[]
+  wastageRecords WastageRecord[]
 
   @@index([cafeId])
   @@index([branchId])
@@ -251,6 +295,7 @@ model Product {
   category Category         @relation(fields: [categoryId, cafeId], references: [id, cafeId], onDelete: Restrict)
   variants ProductVariant[]
   addons   Addon[]
+  recipes  Recipe[]
 
   @@unique([id, cafeId])
   @@unique([cafeId, sku])
@@ -273,7 +318,9 @@ model ProductVariant {
 
   cafe    Cafe    @relation(fields: [cafeId], references: [id], onDelete: Cascade)
   product Product @relation(fields: [productId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  recipes Recipe[]
 
+  @@unique([id, cafeId])
   @@unique([productId, name])
   @@index([cafeId, productId])
   @@map("product_variants")
@@ -332,6 +379,8 @@ model Order {
   statusHistory OrderStatusHistory[]
   payments      Payment[]
   refunds       Refund[]
+  stockReservations StockReservation[]
+  wastageRecords WastageRecord[]
 
   @@unique([id, cafeId])
   @@unique([cafeId, orderNumber])
@@ -487,4 +536,159 @@ model QrCode {
   @@index([cafeId, branchId])
   @@index([tableId])
   @@map("qr_codes")
+}
+
+model Ingredient {
+  id           String         @id @default(uuid()) @db.Uuid
+  cafeId       String         @map("cafe_id") @db.Uuid
+  branchId     String         @map("branch_id") @db.Uuid
+  name         String         @db.VarChar(120)
+  sku          String?        @db.VarChar(60)
+  unit         IngredientUnit @default(GRAM)
+  onHandQty    Decimal        @default(0) @map("on_hand_qty") @db.Decimal(12, 3)
+  reservedQty  Decimal        @default(0) @map("reserved_qty") @db.Decimal(12, 3)
+  reorderLevel Decimal        @default(0) @map("reorder_level") @db.Decimal(12, 3)
+  costPerUnit  Decimal        @default(0) @map("cost_per_unit") @db.Decimal(10, 2)
+  isActive     Boolean        @default(true) @map("is_active")
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe         Cafe               @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch       Branch             @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  recipeItems  RecipeItem[]
+  movements    StockMovement[]
+  reservations StockReservation[]
+  adjustments  StockAdjustment[]
+  wastages     WastageRecord[]
+
+  @@unique([id, cafeId])
+  @@unique([id, branchId, cafeId])
+  @@unique([branchId, name])
+  @@index([cafeId, branchId])
+  @@map("ingredients")
+}
+
+model Recipe {
+  id        String   @id @default(uuid()) @db.Uuid
+  cafeId    String   @map("cafe_id") @db.Uuid
+  productId String   @map("product_id") @db.Uuid
+  variantId String?  @map("variant_id") @db.Uuid
+  notes     String?  @db.VarChar(300)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe    Cafe            @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  product Product         @relation(fields: [productId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  variant ProductVariant? @relation(fields: [variantId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  items   RecipeItem[]
+
+  @@unique([id, cafeId])
+  @@unique([cafeId, productId, variantId])
+  @@index([cafeId, productId])
+  @@map("recipes")
+}
+
+model RecipeItem {
+  id           String   @id @default(uuid()) @db.Uuid
+  cafeId       String   @map("cafe_id") @db.Uuid
+  recipeId     String   @map("recipe_id") @db.Uuid
+  ingredientId String   @map("ingredient_id") @db.Uuid
+  quantity     Decimal  @db.Decimal(12, 3)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  recipe     Recipe     @relation(fields: [recipeId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [ingredientId, cafeId], references: [id, cafeId], onDelete: Restrict)
+
+  @@unique([recipeId, ingredientId])
+  @@index([cafeId, recipeId])
+  @@map("recipe_items")
+}
+
+model StockMovement {
+  id            String            @id @default(uuid()) @db.Uuid
+  cafeId        String            @map("cafe_id") @db.Uuid
+  branchId      String            @map("branch_id") @db.Uuid
+  ingredientId  String            @map("ingredient_id") @db.Uuid
+  type          StockMovementType
+  quantityDelta Decimal           @map("quantity_delta") @db.Decimal(12, 3)
+  reservedDelta Decimal           @default(0) @map("reserved_delta") @db.Decimal(12, 3)
+  balanceAfter  Decimal           @map("balance_after") @db.Decimal(12, 3)
+  reservedAfter Decimal           @map("reserved_after") @db.Decimal(12, 3)
+  referenceType String?           @map("reference_type") @db.VarChar(40)
+  referenceId   String?           @map("reference_id") @db.Uuid
+  notes         String?           @db.VarChar(300)
+  createdById   String?           @map("created_by_id") @db.Uuid
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  cafe       Cafe       @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch     Branch     @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  ingredient Ingredient @relation(fields: [ingredientId, branchId, cafeId], references: [id, branchId, cafeId], onDelete: Restrict)
+  createdBy  User?      @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([cafeId, branchId, ingredientId, createdAt])
+  @@index([referenceId])
+  @@map("stock_movements")
+}
+
+model StockReservation {
+  id           String                 @id @default(uuid()) @db.Uuid
+  cafeId       String                 @map("cafe_id") @db.Uuid
+  branchId     String                 @map("branch_id") @db.Uuid
+  orderId      String                 @map("order_id") @db.Uuid
+  ingredientId String                 @map("ingredient_id") @db.Uuid
+  quantity     Decimal                @db.Decimal(12, 3)
+  status       StockReservationStatus @default(RESERVED)
+  createdAt    DateTime               @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime               @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cafe       Cafe       @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch     Branch     @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  order      Order      @relation(fields: [orderId, cafeId], references: [id, cafeId], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [ingredientId, branchId, cafeId], references: [id, branchId, cafeId], onDelete: Restrict)
+
+  @@unique([orderId, ingredientId])
+  @@index([cafeId, branchId, status])
+  @@map("stock_reservations")
+}
+
+model StockAdjustment {
+  id             String              @id @default(uuid()) @db.Uuid
+  cafeId         String              @map("cafe_id") @db.Uuid
+  branchId       String              @map("branch_id") @db.Uuid
+  ingredientId   String              @map("ingredient_id") @db.Uuid
+  adjustmentType StockAdjustmentType @map("adjustment_type")
+  quantity       Decimal             @db.Decimal(12, 3)
+  reason         String              @db.VarChar(300)
+  createdById    String?             @map("created_by_id") @db.Uuid
+  createdAt      DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  cafe       Cafe       @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch     Branch     @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  ingredient Ingredient @relation(fields: [ingredientId, branchId, cafeId], references: [id, branchId, cafeId], onDelete: Restrict)
+  createdBy  User?      @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([cafeId, branchId, createdAt])
+  @@map("stock_adjustments")
+}
+
+model WastageRecord {
+  id           String   @id @default(uuid()) @db.Uuid
+  cafeId       String   @map("cafe_id") @db.Uuid
+  branchId     String   @map("branch_id") @db.Uuid
+  ingredientId String   @map("ingredient_id") @db.Uuid
+  orderId      String?  @map("order_id") @db.Uuid
+  quantity     Decimal  @db.Decimal(12, 3)
+  reason       String   @db.VarChar(300)
+  createdById  String?  @map("created_by_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  cafe       Cafe       @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  branch     Branch     @relation(fields: [branchId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  ingredient Ingredient @relation(fields: [ingredientId, branchId, cafeId], references: [id, branchId, cafeId], onDelete: Restrict)
+  order      Order?     @relation(fields: [orderId, cafeId], references: [id, cafeId], onDelete: Restrict)
+  createdBy  User?      @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([cafeId, branchId, createdAt])
+  @@map("wastage_records")
 }

@@ -2,6 +2,12 @@ import crypto from 'node:crypto';
 import { prisma } from '../../config/prisma.js';
 import { emitOrderCreated, emitOrderStatusUpdated } from '../../sockets/index.js';
 import { AppError } from '../../utils/appError.js';
+import {
+  consumeReservedStockForOrder,
+  recordPostPrepCancellationWastage,
+  releaseReservedStockForOrder,
+  reserveStockForOrder,
+} from '../inventory/inventory.service.js';
 
 const ALLOWED_TRANSITIONS = {
   PENDING: ['ACCEPTED', 'REJECTED', 'CANCELLED'],
@@ -282,7 +288,14 @@ export async function transitionOrderStatus({ cafeId, orderId, userId, toStatus,
   const { updatedOrder, fromStatus } = await prisma.$transaction(async (tx) => {
     const order = await tx.order.findFirst({
       where: { id: orderId, cafeId },
-      select: { id: true, status: true },
+      select: {
+        id: true,
+        branchId: true,
+        status: true,
+        items: {
+          select: { productId: true, variantId: true, quantity: true },
+        },
+      },
     });
 
     if (!order) {
@@ -295,6 +308,43 @@ export async function transitionOrderStatus({ cafeId, orderId, userId, toStatus,
         `Invalid order status transition from ${order.status} to ${toStatus}.`,
         409
       );
+    }
+
+    // Inventory Engine Lifecycle Hooks (inside the same ACID transaction)
+    if (order.status === 'PENDING' && toStatus === 'ACCEPTED') {
+      await reserveStockForOrder(tx, {
+        cafeId,
+        branchId: order.branchId,
+        orderId: order.id,
+        orderItems: order.items,
+        userId,
+      });
+    } else if (order.status === 'PREPARING' && toStatus === 'READY') {
+      await consumeReservedStockForOrder(tx, {
+        cafeId,
+        branchId: order.branchId,
+        orderId: order.id,
+        userId,
+      });
+    } else if (order.status === 'ACCEPTED' && toStatus === 'CANCELLED') {
+      await releaseReservedStockForOrder(tx, {
+        cafeId,
+        branchId: order.branchId,
+        orderId: order.id,
+        userId,
+        reason,
+      });
+    } else if (
+      (order.status === 'PREPARING' || order.status === 'READY') &&
+      toStatus === 'CANCELLED'
+    ) {
+      await recordPostPrepCancellationWastage(tx, {
+        cafeId,
+        branchId: order.branchId,
+        orderId: order.id,
+        userId,
+        reason,
+      });
     }
 
     const updated = await tx.order.updateMany({
