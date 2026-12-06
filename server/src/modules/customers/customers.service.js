@@ -103,7 +103,6 @@ export async function createCustomer(cafeId, input) {
           ? {
               consents: {
                 create: consents.map((c) => ({
-                  cafeId,
                   channel: c.channel,
                   purpose: c.purpose,
                   granted: c.granted,

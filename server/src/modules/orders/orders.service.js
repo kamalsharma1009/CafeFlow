@@ -158,7 +158,6 @@ export async function createOrder({ cafeId, userId = null, userBranchId = null, 
     taxPaise += lineTaxPaise;
 
     computedItems.push({
-      cafeId,
       productId: product.id,
       variantId: variant ? variant.id : null,
       productName: product.name,
@@ -178,6 +177,60 @@ export async function createOrder({ cafeId, userId = null, userBranchId = null, 
   const totalPaise = subtotalPaise + taxPaise;
 
   const order = await prisma.$transaction(async (tx) => {
+    let resolvedCustomerId = null;
+
+    if (input.customerPhone || input.customerName) {
+      const cleanPhone = input.customerPhone?.trim() || null;
+      const cleanName = input.customerName?.trim() || null;
+      const orderTotalStr = paiseToFixed(totalPaise);
+
+      if (cleanPhone) {
+        const existingCustomer = await tx.customer.findFirst({
+          where: { cafeId, phone: cleanPhone },
+          select: { id: true },
+        });
+
+        if (existingCustomer) {
+          await tx.customer.update({
+            where: { id: existingCustomer.id },
+            data: {
+              totalOrders: { increment: 1 },
+              totalSpent: { increment: Number(orderTotalStr) },
+              lastOrderAt: new Date(),
+              ...(cleanName ? { fullName: cleanName } : {}),
+            },
+          });
+          resolvedCustomerId = existingCustomer.id;
+        } else {
+          const newCustomer = await tx.customer.create({
+            data: {
+              cafeId,
+              fullName: cleanName || 'Walk-in Guest',
+              phone: cleanPhone,
+              totalOrders: 1,
+              totalSpent: orderTotalStr,
+              lastOrderAt: new Date(),
+            },
+            select: { id: true },
+          });
+          resolvedCustomerId = newCustomer.id;
+        }
+      } else if (cleanName) {
+        const newCustomer = await tx.customer.create({
+          data: {
+            cafeId,
+            fullName: cleanName,
+            phone: null,
+            totalOrders: 1,
+            totalSpent: orderTotalStr,
+            lastOrderAt: new Date(),
+          },
+          select: { id: true },
+        });
+        resolvedCustomerId = newCustomer.id;
+      }
+    }
+
     const created = await tx.order.create({
       data: {
         cafeId,
@@ -195,6 +248,7 @@ export async function createOrder({ cafeId, userId = null, userBranchId = null, 
         paidAmount: '0.00',
         customerName: input.customerName ?? null,
         customerPhone: input.customerPhone ?? null,
+        customerId: resolvedCustomerId,
         tableId: input.tableId ?? null,
         qrCodeId: input.qrCodeId ?? null,
         notes: input.notes ?? null,
@@ -204,7 +258,6 @@ export async function createOrder({ cafeId, userId = null, userBranchId = null, 
         },
         statusHistory: {
           create: {
-            cafeId,
             fromStatus: null,
             toStatus: 'PENDING',
             changedById: userId,

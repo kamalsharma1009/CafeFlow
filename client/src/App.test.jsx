@@ -13,7 +13,7 @@ vi.mock('./modules/auth/services/authService.js', () => ({
 }));
 
 describe('App Root Shell', () => {
-  it('restores session on startup and redirects unauthenticated users to sign-in', async () => {
+  it('renders the interactive landing page at / for unauthenticated visitors and supports theme toggle', async () => {
     const user = userEvent.setup();
     authService.refreshSessionRequest.mockRejectedValueOnce({
       __isNormalizedApiError: true,
@@ -26,7 +26,9 @@ describe('App Root Shell', () => {
     render(<App />);
 
     await waitFor(() => {
-      expect(screen.getByText('Sign in to CafeFlow')).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: /run your cafe, kitchen & inventory in/i })
+      ).toBeInTheDocument();
     });
 
     const themeButton = screen.getByRole('button', { name: /switch to (dark|light) theme/i });

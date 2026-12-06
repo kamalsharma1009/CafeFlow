@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from '../components/guards/ProtectedRoute.jsx';
 import { PublicOnlyRoute } from '../components/guards/PublicOnlyRoute.jsx';
 import { OwnerLayout } from '../layouts/OwnerLayout/OwnerLayout.jsx';
@@ -27,6 +27,7 @@ import { SettingsPage } from '../modules/settings/pages/SettingsPage.jsx';
 import { EmployeesPage } from '../modules/users/pages/EmployeesPage.jsx';
 import { RolesPage } from '../modules/users/pages/RolesPage.jsx';
 import { AppHomePage } from '../pages/AppHomePage.jsx';
+import { LandingPage } from '../pages/LandingPage.jsx';
 import { NotFoundPage } from '../pages/NotFoundPage.jsx';
 
 /**
@@ -35,7 +36,7 @@ import { NotFoundPage } from '../pages/NotFoundPage.jsx';
 export function AppRouter() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/app" replace />} />
+      <Route path="/" element={<LandingPage />} />
       <Route path="/m/:token" element={<GuestQrMenuPage />} />
 
       {/* Public routes: redirect away when already authenticated */}

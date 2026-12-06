@@ -159,6 +159,9 @@ describe('QR Codes & Public Guest Ordering', () => {
     let capturedOrder = null;
     mockPrisma.$transaction.mockImplementationOnce(async (fn) => {
       const tx = {
+        customer: {
+          create: vi.fn().mockResolvedValueOnce({ id: '88888888-8888-4888-8888-888888888888' }),
+        },
         order: {
           create: vi.fn().mockImplementationOnce(async ({ data }) => {
             capturedOrder = data;

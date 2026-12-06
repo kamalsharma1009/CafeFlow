@@ -56,7 +56,6 @@ export async function createPurchaseOrder({ cafeId, userId, userBranchId, input 
       totalPaise += linePaise;
 
       return {
-        cafeId,
         ingredientId: item.ingredientId,
         orderedQty: formatQty(qty),
         receivedQty: '0.000',

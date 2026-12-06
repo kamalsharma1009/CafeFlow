@@ -104,7 +104,6 @@ export async function createRecipe(cafeId, input) {
         isActive: input.isActive,
         items: {
           create: input.items.map((item) => ({
-            cafeId,
             ingredientId: item.ingredientId,
             quantity: item.quantity,
           })),

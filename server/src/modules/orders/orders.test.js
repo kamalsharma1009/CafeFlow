@@ -183,5 +183,59 @@ describe('Central Order Engine', () => {
     expect(res.status).toBe(409);
     expect(res.body.message).toContain('Invalid order status transition');
   });
+
+  it('POST /api/v1/orders auto-creates and links a CRM Customer when customerName/customerPhone is provided', async () => {
+    const owner = makeOwner();
+    mockPrisma.user.findUnique.mockResolvedValueOnce(owner);
+    mockPrisma.branch.findFirst.mockResolvedValueOnce({ id: BRANCH_ID });
+    mockPrisma.cafe.findUnique.mockResolvedValueOnce({
+      id: CAFE_ID,
+      taxMode: 'NO_GST',
+      isActive: true,
+    });
+    mockPrisma.branch.findFirst.mockResolvedValueOnce({ id: BRANCH_ID });
+    mockPrisma.product.findMany.mockResolvedValueOnce([
+      {
+        id: PRODUCT_ID,
+        cafeId: CAFE_ID,
+        name: 'Cappuccino',
+        basePrice: '150.00',
+        taxRate: '0.00',
+        variants: [],
+      },
+    ]);
+
+    const CUSTOMER_ID = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+    let capturedOrderData = null;
+    mockPrisma.$transaction.mockImplementationOnce(async (fn) => {
+      const tx = {
+        customer: {
+          findFirst: vi.fn().mockResolvedValueOnce(null),
+          create: vi.fn().mockResolvedValueOnce({ id: CUSTOMER_ID }),
+        },
+        order: {
+          create: vi.fn().mockImplementationOnce(async ({ data }) => {
+            capturedOrderData = data;
+            return { id: ORDER_ID, ...data };
+          }),
+        },
+      };
+      return fn(tx);
+    });
+
+    const res = await request(app)
+      .post('/api/v1/orders')
+      .set('Authorization', `Bearer ${signToken(owner)}`)
+      .send({
+        source: 'POS',
+        type: 'DINE_IN',
+        customerName: 'Aarav',
+        customerPhone: '9876543210',
+        items: [{ productId: PRODUCT_ID, quantity: 1 }],
+      });
+
+    expect(res.status).toBe(201);
+    expect(capturedOrderData.customerId).toBe(CUSTOMER_ID);
+  });
 });
 

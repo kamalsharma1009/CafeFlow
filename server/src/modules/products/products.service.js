@@ -128,7 +128,6 @@ export async function createProduct(cafeId, input) {
           ? {
               variants: {
                 create: variants.map((v) => ({
-                  cafeId,
                   name: v.name,
                   price: v.price,
                   isDefault: v.isDefault,

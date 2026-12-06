@@ -66,7 +66,6 @@ export async function generateInvoiceForOrder(cafeId, { orderId, buyerGstin = nu
         : item.productName;
 
       return {
-        cafeId,
         description: label,
         quantity: item.quantity,
         unitPrice: item.unitPrice,
