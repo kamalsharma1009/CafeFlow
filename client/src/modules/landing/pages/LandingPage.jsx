@@ -17,7 +17,7 @@ import { WorkflowStory } from '../components/WorkflowStory.jsx';
 export function LandingPage() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F7F4ED] text-[#29231F] selection:bg-[#C58B55]/25 selection:text-[#29231F]">
+      <div className="min-h-screen bg-[#F7F4ED] text-[#29231F] transition-colors duration-200 selection:bg-[#C58B55]/25 selection:text-[#29231F] dark:bg-[#121614] dark:text-[#F4F2ED] dark:selection:text-[#F4F2ED]">
         <LandingNavbar />
         <main>
           <HeroSection />

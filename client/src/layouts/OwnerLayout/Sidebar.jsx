@@ -75,13 +75,13 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        'hidden lg:flex lg:flex-col lg:border-r lg:border-border lg:bg-surface transition-[width] duration-200',
+        'hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:shrink-0 lg:flex-col lg:border-r lg:border-border lg:bg-surface transition-[width] duration-200',
         collapsed ? 'lg:w-[72px]' : 'lg:w-64'
       )}
     >
       <div
         className={cn(
-          'flex h-16 items-center border-b border-border px-3',
+          'flex h-16 shrink-0 items-center border-b border-border px-3',
           collapsed ? 'justify-center' : 'justify-between px-4'
         )}
       >
@@ -127,7 +127,7 @@ export function Sidebar() {
       <SidebarNav collapsed={collapsed} />
 
       {!collapsed && (
-        <div className="border-t border-border p-3">
+        <div className="shrink-0 border-t border-border p-3">
           <div className="rounded-lg border border-border bg-ivory px-3 py-2.5 text-xs">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-text-primary capitalize">{mode} Mode</span>

@@ -14,10 +14,10 @@ function ModulePreviewFrame({ moduleId }) {
             <span className="rounded-lg bg-[#243D32] px-3 py-1 text-[11px] font-semibold text-white">
               Espresso Bar
             </span>
-            <span className="rounded-lg border border-[#E7E1D7] bg-white px-3 py-1 text-[11px] font-medium text-[#795B46]">
+            <span className="rounded-lg border border-[#E7E1D7] bg-white px-3 py-1 text-[11px] font-medium text-[#795B46] dark:border-[#2B332E] dark:bg-[#1B211E] dark:text-[#B8B6AE]">
               Kitchen
             </span>
-            <span className="rounded-lg border border-[#E7E1D7] bg-white px-3 py-1 text-[11px] font-medium text-[#795B46]">
+            <span className="rounded-lg border border-[#E7E1D7] bg-white px-3 py-1 text-[11px] font-medium text-[#795B46] dark:border-[#2B332E] dark:bg-[#1B211E] dark:text-[#B8B6AE]">
               Bakery
             </span>
           </div>
@@ -25,13 +25,13 @@ function ModulePreviewFrame({ moduleId }) {
             {['Cappuccino', 'Aloo Tikki Burger', 'Iced Matcha', 'Butter Croissant'].map((item) => (
               <div
                 key={item}
-                className="flex items-center justify-between rounded-xl border border-[#E7E1D7] bg-white p-3"
+                className="flex items-center justify-between rounded-xl border border-[#E7E1D7] bg-white p-3 dark:border-[#2B332E] dark:bg-[#1B211E]"
               >
                 <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F1EDE4] text-[#243D32]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F1EDE4] text-[#243D32] dark:bg-[#242C27] dark:text-[#8EE0BC]">
                     <Coffee className="h-3.5 w-3.5" />
                   </span>
-                  <span className="text-xs font-semibold text-[#29231F]">{item}</span>
+                  <span className="text-xs font-semibold text-[#29231F] dark:text-[#F4F2ED]">{item}</span>
                 </div>
                 <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#243D32] text-xs font-bold text-white">
                   +
@@ -40,22 +40,22 @@ function ModulePreviewFrame({ moduleId }) {
             ))}
           </div>
         </div>
-        <div className="flex flex-col justify-between rounded-xl border border-[#E7E1D7] bg-white p-3.5 sm:col-span-5">
+        <div className="flex flex-col justify-between rounded-xl border border-[#E7E1D7] bg-white p-3.5 dark:border-[#2B332E] dark:bg-[#1B211E] sm:col-span-5">
           <div>
-            <div className="flex items-center justify-between border-b border-[#E7E1D7] pb-2">
-              <span className="text-xs font-bold text-[#29231F]">Order Ticket</span>
-              <span className="rounded bg-[#DCE8DA] px-1.5 py-0.5 text-[10px] font-semibold text-[#243D32]">
+            <div className="flex items-center justify-between border-b border-[#E7E1D7] pb-2 dark:border-[#2B332E]">
+              <span className="text-xs font-bold text-[#29231F] dark:text-[#F4F2ED]">Order Ticket</span>
+              <span className="rounded bg-[#DCE8DA] px-1.5 py-0.5 text-[10px] font-semibold text-[#243D32] dark:bg-[#20332A] dark:text-[#8EE0BC]">
                 Dine-In
               </span>
             </div>
-            <div className="mt-2.5 space-y-2 text-xs text-[#5C564F]">
+            <div className="mt-2.5 space-y-2 text-xs text-[#5C564F] dark:text-[#B8B6AE]">
               <div className="flex justify-between">
                 <span>1× Cappuccino (Regular)</span>
-                <span className="font-semibold text-[#29231F]">Variant</span>
+                <span className="font-semibold text-[#29231F] dark:text-[#F4F2ED]">Variant</span>
               </div>
               <div className="flex justify-between">
                 <span>1× Aloo Tikki Burger</span>
-                <span className="font-semibold text-[#29231F]">+ Cheese</span>
+                <span className="font-semibold text-[#29231F] dark:text-[#F4F2ED]">+ Cheese</span>
               </div>
             </div>
           </div>
@@ -95,12 +95,12 @@ function ModulePreviewFrame({ moduleId }) {
 
   if (moduleId === 'inventory') {
     return (
-      <div className="space-y-2.5 rounded-xl border border-[#E7E1D7] bg-white p-4">
-        <div className="flex items-center justify-between border-b border-[#E7E1D7] pb-2 text-xs font-bold text-[#29231F]">
+      <div className="space-y-2.5 rounded-xl border border-[#E7E1D7] bg-white p-4 dark:border-[#2B332E] dark:bg-[#1B211E]">
+        <div className="flex items-center justify-between border-b border-[#E7E1D7] pb-2 text-xs font-bold text-[#29231F] dark:border-[#2B332E] dark:text-[#F4F2ED]">
           <span className="inline-flex items-center gap-1.5">
-            <Package className="h-4 w-4 text-[#243D32]" /> Recipe-Linked Ingredients
+            <Package className="h-4 w-4 text-[#243D32] dark:text-[#8EE0BC]" /> Recipe-Linked Ingredients
           </span>
-          <span className="text-[11px] font-medium text-[#817B73]">Available = On-Hand − Reserved</span>
+          <span className="text-[11px] font-medium text-[#817B73] dark:text-[#B8B6AE]">Available = On-Hand − Reserved</span>
         </div>
         {[
           { name: 'Coffee Beans (g)', width: '78%', tag: 'Healthy' },
@@ -109,11 +109,11 @@ function ModulePreviewFrame({ moduleId }) {
         ].map((row) => (
           <div key={row.name} className="space-y-1">
             <div className="flex justify-between text-xs">
-              <span className="font-semibold text-[#29231F]">{row.name}</span>
-              <span className="text-[11px] text-[#795B46]">{row.tag}</span>
+              <span className="font-semibold text-[#29231F] dark:text-[#F4F2ED]">{row.name}</span>
+              <span className="text-[11px] text-[#795B46] dark:text-[#D69B66]">{row.tag}</span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-[#F1EDE4]">
-              <div className="h-full rounded-full bg-[#243D32]" style={{ width: row.width }} />
+            <div className="h-2 overflow-hidden rounded-full bg-[#F1EDE4] dark:bg-[#242C27]">
+              <div className="h-full rounded-full bg-[#243D32] dark:bg-[#39614F]" style={{ width: row.width }} />
             </div>
           </div>
         ))}
@@ -128,12 +128,12 @@ function ModulePreviewFrame({ moduleId }) {
         { label: 'Tenant Isolation', desc: 'Branch-scoped queries & server-authoritative totals' },
         { label: 'Indian GST & PDF', desc: 'NO_GST, GST_REGULAR & GST_COMPOSITION support' },
       ].map((card) => (
-        <div key={card.label} className="rounded-xl border border-[#E7E1D7] bg-white p-4">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#DCE8DA] text-[#243D32]">
+        <div key={card.label} className="rounded-xl border border-[#E7E1D7] bg-white p-4 dark:border-[#2B332E] dark:bg-[#1B211E]">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#DCE8DA] text-[#243D32] dark:bg-[#20332A] dark:text-[#8EE0BC]">
             <ShoppingBag className="h-3.5 w-3.5" />
           </span>
-          <p className="mt-3 text-sm font-bold text-[#29231F]">{card.label}</p>
-          <p className="mt-1 text-xs leading-relaxed text-[#5C564F]">{card.desc}</p>
+          <p className="mt-3 text-sm font-bold text-[#29231F] dark:text-[#F4F2ED]">{card.label}</p>
+          <p className="mt-1 text-xs leading-relaxed text-[#5C564F] dark:text-[#B8B6AE]">{card.desc}</p>
         </div>
       ))}
     </div>
@@ -149,16 +149,16 @@ export function ProductShowcase() {
     SHOWCASE_MODULES.find((m) => m.id === activeId) || SHOWCASE_MODULES[0];
 
   return (
-    <section id="showcase" className="scroll-mt-20 border-b border-[#E7E1D7] bg-[#F1EDE4] py-20">
+    <section id="showcase" className="scroll-mt-20 border-b border-[#E7E1D7] bg-[#F1EDE4] py-20 dark:border-[#2B332E] dark:bg-[#161B18]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-manrope text-xs font-bold uppercase tracking-[0.14em] text-[#795B46]">
+          <p className="font-manrope text-xs font-bold uppercase tracking-[0.14em] text-[#795B46] dark:text-[#D69B66]">
             The Platform
           </p>
-          <h2 className="mt-2 font-fraunces text-3xl font-semibold tracking-tight text-[#29231F] sm:text-4xl">
+          <h2 className="mt-2 font-fraunces text-3xl font-semibold tracking-tight text-[#29231F] dark:text-[#F4F2ED] sm:text-4xl">
             Everything your business needs. Finally, in one place.
           </h2>
-          <p className="mt-3 font-manrope text-base text-[#5C564F]">
+          <p className="mt-3 font-manrope text-base text-[#5C564F] dark:text-[#B8B6AE]">
             Stop switching between disconnected tools. Run your entire hospitality operation through
             one connected platform.
           </p>
@@ -183,8 +183,8 @@ export function ProductShowcase() {
                 className={cn(
                   'inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 font-manrope text-xs font-bold transition-all sm:text-sm',
                   isActive
-                    ? 'border-[#243D32] bg-[#243D32] text-[#F7F4ED] shadow-card'
-                    : 'border-[#E7E1D7] bg-white text-[#29231F] hover:border-[#C58B55]'
+                    ? 'border-[#243D32] bg-[#243D32] text-[#F7F4ED] shadow-card dark:border-[#39614F] dark:bg-[#39614F]'
+                    : 'border-[#E7E1D7] bg-white text-[#29231F] hover:border-[#C58B55] dark:border-[#2B332E] dark:bg-[#1B211E] dark:text-[#F4F2ED] dark:hover:border-[#D69B66]'
                 )}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -195,7 +195,7 @@ export function ProductShowcase() {
         </div>
 
         {/* Animated Module Preview Stage */}
-        <div className="mt-8 overflow-hidden rounded-3xl border border-[#E7E1D7] bg-[#F7F4ED] p-5 shadow-popover sm:p-8">
+        <div className="mt-8 overflow-hidden rounded-3xl border border-[#E7E1D7] bg-[#F7F4ED] p-5 shadow-popover dark:border-[#2B332E] dark:bg-[#121614] sm:p-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeModule.id}
@@ -206,22 +206,22 @@ export function ProductShowcase() {
               className="grid items-center gap-8 lg:grid-cols-12"
             >
               <div className="space-y-4 lg:col-span-4">
-                <span className="inline-block rounded-full bg-[#DCE8DA] px-3 py-1 font-manrope text-[11px] font-bold uppercase tracking-wider text-[#243D32]">
+                <span className="inline-block rounded-full bg-[#DCE8DA] px-3 py-1 font-manrope text-[11px] font-bold uppercase tracking-wider text-[#243D32] dark:bg-[#20332A] dark:text-[#8EE0BC]">
                   {activeModule.label}
                 </span>
-                <h3 className="font-fraunces text-2xl font-semibold text-[#29231F]">
+                <h3 className="font-fraunces text-2xl font-semibold text-[#29231F] dark:text-[#F4F2ED]">
                   {activeModule.title}
                 </h3>
-                <p className="font-manrope text-sm leading-relaxed text-[#5C564F]">
+                <p className="font-manrope text-sm leading-relaxed text-[#5C564F] dark:text-[#B8B6AE]">
                   {activeModule.description}
                 </p>
                 <ul className="space-y-2 pt-1">
                   {activeModule.highlights.map((h) => (
                     <li
                       key={h}
-                      className="flex items-center gap-2 font-manrope text-xs font-semibold text-[#29231F]"
+                      className="flex items-center gap-2 font-manrope text-xs font-semibold text-[#29231F] dark:text-[#F4F2ED]"
                     >
-                      <Check className="h-4 w-4 shrink-0 text-[#16865A]" aria-hidden="true" />
+                      <Check className="h-4 w-4 shrink-0 text-[#16865A] dark:text-[#2BA675]" aria-hidden="true" />
                       {h}
                     </li>
                   ))}
@@ -229,7 +229,7 @@ export function ProductShowcase() {
                 <div className="pt-2">
                   <Link
                     to="/register"
-                    className="inline-flex items-center gap-1.5 font-manrope text-xs font-bold text-[#243D32] hover:underline"
+                    className="inline-flex items-center gap-1.5 font-manrope text-xs font-bold text-[#243D32] hover:underline dark:text-[#8EE0BC]"
                   >
                     Try {activeModule.label} in your workspace <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
