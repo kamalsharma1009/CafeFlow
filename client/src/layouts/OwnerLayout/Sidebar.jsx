@@ -180,9 +180,9 @@ export function Sidebar() {
 
       <div className="border-t border-border p-3">
         <div className="rounded-md bg-subtle/70 px-3 py-2.5 text-xs text-text-secondary">
-          <p className="font-medium text-text-primary">Phase 1 Foundation</p>
+          <p className="font-medium text-text-primary">CafeFlow Suite</p>
           <p className="mt-0.5 text-[11px] text-text-muted">
-            Modules labeled Phase 2+ are previews and not active yet.
+            POS, QR, Kitchen, Inventory &amp; Billing modules active.
           </p>
         </div>
       </div>
