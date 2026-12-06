@@ -1,5 +1,7 @@
 import { asyncHandler } from '../../utils/asyncHandler.js';
+import { AppError } from '../../utils/appError.js';
 import { sendSuccess } from '../../utils/apiResponse.js';
+import * as storageService from '../../services/storage.service.js';
 import * as productsService from './products.service.js';
 
 export const listProducts = asyncHandler(async (req, res) => {
@@ -95,5 +97,19 @@ export const deactivateAddon = asyncHandler(async (req, res) => {
 export const getActiveMenu = asyncHandler(async (req, res) => {
   const menu = await productsService.getActiveMenu(req.auth.cafeId);
   return sendSuccess(res, menu, 'Active menu retrieved.');
+});
+
+export const uploadProductImage = asyncHandler(async (req, res) => {
+  if (!req.file) {
+    throw new AppError('Please select an image file to upload.', 400);
+  }
+
+  const uploaded = await storageService.uploadProductImage({
+    cafeId: req.auth.cafeId,
+    buffer: req.file.buffer,
+    mimeType: req.file.mimetype,
+  });
+
+  return sendSuccess(res, uploaded, 'Product image uploaded.', 201);
 });
 

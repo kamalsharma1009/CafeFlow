@@ -52,6 +52,16 @@ export const productSchema = z
       .max(2000, 'Description must not exceed 2000 characters')
       .optional()
       .or(z.literal('')),
+    imageUrl: z
+      .string()
+      .trim()
+      .max(2048, 'Image URL must not exceed 2048 characters')
+      .refine(
+        (val) => val === '' || /^https?:\/\/.+/i.test(val),
+        'Image URL must start with http:// or https://'
+      )
+      .optional()
+      .or(z.literal('')),
     sku: z
       .string()
       .trim()

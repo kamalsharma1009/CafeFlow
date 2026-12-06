@@ -371,6 +371,7 @@ model Product {
   categoryId  String   @map("category_id") @db.Uuid
   name        String   @db.VarChar(150)
   description String?  @db.Text
+  imageUrl    String?  @map("image_url") @db.Text
   sku         String?  @db.VarChar(60)
   foodType    FoodType @default(VEG) @map("food_type")
   basePrice   Decimal  @map("base_price") @db.Decimal(10, 2)

@@ -3,6 +3,15 @@ import { z } from 'zod';
 const priceSchema = z.coerce.number().min(0, 'Price cannot be negative').max(1000000);
 const taxRateSchema = z.coerce.number().min(0, 'Tax rate cannot be negative').max(100);
 const foodTypeEnum = z.enum(['VEG', 'NON_VEG', 'EGG', 'VEGAN']);
+const imageUrlSchema = z
+  .string()
+  .trim()
+  .max(2048, 'Image URL is too long')
+  .refine(
+    (val) => val === '' || /^https?:\/\/.+/i.test(val),
+    'Image URL must start with http:// or https://'
+  )
+  .transform((val) => (val === '' ? null : val));
 
 const inlineVariantSchema = z
   .object({
@@ -51,6 +60,7 @@ export const createProductSchema = {
       categoryId: z.string().uuid('Valid categoryId is required'),
       name: z.string().trim().min(1, 'Product name is required').max(150),
       description: z.string().trim().max(2000).optional().nullable(),
+      imageUrl: imageUrlSchema.optional().nullable(),
       sku: z.string().trim().max(60).optional().nullable(),
       foodType: foodTypeEnum.default('VEG'),
       basePrice: priceSchema,
@@ -71,6 +81,7 @@ export const updateProductSchema = {
       categoryId: z.string().uuid().optional(),
       name: z.string().trim().min(1).max(150).optional(),
       description: z.string().trim().max(2000).nullable().optional(),
+      imageUrl: imageUrlSchema.nullable().optional(),
       sku: z.string().trim().max(60).nullable().optional(),
       foodType: foodTypeEnum.optional(),
       basePrice: priceSchema.optional(),

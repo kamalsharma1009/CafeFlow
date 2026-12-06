@@ -23,6 +23,16 @@ const envSchema = z.object({
   CASHFREE_SECRET_KEY: z.string().optional(),
   CASHFREE_WEBHOOK_SECRET: z.string().optional(),
   CASHFREE_ENV: z.enum(['sandbox', 'production']).default('sandbox'),
+  S3_ENDPOINT: z.string().optional().default(''),
+  S3_REGION: z.string().optional().default(''),
+  S3_BUCKET: z.string().optional().default('uploads'),
+  S3_ACCESS_KEY_ID: z.string().optional().default(''),
+  S3_SECRET_ACCESS_KEY: z.string().optional().default(''),
+  S3_PUBLIC_BASE_URL: z.string().optional().default(''),
+  AWS_ENDPOINT_URL_S3: z.string().optional().default(''),
+  AWS_REGION: z.string().optional().default(''),
+  AWS_ACCESS_KEY_ID: z.string().optional().default(''),
+  AWS_SECRET_ACCESS_KEY: z.string().optional().default(''),
 });
 
 /**
@@ -47,6 +57,10 @@ export function loadEnv(source = process.env) {
 
   return {
     ...data,
+    S3_ENDPOINT: data.S3_ENDPOINT || data.AWS_ENDPOINT_URL_S3,
+    S3_REGION: data.S3_REGION || data.AWS_REGION || 'auto',
+    S3_ACCESS_KEY_ID: data.S3_ACCESS_KEY_ID || data.AWS_ACCESS_KEY_ID,
+    S3_SECRET_ACCESS_KEY: data.S3_SECRET_ACCESS_KEY || data.AWS_SECRET_ACCESS_KEY,
     allowedOriginsList: data.ALLOWED_ORIGINS.split(',')
       .map((origin) => origin.trim())
       .filter(Boolean),

@@ -301,18 +301,28 @@ export function GuestQrMenuPage() {
                       className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-card transition-all hover:border-brand/50"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0 space-y-1">
-                          <div className="flex items-center gap-2">
-                            <FoodTypeBadge foodType={product.foodType} showLabel={false} />
-                            <span className="truncate font-bold text-text-primary">
-                              {product.name}
-                            </span>
-                          </div>
-                          {product.description && (
-                            <p className="line-clamp-2 text-xs text-text-secondary">
-                              {product.description}
-                            </p>
+                        <div className="flex min-w-0 items-start gap-3">
+                          {product.imageUrl && (
+                            <img
+                              src={product.imageUrl}
+                              alt={product.name}
+                              loading="lazy"
+                              className="h-16 w-16 shrink-0 rounded-xl border border-border object-cover"
+                            />
                           )}
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex items-center gap-2">
+                              <FoodTypeBadge foodType={product.foodType} showLabel={false} />
+                              <span className="truncate font-bold text-text-primary">
+                                {product.name}
+                              </span>
+                            </div>
+                            {product.description && (
+                              <p className="line-clamp-2 text-xs text-text-secondary">
+                                {product.description}
+                              </p>
+                            )}
+                          </div>
                         </div>
                         <span className="shrink-0 text-base font-extrabold tabular-nums text-brand dark:text-accent">
                           {formatCurrency(product.variants?.[0]?.price ?? product.basePrice)}

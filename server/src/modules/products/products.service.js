@@ -116,6 +116,7 @@ export async function createProduct(cafeId, input) {
         categoryId: productData.categoryId,
         name: productData.name,
         description: productData.description ?? null,
+        imageUrl: productData.imageUrl ?? null,
         sku: productData.sku ?? null,
         foodType: productData.foodType,
         basePrice: productData.basePrice,

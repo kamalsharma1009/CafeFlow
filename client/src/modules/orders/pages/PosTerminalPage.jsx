@@ -376,8 +376,17 @@ export function PosTerminalPage() {
                       )}
 
                       <div className="flex items-start gap-3">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-ivory border border-border text-brand dark:text-accent">
-                          <Coffee className="h-5 w-5" aria-hidden="true" />
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-ivory text-brand dark:text-accent">
+                          {product.imageUrl ? (
+                            <img
+                              src={product.imageUrl}
+                              alt={product.name}
+                              loading="lazy"
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <Coffee className="h-5 w-5" aria-hidden="true" />
+                          )}
                         </div>
                         <div className="min-w-0 flex-1 pr-6">
                           <div className="flex items-center gap-1.5">

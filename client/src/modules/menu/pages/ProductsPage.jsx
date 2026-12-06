@@ -353,14 +353,28 @@ export function ProductsPage() {
                   {products.map((product) => (
                     <TableRow key={product.id}>
                       <TableCell>
-                        <div className="space-y-0.5">
-                          <div className="flex items-center gap-2">
-                            <FoodTypeBadge foodType={product.foodType} showLabel={false} />
-                            <span className="font-medium text-text-primary">{product.name}</span>
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-ivory text-text-muted">
+                            {product.imageUrl ? (
+                              <img
+                                src={product.imageUrl}
+                                alt={product.name}
+                                loading="lazy"
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <UtensilsCrossed className="h-4 w-4" aria-hidden="true" />
+                            )}
                           </div>
-                          {product.sku && (
-                            <p className="text-xs font-mono text-text-muted">{product.sku}</p>
-                          )}
+                          <div className="space-y-0.5">
+                            <div className="flex items-center gap-2">
+                              <FoodTypeBadge foodType={product.foodType} showLabel={false} />
+                              <span className="font-medium text-text-primary">{product.name}</span>
+                            </div>
+                            {product.sku && (
+                              <p className="text-xs font-mono text-text-muted">{product.sku}</p>
+                            )}
+                          </div>
                         </div>
                       </TableCell>
                       <TableCell className="text-text-secondary">

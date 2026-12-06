@@ -7,6 +7,7 @@ import { emptyToNull, emptyToUndefined } from '../../../utils/formatters.js';
  */
 export function buildCreateProductPayload(values) {
   const description = emptyToUndefined(values.description);
+  const imageUrl = emptyToUndefined(values.imageUrl);
   const sku = emptyToUndefined(values.sku);
   const hsnSacCode = emptyToUndefined(values.hsnSacCode);
   const variants = Array.isArray(values.variants)
@@ -25,6 +26,7 @@ export function buildCreateProductPayload(values) {
     categoryId: values.categoryId,
     name: values.name.trim(),
     ...(description ? { description } : {}),
+    ...(imageUrl ? { imageUrl } : {}),
     ...(sku ? { sku } : {}),
     foodType: values.foodType,
     basePrice: Number(values.basePrice),
@@ -46,6 +48,7 @@ export function buildUpdateProductPayload(values) {
     categoryId: values.categoryId,
     name: values.name.trim(),
     description: emptyToNull(values.description),
+    imageUrl: emptyToNull(values.imageUrl),
     sku: emptyToNull(values.sku),
     foodType: values.foodType,
     basePrice: Number(values.basePrice),
@@ -174,5 +177,18 @@ export async function deactivateAddonRequest(addonId) {
  */
 export async function getActiveMenuRequest() {
   const response = await axiosClient.get('/menu');
+  return response.data.data;
+}
+
+/**
+ * Upload a product image file to S3-compatible object storage (Neon Storage).
+ * @param {File} file
+ */
+export async function uploadProductImageRequest(file) {
+  const formData = new FormData();
+  formData.append('image', file);
+  const response = await axiosClient.post('/products/upload-image', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
   return response.data.data;
 }

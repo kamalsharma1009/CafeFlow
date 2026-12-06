@@ -30,9 +30,16 @@ const mockPrisma = {
   },
 };
 
+const mockStorageService = {
+  uploadProductImage: vi.fn(),
+  isObjectStorageConfigured: vi.fn(() => true),
+};
+
 vi.mock('../../config/prisma.js', () => ({
   prisma: mockPrisma,
 }));
+
+vi.mock('../../services/storage.service.js', () => mockStorageService);
 
 const { createApp } = await import('../../app.js');
 const app = createApp();
@@ -217,6 +224,43 @@ describe('Products, Variants, Addons & Menu Module', () => {
     expect(res.status).toBe(200);
     expect(res.body.data.categories).toHaveLength(1);
     expect(res.body.data.globalAddons).toHaveLength(1);
+  });
+
+  it('POST /api/v1/products/upload-image returns 400 when no file is provided', async () => {
+    const owner = makeOwner();
+    mockPrisma.user.findUnique.mockResolvedValueOnce(owner);
+
+    const res = await request(app)
+      .post('/api/v1/products/upload-image')
+      .set('Authorization', `Bearer ${signToken(owner)}`);
+
+    expect(res.status).toBe(400);
+  });
+
+  it('POST /api/v1/products/upload-image uploads image and returns imageUrl (201)', async () => {
+    const owner = makeOwner();
+    mockPrisma.user.findUnique.mockResolvedValueOnce(owner);
+    mockStorageService.uploadProductImage.mockResolvedValueOnce({
+      key: `cafes/${CAFE_A_ID}/products/sample.png`,
+      imageUrl: `https://storage.example.com/uploads/cafes/${CAFE_A_ID}/products/sample.png`,
+    });
+
+    const res = await request(app)
+      .post('/api/v1/products/upload-image')
+      .set('Authorization', `Bearer ${signToken(owner)}`)
+      .attach('image', Buffer.from('fake-png-bytes'), {
+        filename: 'latte.png',
+        contentType: 'image/png',
+      });
+
+    expect(res.status).toBe(201);
+    expect(res.body.data.imageUrl).toContain('sample.png');
+    expect(mockStorageService.uploadProductImage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        cafeId: CAFE_A_ID,
+        mimeType: 'image/png',
+      })
+    );
   });
 });
 
