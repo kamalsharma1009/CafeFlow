@@ -60,9 +60,7 @@ const DEMO_MENU = [
       { label: '300ml', price: 190 },
       { label: '450ml', price: 240 },
     ],
-    recipe: [
-      { ingredient: 'Coffee Beans', qty: 24, unit: 'g' },
-    ],
+    recipe: [{ ingredient: 'Coffee Beans', qty: 24, unit: 'g' }],
   },
 ];
 
@@ -175,20 +173,21 @@ const PRICING_PLANS = [
 ];
 
 /**
- * Interactive CafeFlow SaaS Landing Page.
+ * Editorial CafeFlow Hospitality SaaS Landing Page (References 2 & 4).
  */
 export function LandingPage() {
   const { isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState('pos');
   const [annualBilling, setAnnualBilling] = useState(true);
 
-  // Interactive Sandbox State
   const [selectedVariants, setSelectedVariants] = useState({
     cap: 0,
     burger: 0,
     coldbrew: 0,
   });
-  const [cart, setCart] = useState([{ id: 'cap', name: 'Artisan Cappuccino', variant: 'Regular', price: 160, qty: 1 }]);
+  const [cart, setCart] = useState([
+    { id: 'cap', name: 'Artisan Cappuccino', variant: 'Regular', price: 160, qty: 1 },
+  ]);
   const [kdsOrders, setKdsOrders] = useState(INITIAL_KDS_ORDERS);
   const [stock, setStock] = useState(INITIAL_STOCK);
   const [orderNotice, setOrderNotice] = useState('');
@@ -203,7 +202,10 @@ export function LandingPage() {
           c.id === item.id && c.variant === variant.label ? { ...c, qty: c.qty + 1 } : c
         );
       }
-      return [...prev, { id: item.id, name: item.name, variant: variant.label, price: variant.price, qty: 1 }];
+      return [
+        ...prev,
+        { id: item.id, name: item.name, variant: variant.label, price: variant.price, qty: 1 },
+      ];
     });
     setOrderNotice('');
   };
@@ -226,7 +228,6 @@ export function LandingPage() {
     const summary = cart.map((c) => `${c.qty}x ${c.name} (${c.variant})`).join(', ');
     const newId = `ORD-${1044 + kdsOrders.length}`;
 
-    // Reserve recipe ingredients in demo stock
     setStock((prev) => {
       const next = { ...prev };
       for (const cartItem of cart) {
@@ -266,25 +267,27 @@ export function LandingPage() {
 
   return (
     <div className="min-h-screen bg-canvas text-text-primary">
-      {/* Sticky Navigation */}
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-surface/85 backdrop-blur-md">
+      {/* Clean Cream Editorial Navigation (Reference 4) */}
+      <header className="sticky top-0 z-40 border-b border-border bg-ivory/95 text-text-primary backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-brand-foreground shadow-sm">
               <Coffee className="h-5 w-5" />
             </div>
-            <span className="text-lg font-bold tracking-tight">CafeFlow</span>
+            <span className="font-serif text-xl font-bold tracking-tight text-text-primary">
+              CafeFlow
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-text-secondary md:flex">
             <a href="#demo" className="hover:text-text-primary transition-colors">
-              Live Demo
+              Live Sandbox
             </a>
             <a href="#features" className="hover:text-text-primary transition-colors">
-              Features
+              Platform
             </a>
             <a href="#workflow" className="hover:text-text-primary transition-colors">
-              How It Works
+              Workflow
             </a>
             <a href="#pricing" className="hover:text-text-primary transition-colors">
               Pricing
@@ -313,7 +316,7 @@ export function LandingPage() {
                   to="/register"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-foreground shadow-sm hover:bg-brand-hover transition-colors"
                 >
-                  Start Free
+                  Get Started
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </>
@@ -322,427 +325,487 @@ export function LandingPage() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[56rem] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3.5 py-1 text-xs font-semibold text-accent-hover dark:text-accent">
+      {/* Editorial Dark Espresso Hero (References 2 & 4) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#18100B] via-[#281A12] to-[#4A2E1B] text-[#F7F5F0]">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div className="relative z-10 space-y-6 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C58B55]/40 bg-[#C58B55]/15 px-3.5 py-1 text-xs font-semibold text-[#E8C19A]">
               <Sparkles className="h-3.5 w-3.5" />
-              Built for Indian Cafes, Restaurants &amp; Cloud Kitchens
+              Hospitality Operating System for India
             </div>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
-              Run your cafe, kitchen &amp; inventory in{' '}
-              <span className="text-brand dark:text-accent">one seamless flow.</span>
+            <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Run Your Cafe. <br />
+              <span className="italic text-[#D9A066]">Not the Chaos.</span>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-text-secondary sm:text-lg">
-              Unify counter POS, table QR ordering, real-time Socket.IO kitchen displays,
-              recipe-level stock deduction, and GST PDF invoicing—without spreadsheets or
-              overselling.
+            <p className="max-w-xl text-base leading-relaxed text-[#D8D0C6] sm:text-lg">
+              One connected platform for counter POS, table QR ordering, real-time Socket.IO
+              kitchen displays, recipe-level stock deduction, and GST PDF invoicing.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 to={isAuthenticated ? '/app' : '/register'}
-                className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-brand-foreground shadow-popover hover:bg-brand-hover transition-all"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#C58B55] px-6 py-3.5 text-sm font-bold text-[#18100B] shadow-popover hover:bg-[#D69B66] transition-all"
               >
-                {isAuthenticated ? 'Go to Dashboard' : 'Launch Your Cafe Free'}
+                {isAuthenticated ? 'Open Workspace' : 'Get Started Free'}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href="#demo"
-                className="inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-6 py-3.5 text-sm font-semibold text-text-primary hover:bg-subtle transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/10 transition-colors"
               >
-                <Zap className="h-4 w-4 text-accent" />
-                Try Interactive Demo
+                <Zap className="h-4 w-4 text-[#D9A066]" />
+                Explore Live Demo
               </a>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-medium text-text-muted">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-[#C8BFB4]">
               <span className="flex items-center gap-1.5">
-                <Check className="h-4 w-4 text-success" /> GST Regular &amp; Composition Ready
+                <Check className="h-4 w-4 text-[#4AA372]" /> GST Regular &amp; Composition
               </span>
               <span className="flex items-center gap-1.5">
-                <Check className="h-4 w-4 text-success" /> Razorpay &amp; Cashfree Split Pay
+                <Check className="h-4 w-4 text-[#4AA372]" /> Razorpay &amp; Cashfree Split Pay
               </span>
               <span className="flex items-center gap-1.5">
-                <Check className="h-4 w-4 text-success" /> Multi-Branch &amp; RBAC
+                <Check className="h-4 w-4 text-[#4AA372]" /> Multi-Branch Ready
               </span>
             </div>
           </div>
 
-          {/* Interactive Live Sandbox */}
-          <div id="demo" className="mx-auto mt-14 max-w-5xl">
-            <div className="overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-popover">
-              {/* Mock Window Header + Tabs */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-subtle/60 px-4 py-3 sm:px-6">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-danger/70" />
-                  <span className="h-3 w-3 rounded-full bg-warning/70" />
-                  <span className="h-3 w-3 rounded-full bg-success/70" />
-                  <span className="ml-2 text-xs font-semibold text-text-secondary">
-                    Interactive CafeFlow Sandbox
-                  </span>
+          {/* Hero Coffee Splash Photography */}
+          <div className="relative lg:col-span-6">
+            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#20140E] shadow-2xl">
+              <img
+                src="/images/hero-coffee.jpg"
+                alt="Espresso cup with dynamic coffee splash"
+                className="h-[320px] w-full object-cover sm:h-[400px] lg:h-[440px]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#18100B]/70 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#18100B]/80 px-4 py-3 backdrop-blur-md">
+                <div>
+                  <p className="text-xs font-semibold text-[#D9A066]">Live POS → KDS → Inventory</p>
+                  <p className="text-xs text-[#E8E5DE]">
+                    Every cup deducts exact grams &amp; ml atomically
+                  </p>
                 </div>
-
-                <div className="flex rounded-lg border border-border bg-surface p-1">
-                  {[
-                    { id: 'pos', label: '1. POS & Stock', icon: CreditCard },
-                    { id: 'kds', label: `2. Kitchen (${kdsOrders.length})`, icon: ChefHat },
-                    { id: 'qr', label: '3. Table QR', icon: QrCode },
-                  ].map((tab) => {
-                    const Icon = tab.icon;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setActiveTab(tab.id)}
-                        className={cn(
-                          'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors',
-                          activeTab === tab.id
-                            ? 'bg-brand text-brand-foreground'
-                            : 'text-text-secondary hover:text-text-primary'
-                        )}
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                        {tab.label}
-                      </button>
-                    );
-                  })}
-                </div>
+                <span className="rounded-lg bg-[#243D32] px-2.5 py-1 text-[11px] font-bold text-white">
+                  14-Day Free Trial
+                </span>
               </div>
-
-              {orderNotice && (
-                <div className="flex items-center justify-between border-b border-success/20 bg-success-soft px-6 py-2 text-xs font-medium text-success-foreground">
-                  <span>{orderNotice}</span>
-                  <button
-                    type="button"
-                    onClick={() => setOrderNotice('')}
-                    className="underline hover:no-underline"
-                  >
-                    Dismiss
-                  </button>
-                </div>
-              )}
-
-              {/* Tab 1: Interactive POS + Live Recipe Stock */}
-              {activeTab === 'pos' && (
-                <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-12">
-                  <div className="space-y-4 lg:col-span-7">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-bold text-text-primary">
-                        Tap items to build an order
-                      </h3>
-                      <span className="text-xs text-text-muted">Live GST + Recipe Sync</span>
-                    </div>
-
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {DEMO_MENU.map((item) => {
-                        const vIdx = selectedVariants[item.id] ?? 0;
-                        const activeVariant = item.variants[vIdx];
-                        return (
-                          <div
-                            key={item.id}
-                            className="flex flex-col justify-between rounded-xl border border-border bg-canvas/50 p-3.5"
-                          >
-                            <div>
-                              <div className="flex items-start justify-between gap-2">
-                                <span className="text-xs font-medium text-text-muted">
-                                  {item.category}
-                                </span>
-                                <span className="rounded bg-success-soft px-1.5 py-0.5 text-[10px] font-bold text-success-foreground">
-                                  {item.foodType}
-                                </span>
-                              </div>
-                              <p className="mt-1 font-semibold text-text-primary">{item.name}</p>
-                              <div className="mt-2 flex gap-1.5">
-                                {item.variants.map((v, i) => (
-                                  <button
-                                    key={v.label}
-                                    type="button"
-                                    onClick={() =>
-                                      setSelectedVariants((prev) => ({ ...prev, [item.id]: i }))
-                                    }
-                                    className={cn(
-                                      'rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors',
-                                      vIdx === i
-                                        ? 'border-brand bg-brand-soft text-brand dark:text-text-primary'
-                                        : 'border-border bg-surface text-text-secondary'
-                                    )}
-                                  >
-                                    {v.label} · ₹{v.price}
-                                  </button>
-                                ))}
-                              </div>
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={() => addToDemoCart(item)}
-                              className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-brand/90 px-3 py-1.5 text-xs font-semibold text-brand-foreground hover:bg-brand transition-colors"
-                            >
-                              <Plus className="h-3.5 w-3.5" />
-                              Add ₹{activeVariant.price}
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {/* Live Stock Reservation Bars */}
-                    <div className="rounded-xl border border-border bg-canvas/50 p-3.5">
-                      <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-text-muted">
-                        Live Ingredient Stock (Available = On-Hand − Reserved)
-                      </p>
-                      <div className="grid gap-2.5 sm:grid-cols-2">
-                        {Object.entries(stock).map(([name, s]) => {
-                          const available = s.onHand - s.reserved;
-                          const pct = Math.max(0, Math.min(100, (available / s.onHand) * 100));
-                          return (
-                            <div key={name} className="space-y-1">
-                              <div className="flex justify-between text-xs">
-                                <span className="font-medium text-text-primary">{name}</span>
-                                <span className="text-text-secondary">
-                                  {available}
-                                  {s.unit} avail ({s.reserved}
-                                  {s.unit} res)
-                                </span>
-                              </div>
-                              <div className="h-1.5 overflow-hidden rounded-full bg-subtle">
-                                <div
-                                  className="h-full rounded-full bg-brand transition-all duration-300"
-                                  style={{ width: `${pct}%` }}
-                                />
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Mini POS Cart */}
-                  <div className="flex flex-col justify-between rounded-xl border border-border bg-canvas/60 p-4 lg:col-span-5">
-                    <div>
-                      <h3 className="text-sm font-bold text-text-primary">Current Ticket</h3>
-                      {cart.length === 0 ? (
-                        <p className="mt-6 text-center text-xs text-text-muted">
-                          Cart is empty. Tap any menu item on the left.
-                        </p>
-                      ) : (
-                        <ul className="mt-3 divide-y divide-border">
-                          {cart.map((c, idx) => (
-                            <li
-                              key={`${c.id}-${c.variant}`}
-                              className="flex items-center justify-between py-2.5 text-xs"
-                            >
-                              <div>
-                                <p className="font-semibold text-text-primary">{c.name}</p>
-                                <p className="text-text-muted">
-                                  {c.variant} · ₹{c.price}
-                                </p>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() => updateCartQty(idx, -1)}
-                                  className="rounded border border-border bg-surface p-1 hover:bg-subtle"
-                                  aria-label="Decrease quantity"
-                                >
-                                  <Minus className="h-3 w-3" />
-                                </button>
-                                <span className="w-4 text-center font-semibold">{c.qty}</span>
-                                <button
-                                  type="button"
-                                  onClick={() => updateCartQty(idx, 1)}
-                                  className="rounded border border-border bg-surface p-1 hover:bg-subtle"
-                                  aria-label="Increase quantity"
-                                >
-                                  <Plus className="h-3 w-3" />
-                                </button>
-                              </div>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-
-                    <div className="mt-4 border-t border-border pt-3 text-xs">
-                      <div className="flex justify-between text-text-secondary">
-                        <span>Subtotal</span>
-                        <span>₹{cartSubtotal.toFixed(2)}</span>
-                      </div>
-                      <div className="mt-1 flex justify-between text-text-secondary">
-                        <span>CGST (2.5%) + SGST (2.5%)</span>
-                        <span>₹{cartGst.toFixed(2)}</span>
-                      </div>
-                      <div className="mt-2 flex justify-between text-sm font-bold text-text-primary">
-                        <span>Grand Total</span>
-                        <span>₹{cartTotal.toFixed(2)}</span>
-                      </div>
-
-                      <button
-                        type="button"
-                        disabled={cart.length === 0}
-                        onClick={placeDemoOrder}
-                        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-xs font-bold text-accent-foreground shadow-sm hover:bg-accent-hover disabled:opacity-50 transition-colors"
-                      >
-                        Send to Kitchen &amp; Reserve Stock
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Tab 2: Live Kitchen Display (KDS) */}
-              {activeTab === 'kds' && (
-                <div className="p-5 sm:p-6">
-                  <div className="mb-4 flex items-center justify-between">
-                    <div>
-                      <h3 className="text-sm font-bold text-text-primary">
-                        Kitchen Display Queue (FIFO)
-                      </h3>
-                      <p className="text-xs text-text-muted">
-                        Click the action button on any ticket to advance its live status.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('pos')}
-                      className="text-xs font-semibold text-brand hover:underline dark:text-accent"
-                    >
-                      + Create another POS order
-                    </button>
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {kdsOrders.map((order) => (
-                      <div
-                        key={order.id}
-                        className="flex flex-col justify-between rounded-xl border border-border bg-canvas/50 p-4"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-text-primary">{order.id}</span>
-                            <span
-                              className={cn(
-                                'rounded-full px-2 py-0.5 text-[10px] font-bold',
-                                order.status === 'PENDING' && 'bg-warning-soft text-warning-foreground',
-                                order.status === 'PREPARING' && 'bg-info-soft text-info-foreground',
-                                order.status === 'READY' && 'bg-success-soft text-success-foreground'
-                              )}
-                            >
-                              {order.status}
-                            </span>
-                          </div>
-                          <p className="mt-1 text-xs font-medium text-text-muted">
-                            {order.table} · {order.time}
-                          </p>
-                          <p className="mt-2.5 text-xs font-semibold text-text-primary">
-                            {order.items}
-                          </p>
-                        </div>
-
-                        {order.status !== 'READY' ? (
-                          <button
-                            type="button"
-                            onClick={() => advanceKdsOrder(order.id)}
-                            className="mt-4 w-full rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-brand-foreground hover:bg-brand-hover transition-colors"
-                          >
-                            {order.status === 'PENDING' ? 'Accept & Start Prep' : 'Mark Ready'}
-                          </button>
-                        ) : (
-                          <div className="mt-4 rounded-lg bg-success-soft py-1.5 text-center text-xs font-semibold text-success-foreground">
-                            Ready for Pickup / Table
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Tab 3: Guest Table QR Preview */}
-              {activeTab === 'qr' && (
-                <div className="grid items-center gap-6 p-5 sm:p-6 md:grid-cols-12">
-                  <div className="space-y-3 md:col-span-7">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand dark:text-text-primary">
-                      <QrCode className="h-3.5 w-3.5" /> Zero-App Guest Checkout
-                    </span>
-                    <h3 className="text-lg font-bold text-text-primary">
-                      Scan, Customize &amp; Order from the Table
-                    </h3>
-                    <p className="text-sm text-text-secondary">
-                      Each table gets a 256-bit unguessable token. Guests browse your live menu,
-                      pick variants and add-ons, and send orders straight to the KDS—no app
-                      download or login needed.
-                    </p>
-                    <ul className="space-y-2 text-xs text-text-secondary">
-                      <li className="flex items-center gap-2">
-                        <Check className="h-4 w-4 text-success" />
-                        Server resolves cafe, branch &amp; table strictly from QR token
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <Check className="h-4 w-4 text-success" />
-                        One-click QR rotation invalidates lost or tampered table stickers
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className="mx-auto w-full max-w-xs rounded-2xl border-4 border-border-strong bg-canvas p-4 shadow-card md:col-span-5">
-                    <div className="flex items-center justify-between border-b border-border pb-2.5">
-                      <div>
-                        <p className="text-xs font-bold text-text-primary">Brew &amp; Co · Main</p>
-                        <p className="text-[11px] text-text-muted">Table T-04 · Dine-In</p>
-                      </div>
-                      <span className="rounded bg-success-soft px-2 py-0.5 text-[10px] font-bold text-success-foreground">
-                        LIVE MENU
-                      </span>
-                    </div>
-                    <div className="mt-3 space-y-2">
-                      {DEMO_MENU.slice(0, 2).map((m) => (
-                        <div
-                          key={m.id}
-                          className="flex items-center justify-between rounded-lg border border-border bg-surface p-2.5"
-                        >
-                          <div>
-                            <p className="text-xs font-semibold text-text-primary">{m.name}</p>
-                            <p className="text-[11px] text-text-muted">
-                              From ₹{m.variants[0].price}
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              addToDemoCart(m);
-                              setActiveTab('pos');
-                            }}
-                            className="rounded-md bg-brand px-2.5 py-1 text-[11px] font-semibold text-brand-foreground"
-                          >
-                            + Add
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </div>
       </section>
 
+      {/* Editorial Matcha/Storefront Split Showcase (Reference 3 & 4) */}
+      <section className="border-b border-border bg-ivory py-14 sm:py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-card lg:col-span-5">
+            <img
+              src="/images/cafe-showcase.jpg"
+              alt="Artisan iced matcha and flat white presentation"
+              className="h-72 w-full object-cover sm:h-80"
+            />
+          </div>
+          <div className="space-y-4 lg:col-span-7">
+            <span className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-text-primary">
+              Crafted for Hospitality
+            </span>
+            <h2 className="font-serif text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
+              Designed for speed behind the counter and delight at the table.
+            </h2>
+            <p className="text-base leading-relaxed text-text-secondary">
+              Whether you run a neighborhood specialty coffee bar, a bustling bakery, or a
+              multi-city restaurant chain, CafeFlow adapts to your workflow—without forcing a
+              generic admin template onto your team or guests.
+            </p>
+            <div className="grid gap-3 pt-2 sm:grid-cols-3">
+              <div className="rounded-xl border border-border bg-surface p-3.5">
+                <p className="text-sm font-bold text-text-primary">Counter POS</p>
+                <p className="mt-1 text-xs text-text-secondary">
+                  3-zone ordering &amp; split payments
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-surface p-3.5">
+                <p className="text-sm font-bold text-text-primary">Table QR Menu</p>
+                <p className="mt-1 text-xs text-text-secondary">
+                  Zero-app mobile guest checkout
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-surface p-3.5">
+                <p className="text-sm font-bold text-text-primary">Dark KDS Board</p>
+                <p className="mt-1 text-xs text-text-secondary">
+                  Live Socket.IO kitchen tickets
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Live Sandbox */}
+      <section id="demo" className="scroll-mt-20 border-b border-border py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand dark:text-accent">
+              Interactive Product Sandbox
+            </span>
+            <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-text-primary">
+              Test the Live POS → KDS → Stock Flow
+            </h2>
+            <p className="mt-2 text-sm text-text-secondary">
+              Tap items below, send a ticket to the kitchen, and watch recipe stock update live.
+            </p>
+          </div>
+
+          <div className="mt-8 overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-popover">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-subtle/60 px-4 py-3 sm:px-6">
+              <div className="flex items-center gap-2">
+                <span className="h-3 w-3 rounded-full bg-danger/70" />
+                <span className="h-3 w-3 rounded-full bg-warning/70" />
+                <span className="h-3 w-3 rounded-full bg-success/70" />
+                <span className="ml-2 text-xs font-semibold text-text-secondary">
+                  CafeFlow Command Center
+                </span>
+              </div>
+
+              <div className="flex rounded-lg border border-border bg-surface p-1">
+                {[
+                  { id: 'pos', label: '1. POS & Stock', icon: CreditCard },
+                  { id: 'kds', label: `2. Kitchen (${kdsOrders.length})`, icon: ChefHat },
+                  { id: 'qr', label: '3. Table QR', icon: QrCode },
+                ].map((tab) => {
+                  const Icon = tab.icon;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={cn(
+                        'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors',
+                        activeTab === tab.id
+                          ? 'bg-brand text-brand-foreground'
+                          : 'text-text-secondary hover:text-text-primary'
+                      )}
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {orderNotice && (
+              <div className="flex items-center justify-between border-b border-success/20 bg-success-soft px-6 py-2 text-xs font-medium text-success-foreground">
+                <span>{orderNotice}</span>
+                <button
+                  type="button"
+                  onClick={() => setOrderNotice('')}
+                  className="underline hover:no-underline"
+                >
+                  Dismiss
+                </button>
+              </div>
+            )}
+
+            {activeTab === 'pos' && (
+              <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-12">
+                <div className="space-y-4 lg:col-span-7">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-bold text-text-primary">
+                      Tap items to build an order
+                    </h3>
+                    <span className="text-xs text-text-muted">Live GST + Recipe Sync</span>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {DEMO_MENU.map((item) => {
+                      const vIdx = selectedVariants[item.id] ?? 0;
+                      const activeVariant = item.variants[vIdx];
+                      return (
+                        <div
+                          key={item.id}
+                          className="flex flex-col justify-between rounded-xl border border-border bg-ivory p-3.5"
+                        >
+                          <div>
+                            <div className="flex items-start justify-between gap-2">
+                              <span className="text-xs font-medium text-text-muted">
+                                {item.category}
+                              </span>
+                              <span className="rounded bg-success-soft px-1.5 py-0.5 text-[10px] font-bold text-success-foreground">
+                                {item.foodType}
+                              </span>
+                            </div>
+                            <p className="mt-1 font-semibold text-text-primary">{item.name}</p>
+                            <div className="mt-2 flex gap-1.5">
+                              {item.variants.map((v, i) => (
+                                <button
+                                  key={v.label}
+                                  type="button"
+                                  onClick={() =>
+                                    setSelectedVariants((prev) => ({ ...prev, [item.id]: i }))
+                                  }
+                                  className={cn(
+                                    'rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors',
+                                    vIdx === i
+                                      ? 'border-brand bg-brand-soft text-brand dark:text-text-primary'
+                                      : 'border-border bg-surface text-text-secondary'
+                                  )}
+                                >
+                                  {v.label} · ₹{v.price}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => addToDemoCart(item)}
+                            className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-brand-foreground hover:bg-brand-hover transition-colors"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                            Add ₹{activeVariant.price}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="rounded-xl border border-border bg-ivory p-3.5">
+                    <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-text-muted">
+                      Live Ingredient Stock (Available = On-Hand − Reserved)
+                    </p>
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      {Object.entries(stock).map(([name, s]) => {
+                        const available = s.onHand - s.reserved;
+                        const pct = Math.max(0, Math.min(100, (available / s.onHand) * 100));
+                        return (
+                          <div key={name} className="space-y-1">
+                            <div className="flex justify-between text-xs tabular-nums">
+                              <span className="font-medium text-text-primary">{name}</span>
+                              <span className="text-text-secondary">
+                                {available}
+                                {s.unit} avail ({s.reserved}
+                                {s.unit} res)
+                              </span>
+                            </div>
+                            <div className="h-1.5 overflow-hidden rounded-full bg-subtle">
+                              <div
+                                className="h-full rounded-full bg-brand transition-all duration-300"
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-between rounded-xl border border-border bg-ivory p-4 lg:col-span-5">
+                  <div>
+                    <h3 className="text-sm font-bold text-text-primary">Current Ticket</h3>
+                    {cart.length === 0 ? (
+                      <p className="mt-6 text-center text-xs text-text-muted">
+                        Cart is empty. Tap any menu item on the left.
+                      </p>
+                    ) : (
+                      <ul className="mt-3 divide-y divide-border">
+                        {cart.map((c, idx) => (
+                          <li
+                            key={`${c.id}-${c.variant}`}
+                            className="flex items-center justify-between py-2.5 text-xs"
+                          >
+                            <div>
+                              <p className="font-semibold text-text-primary">{c.name}</p>
+                              <p className="text-text-muted">
+                                {c.variant} · ₹{c.price}
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => updateCartQty(idx, -1)}
+                                className="rounded border border-border bg-surface p-1 hover:bg-subtle"
+                                aria-label="Decrease quantity"
+                              >
+                                <Minus className="h-3 w-3" />
+                              </button>
+                              <span className="w-4 text-center font-semibold tabular-nums">
+                                {c.qty}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => updateCartQty(idx, 1)}
+                                className="rounded border border-border bg-surface p-1 hover:bg-subtle"
+                                aria-label="Increase quantity"
+                              >
+                                <Plus className="h-3 w-3" />
+                              </button>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  <div className="mt-4 border-t border-border pt-3 text-xs tabular-nums">
+                    <div className="flex justify-between text-text-secondary">
+                      <span>Subtotal</span>
+                      <span>₹{cartSubtotal.toFixed(2)}</span>
+                    </div>
+                    <div className="mt-1 flex justify-between text-text-secondary">
+                      <span>CGST (2.5%) + SGST (2.5%)</span>
+                      <span>₹{cartGst.toFixed(2)}</span>
+                    </div>
+                    <div className="mt-2 flex justify-between text-sm font-bold text-text-primary">
+                      <span>Grand Total</span>
+                      <span>₹{cartTotal.toFixed(2)}</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={cart.length === 0}
+                      onClick={placeDemoOrder}
+                      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-xs font-bold text-accent-foreground shadow-sm hover:bg-accent-hover disabled:opacity-50 transition-colors"
+                    >
+                      Send to Kitchen &amp; Reserve Stock
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'kds' && (
+              <div className="bg-[#151A17] p-5 text-[#F4F2ED] sm:p-6">
+                <div className="mb-4 flex items-center justify-between">
+                  <div>
+                    <h3 className="text-sm font-bold text-white">Kitchen Display Queue (FIFO)</h3>
+                    <p className="text-xs text-[#B8B6AE]">
+                      Click any ticket button to advance its live status.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('pos')}
+                    className="text-xs font-semibold text-[#D69B66] hover:underline"
+                  >
+                    + Create another POS order
+                  </button>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {kdsOrders.map((order) => (
+                    <div
+                      key={order.id}
+                      className="flex flex-col justify-between rounded-xl border border-[#2E3732] bg-[#222925] p-4"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-xs font-bold text-white">{order.id}</span>
+                          <span
+                            className={cn(
+                              'rounded-full px-2 py-0.5 text-[10px] font-bold',
+                              order.status === 'PENDING' && 'bg-warning-soft text-warning-foreground',
+                              order.status === 'PREPARING' && 'bg-info-soft text-info-foreground',
+                              order.status === 'READY' && 'bg-success-soft text-success-foreground'
+                            )}
+                          >
+                            {order.status}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs font-medium text-[#C58B55]">
+                          {order.table} · {order.time}
+                        </p>
+                        <p className="mt-2.5 text-xs font-semibold text-white">{order.items}</p>
+                      </div>
+
+                      {order.status !== 'READY' ? (
+                        <button
+                          type="button"
+                          onClick={() => advanceKdsOrder(order.id)}
+                          className="mt-4 w-full rounded-lg bg-[#243D32] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#193126] transition-colors"
+                        >
+                          {order.status === 'PENDING' ? 'Accept & Start Prep' : 'Mark Ready'}
+                        </button>
+                      ) : (
+                        <div className="mt-4 rounded-lg bg-success-soft py-1.5 text-center text-xs font-semibold text-success-foreground">
+                          Ready for Pickup / Table
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'qr' && (
+              <div className="grid items-center gap-6 p-5 sm:p-6 md:grid-cols-12">
+                <div className="space-y-3 md:col-span-7">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand dark:text-text-primary">
+                    <QrCode className="h-3.5 w-3.5" /> Zero-App Guest Checkout
+                  </span>
+                  <h3 className="text-lg font-bold text-text-primary">
+                    Scan, Customize &amp; Order from the Table
+                  </h3>
+                  <p className="text-sm text-text-secondary">
+                    Each table gets a 256-bit unguessable token. Guests browse your live menu,
+                    pick variants and add-ons, and send orders straight to the KDS—no app download
+                    or login needed.
+                  </p>
+                </div>
+
+                <div className="mx-auto w-full max-w-xs rounded-2xl border-4 border-border-strong bg-ivory p-4 shadow-card md:col-span-5">
+                  <div className="flex items-center justify-between border-b border-border pb-2.5">
+                    <div>
+                      <p className="text-xs font-bold text-text-primary">Brew &amp; Co · Main</p>
+                      <p className="text-[11px] text-text-muted">Table T-04 · Dine-In</p>
+                    </div>
+                    <span className="rounded bg-success-soft px-2 py-0.5 text-[10px] font-bold text-success-foreground">
+                      LIVE MENU
+                    </span>
+                  </div>
+                  <div className="mt-3 space-y-2">
+                    {DEMO_MENU.slice(0, 2).map((m) => (
+                      <div
+                        key={m.id}
+                        className="flex items-center justify-between rounded-lg border border-border bg-surface p-2.5"
+                      >
+                        <div>
+                          <p className="text-xs font-semibold text-text-primary">{m.name}</p>
+                          <p className="text-[11px] text-text-muted">
+                            From ₹{m.variants[0].price}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            addToDemoCart(m);
+                            setActiveTab('pos');
+                          }}
+                          className="rounded-md bg-brand px-2.5 py-1 text-[11px] font-semibold text-brand-foreground"
+                        >
+                          + Add
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* Workflow Section */}
-      <section id="workflow" className="border-b border-border bg-subtle/40 py-16">
+      <section id="workflow" className="scroll-mt-20 border-b border-border bg-subtle/40 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 className="font-serif text-3xl font-bold tracking-tight">
               From Table Tap to Tax Invoice in Seconds
             </h2>
             <p className="mt-2 text-sm text-text-secondary">
@@ -787,7 +850,9 @@ export function LandingPage() {
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-brand dark:text-accent">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="text-xs font-extrabold text-text-muted">{item.step}</span>
+                    <span className="text-xs font-extrabold tabular-nums text-text-muted">
+                      {item.step}
+                    </span>
                   </div>
                   <h3 className="mt-4 text-base font-bold text-text-primary">{item.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">{item.desc}</p>
@@ -799,10 +864,10 @@ export function LandingPage() {
       </section>
 
       {/* Features Grid */}
-      <section id="features" className="border-b border-border py-16 sm:py-20">
+      <section id="features" className="scroll-mt-20 border-b border-border py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 className="font-serif text-3xl font-bold tracking-tight">
               Everything a Modern Hospitality Team Needs
             </h2>
             <p className="mt-2 text-sm text-text-secondary">
@@ -834,10 +899,10 @@ export function LandingPage() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="border-b border-border bg-subtle/30 py-16 sm:py-20">
+      <section id="pricing" className="scroll-mt-20 border-b border-border bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 className="font-serif text-3xl font-bold tracking-tight">
               Simple, Transparent Indian Pricing
             </h2>
             <p className="mt-2 text-sm text-text-secondary">
@@ -895,7 +960,9 @@ export function LandingPage() {
                     <p className="mt-1 text-xs text-text-secondary">{plan.tagline}</p>
 
                     <div className="mt-5 flex items-baseline gap-1">
-                      <span className="text-3xl font-extrabold text-text-primary">₹{price}</span>
+                      <span className="text-3xl font-extrabold tabular-nums text-text-primary">
+                        ₹{price}
+                      </span>
                       <span className="text-xs text-text-muted">/ month</span>
                     </div>
 
@@ -915,7 +982,7 @@ export function LandingPage() {
                       'mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors',
                       plan.featured
                         ? 'bg-brand text-brand-foreground hover:bg-brand-hover'
-                        : 'border border-border-strong bg-canvas text-text-primary hover:bg-subtle'
+                        : 'border border-border-strong bg-ivory text-text-primary hover:bg-subtle'
                     )}
                   >
                     {plan.cta}
@@ -928,22 +995,22 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-surface py-10">
+      {/* Dark Espresso Footer (Reference 4) */}
+      <footer className="bg-[#1B130E] py-10 text-[#D8D0C6]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2">
-            <Coffee className="h-4 w-4 text-brand dark:text-accent" />
-            <span className="text-sm font-bold text-text-primary">CafeFlow</span>
-            <span className="text-xs text-text-muted">· Built for Indian Hospitality</span>
+          <div className="flex items-center gap-2.5">
+            <Coffee className="h-4 w-4 text-[#C58B55]" />
+            <span className="font-serif text-base font-bold text-white">CafeFlow</span>
+            <span className="text-xs text-[#9E958B]">· Built for Indian Hospitality</span>
           </div>
-          <div className="flex items-center gap-6 text-xs text-text-secondary">
-            <Link to="/login" className="hover:text-text-primary">
+          <div className="flex items-center gap-6 text-xs">
+            <Link to="/login" className="hover:text-white">
               Sign In
             </Link>
-            <Link to="/register" className="hover:text-text-primary">
+            <Link to="/register" className="hover:text-white">
               Register Cafe
             </Link>
-            <a href="#demo" className="hover:text-text-primary">
+            <a href="#demo" className="hover:text-white">
               Interactive Demo
             </a>
           </div>

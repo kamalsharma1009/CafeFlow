@@ -39,3 +39,15 @@ if (typeof window !== 'undefined' && typeof window.sessionStorage?.getItem !== '
     writable: true,
   });
 }
+
+if (typeof window !== 'undefined' && typeof window.IntersectionObserver === 'undefined') {
+  window.IntersectionObserver = class IntersectionObserver {
+    constructor() {}
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  };
+}

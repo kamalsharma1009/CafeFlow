@@ -1,13 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChefHat, RefreshCw, Wifi, WifiOff } from 'lucide-react';
+import { ChefHat, Clock, RefreshCw, Volume2, VolumeX, Wifi, WifiOff } from 'lucide-react';
 import { useState } from 'react';
 import {
   Badge,
   Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
   Dialog,
   ErrorState,
   Input,
@@ -16,6 +12,7 @@ import {
 import { useBranch } from '../../../hooks/useBranch.js';
 import { useSocket } from '../../../hooks/useSocket.js';
 import { useToast } from '../../../hooks/useToast.js';
+import { cn } from '../../../utils/cn.js';
 import { normalizeApiError } from '../../../utils/errorNormalizer.js';
 import { formatDateTime } from '../../../utils/formatters.js';
 import {
@@ -28,14 +25,40 @@ import {
 } from '../services/kitchenService.js';
 
 const KDS_COLUMNS = [
-  { status: 'PENDING', title: 'New / Pending', badgeVariant: 'warning' },
-  { status: 'ACCEPTED', title: 'Accepted (Stock Reserved)', badgeVariant: 'info' },
-  { status: 'PREPARING', title: 'Preparing', badgeVariant: 'accent' },
-  { status: 'READY', title: 'Ready to Serve', badgeVariant: 'success' },
+  {
+    status: 'PENDING',
+    title: 'New / Pending',
+    badgeVariant: 'warning',
+    borderAccent: 'border-t-warning',
+  },
+  {
+    status: 'ACCEPTED',
+    title: 'Accepted (Stock Reserved)',
+    badgeVariant: 'info',
+    borderAccent: 'border-t-info',
+  },
+  {
+    status: 'PREPARING',
+    title: 'Preparing',
+    badgeVariant: 'accent',
+    borderAccent: 'border-t-accent',
+  },
+  {
+    status: 'READY',
+    title: 'Ready to Serve',
+    badgeVariant: 'success',
+    borderAccent: 'border-t-success',
+  },
 ];
 
+function formatElapsedMinutes(createdAt) {
+  if (!createdAt) return '0m';
+  const diffMin = Math.max(0, Math.floor((Date.now() - new Date(createdAt).getTime()) / 60000));
+  return `${diffMin}m`;
+}
+
 /**
- * Kitchen Display System (KDS) Kanban Board (`/app/kitchen`).
+ * High-contrast dark operational Kitchen Display System (KDS) Kanban Board (`/app/kitchen`).
  */
 export function KitchenDisplayPage() {
   const { currentBranch } = useBranch();
@@ -45,6 +68,7 @@ export function KitchenDisplayPage() {
 
   const [rejectingOrder, setRejectingOrder] = useState(null);
   const [rejectReason, setRejectReason] = useState('');
+  const [soundEnabled, setSoundEnabled] = useState(true);
 
   const branchId = currentBranch?.id;
 
@@ -96,12 +120,15 @@ export function KitchenDisplayPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-5 rounded-2xl bg-[#151A17] p-4 text-[#F4F2ED] sm:p-6">
+      {/* KDS Top Control Bar */}
+      <div className="flex flex-col gap-3 border-b border-[#2B332E] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2.5">
-            <ChefHat className="h-6 w-6 text-brand" aria-hidden="true" />
-            <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#243D32] text-white">
+              <ChefHat className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-white">
               Kitchen Display (KDS)
             </h1>
             <Badge variant={isConnected ? 'success' : 'neutral'}>
@@ -116,15 +143,39 @@ export function KitchenDisplayPage() {
               )}
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-text-secondary">
-            FIFO preparation queue{currentBranch ? ` for ${currentBranch.name}` : ''}.
+          <p className="mt-1 text-sm text-[#B8B6AE]">
+            FIFO preparation queue{currentBranch ? ` · ${currentBranch.name}` : ''}.
           </p>
         </div>
 
-        <Button variant="outline" onClick={() => refetch()} isLoading={isFetching}>
-          <RefreshCw className="h-4 w-4" aria-hidden="true" />
-          Refresh Queue
-        </Button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSoundEnabled((v) => !v)}
+            aria-label={soundEnabled ? 'Mute kitchen alerts' : 'Enable kitchen alerts'}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#3C4640] bg-[#1D2420] px-3 text-xs font-medium text-[#F4F2ED] hover:bg-[#242C27]"
+          >
+            {soundEnabled ? (
+              <>
+                <Volume2 className="h-4 w-4 text-accent" /> Sound On
+              </>
+            ) : (
+              <>
+                <VolumeX className="h-4 w-4 text-[#8E8D86]" /> Muted
+              </>
+            )}
+          </button>
+
+          <Button
+            variant="outline"
+            onClick={() => refetch()}
+            isLoading={isFetching}
+            className="border-[#3C4640] bg-[#1D2420] text-white hover:bg-[#242C27]"
+          >
+            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            Refresh Queue
+          </Button>
+        </div>
       </div>
 
       {isLoading ? (
@@ -143,120 +194,135 @@ export function KitchenDisplayPage() {
             return (
               <div
                 key={col.status}
-                className="flex flex-col rounded-lg border border-border bg-subtle/40 p-3 space-y-3"
+                className="flex flex-col space-y-3 rounded-xl border border-[#2B332E] bg-[#1B211E] p-3"
               >
                 <div className="flex items-center justify-between px-1">
-                  <h2 className="text-sm font-semibold text-text-primary">{col.title}</h2>
-                  <Badge variant={col.badgeVariant}>{columnOrders.length}</Badge>
+                  <h2 className="text-sm font-bold tracking-wide text-white">{col.title}</h2>
+                  <Badge variant={col.badgeVariant} className="tabular-nums">
+                    {columnOrders.length}
+                  </Badge>
                 </div>
 
                 {columnOrders.length === 0 ? (
-                  <p className="rounded-md border border-dashed border-border bg-surface/60 py-8 text-center text-xs text-text-muted">
+                  <p className="rounded-lg border border-dashed border-[#2E3732] bg-[#151A17]/60 py-10 text-center text-xs text-[#8E8D86]">
                     No {col.status.toLowerCase()} orders
                   </p>
                 ) : (
                   <div className="space-y-3">
                     {columnOrders.map((order) => (
-                      <Card key={order.id} className="shadow-card">
-                        <CardHeader className="px-4 py-3">
-                          <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <CardTitle className="text-sm font-mono">
-                                {order.orderNumber}
-                              </CardTitle>
-                              <p className="mt-0.5 text-[11px] text-text-secondary">
-                                {order.source} • {order.type.replace('_', ' ')}
-                                {order.table?.tableNumber ? ` • T-${order.table.tableNumber}` : ''}
-                              </p>
-                            </div>
-                            <span className="text-[10px] text-text-muted">
-                              {formatDateTime(order.createdAt)}
+                      <div
+                        key={order.id}
+                        className={cn(
+                          'rounded-xl border border-[#2E3732] border-t-4 bg-[#222925] p-4 shadow-card',
+                          col.borderAccent
+                        )}
+                      >
+                        <div className="flex items-start justify-between gap-2 border-b border-[#2E3732] pb-2.5">
+                          <div>
+                            <h3 className="font-mono text-base font-bold text-white">
+                              {order.orderNumber}
+                            </h3>
+                            <p className="mt-0.5 text-xs font-medium text-[#C58B55]">
+                              {order.source} · {order.type.replace('_', ' ')}
+                              {order.table?.tableNumber ? ` · T-${order.table.tableNumber}` : ''}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <span className="inline-flex items-center gap-1 rounded bg-[#151A17] px-2 py-0.5 text-xs font-bold tabular-nums text-[#F4F2ED]">
+                              <Clock className="h-3 w-3 text-[#C58B55]" />
+                              {formatElapsedMinutes(order.createdAt)}
                             </span>
+                            <p className="mt-1 text-[10px] text-[#8E8D86]">
+                              {formatDateTime(order.createdAt)}
+                            </p>
                           </div>
-                        </CardHeader>
-                        <CardContent className="px-4 py-3 space-y-3">
-                          <ul className="space-y-1.5 text-xs">
-                            {(order.items || []).map((item) => (
-                              <li key={item.id} className="border-b border-border/50 pb-1 last:border-0">
-                                <span className="font-semibold text-text-primary">
-                                  {item.quantity}× {item.productName}
-                                  {item.variantName ? ` (${item.variantName})` : ''}
-                                </span>
-                                {item.notes && (
-                                  <p className="text-[11px] text-warning-foreground">
-                                    Note: {item.notes}
-                                  </p>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
+                        </div>
 
-                          <div className="flex flex-wrap gap-2 pt-1">
-                            {col.status === 'PENDING' && (
-                              <>
-                                <Button
-                                  size="sm"
-                                  className="flex-1"
-                                  disabled={actionMutation.isPending}
-                                  onClick={() =>
-                                    actionMutation.mutate({ action: 'accept', orderId: order.id })
-                                  }
-                                >
-                                  Accept
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  disabled={actionMutation.isPending}
-                                  onClick={() => {
-                                    setRejectingOrder(order);
-                                    setRejectReason('');
-                                  }}
-                                >
-                                  Reject
-                                </Button>
-                              </>
-                            )}
-                            {col.status === 'ACCEPTED' && (
+                        <ul className="mt-3 space-y-2 text-sm">
+                          {(order.items || []).map((item) => (
+                            <li
+                              key={item.id}
+                              className="border-b border-[#2E3732]/70 pb-1.5 last:border-0"
+                            >
+                              <span className="font-semibold text-white">
+                                {item.quantity}× {item.productName}
+                                {item.variantName ? ` (${item.variantName})` : ''}
+                              </span>
+                              {item.notes && (
+                                <p className="mt-1 rounded bg-[#332716] px-2 py-0.5 text-xs text-[#F4CE8E]">
+                                  Note: {item.notes}
+                                </p>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {col.status === 'PENDING' && (
+                            <>
                               <Button
                                 size="sm"
-                                className="w-full"
+                                className="flex-1"
                                 disabled={actionMutation.isPending}
                                 onClick={() =>
-                                  actionMutation.mutate({ action: 'start', orderId: order.id })
+                                  actionMutation.mutate({ action: 'accept', orderId: order.id })
                                 }
                               >
-                                Start Preparing
+                                Accept
                               </Button>
-                            )}
-                            {col.status === 'PREPARING' && (
                               <Button
                                 size="sm"
-                                className="w-full"
+                                variant="outline"
+                                className="border-[#3C4640] bg-[#1B211E] text-[#F5ABA7] hover:bg-[#371F1D]"
                                 disabled={actionMutation.isPending}
-                                onClick={() =>
-                                  actionMutation.mutate({ action: 'ready', orderId: order.id })
-                                }
+                                onClick={() => {
+                                  setRejectingOrder(order);
+                                  setRejectReason('');
+                                }}
                               >
-                                Mark Ready
+                                Reject
                               </Button>
-                            )}
-                            {col.status === 'READY' && (
-                              <Button
-                                size="sm"
-                                variant="secondary"
-                                className="w-full"
-                                disabled={actionMutation.isPending}
-                                onClick={() =>
-                                  actionMutation.mutate({ action: 'complete', orderId: order.id })
-                                }
-                              >
-                                Complete
-                              </Button>
-                            )}
-                          </div>
-                        </CardContent>
-                      </Card>
+                            </>
+                          )}
+                          {col.status === 'ACCEPTED' && (
+                            <Button
+                              size="sm"
+                              className="w-full"
+                              disabled={actionMutation.isPending}
+                              onClick={() =>
+                                actionMutation.mutate({ action: 'start', orderId: order.id })
+                              }
+                            >
+                              Start Preparing
+                            </Button>
+                          )}
+                          {col.status === 'PREPARING' && (
+                            <Button
+                              size="sm"
+                              className="w-full bg-[#C58B55] text-white hover:bg-[#B27A46]"
+                              disabled={actionMutation.isPending}
+                              onClick={() =>
+                                actionMutation.mutate({ action: 'ready', orderId: order.id })
+                              }
+                            >
+                              Mark Ready
+                            </Button>
+                          )}
+                          {col.status === 'READY' && (
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              className="w-full"
+                              disabled={actionMutation.isPending}
+                              onClick={() =>
+                                actionMutation.mutate({ action: 'complete', orderId: order.id })
+                              }
+                            >
+                              Complete
+                            </Button>
+                          )}
+                        </div>
+                      </div>
                     ))}
                   </div>
                 )}

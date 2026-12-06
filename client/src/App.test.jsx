@@ -27,7 +27,7 @@ describe('App Root Shell', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByRole('heading', { name: /run your cafe, kitchen & inventory in/i })
+        screen.getByRole('heading', { name: /your entire cafe/i })
       ).toBeInTheDocument();
     });
 

@@ -6,6 +6,7 @@ export default {
     extend: {
       colors: {
         canvas: 'var(--bg-canvas)',
+        ivory: 'var(--bg-ivory)',
         surface: 'var(--bg-surface)',
         subtle: 'var(--bg-subtle)',
         'text-primary': 'var(--text-primary)',
@@ -48,6 +49,9 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        manrope: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        fraunces: ['Fraunces', 'Georgia', 'serif'],
+        serif: ['Fraunces', 'Playfair Display', 'Georgia', 'serif'],
       },
       borderRadius: {
         lg: '0.75rem',

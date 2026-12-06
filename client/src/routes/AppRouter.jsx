@@ -27,7 +27,7 @@ import { SettingsPage } from '../modules/settings/pages/SettingsPage.jsx';
 import { EmployeesPage } from '../modules/users/pages/EmployeesPage.jsx';
 import { RolesPage } from '../modules/users/pages/RolesPage.jsx';
 import { AppHomePage } from '../pages/AppHomePage.jsx';
-import { LandingPage } from '../pages/LandingPage.jsx';
+import { LandingPage } from '../modules/landing/pages/LandingPage.jsx';
 import { NotFoundPage } from '../pages/NotFoundPage.jsx';
 
 /**
