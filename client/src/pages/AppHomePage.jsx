@@ -96,17 +96,6 @@ export function AppHomePage() {
           </CardContent>
         </Card>
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Phase 1 Scope Notice</CardTitle>
-          <CardDescription>
-            Operational modules such as Dashboard Analytics, Menu, POS Billing, Orders, Tables &amp;
-            QR, Recipes, and Inventory are scheduled for Phases 2–6 and appear in the sidebar as
-            upcoming previews.
-          </CardDescription>
-        </CardHeader>
-      </Card>
     </div>
   );
 }
